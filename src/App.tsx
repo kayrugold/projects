@@ -1550,7 +1550,23 @@ export default function App() {
             <Terminal className="w-4 h-4 text-emerald-500" />
             <span>&copy; {new Date().getFullYear()} Andy's Dev Studio. All rights reserved.</span>
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <a
+              href="https://route-weather.andy-596.workers.dev/route-weather-privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-400 transition-colors"
+            >
+              Route Atlas Privacy &amp; Disclaimers
+            </a>
+            <span className="hidden md:inline">|</span>
+            <a
+              href="/legal.html"
+              className="hover:text-emerald-400 transition-colors"
+            >
+              Studio Policies
+            </a>
+            <span className="hidden md:inline">|</span>
             <button
               onClick={() => handleTabChange('version')}
               className="flex items-center hover:text-emerald-400 transition-colors cursor-pointer"
@@ -1559,8 +1575,6 @@ export default function App() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
               <span>System Online ({CURRENT_STUDIO_VERSION})</span>
             </button>
-            <span className="hidden md:inline">|</span>
-            <span className="hidden md:inline">Forged in code, tested on the road.</span>
           </div>
         </div>
       </footer>

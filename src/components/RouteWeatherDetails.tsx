@@ -69,8 +69,20 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
 
     <section className="studio-panel">
       <h3>Before you head out</h3>
-      <p>Use an address, town or map pin. For a particular business, look up its street address and enter it in Plan.</p>
-      <p>Live traffic depends on coverage and available requests. You can still plan routes and check forecasts when traffic is unavailable. Standard routes do not check truck restrictions, and spoken directions do not automatically reroute you.</p>
+      <p>Use an address, town, live GPS, or map pin. Route Atlas uses standard driving and community OpenStreetMap data and does not guarantee commercial truck height, weight, hazmat, or bridge restrictions—always obey posted signs and verify with a dedicated commercial truck GPS.</p>
+      <p>Live traffic, forecasts, and road reports depend on coverage and provider availability. Downloadable offline maps, offline routing, and offline neural voices keep core navigation working through dead zones.</p>
+    </section>
+
+    <section className="studio-panel">
+      <h3>Independent app disclaimer &amp; official government sources</h3>
+      <p><strong>Route Atlas: GPS &amp; Weather is an independent third-party application developed by Andy’s Dev Studio.</strong> It is not affiliated with, endorsed by, or representing NOAA, the National Weather Service (NWS), Caltrans, the Federal Highway Administration (FHWA), the National Interagency Fire Center (NIFC), or any government entity. Public government feeds are displayed as-is without modification—always verify critical alerts directly with the official agencies:</p>
+      <ul>
+        <li>Weather forecasts, radar &amp; alerts: <a href="https://www.weather.gov" target="_blank" rel="noopener noreferrer">National Weather Service (weather.gov)</a> &amp; <a href="https://www.noaa.gov" target="_blank" rel="noopener noreferrer">NOAA (noaa.gov)</a></li>
+        <li>California road conditions, chain controls &amp; truck network: <a href="https://quickmap.dot.ca.gov" target="_blank" rel="noopener noreferrer">Caltrans QuickMap (quickmap.dot.ca.gov)</a> &amp; <a href="https://dot.ca.gov" target="_blank" rel="noopener noreferrer">Caltrans (dot.ca.gov)</a></li>
+        <li>State DOT road directories: <a href="https://highways.fhwa.dot.gov/traffic-info" target="_blank" rel="noopener noreferrer">FHWA (highways.fhwa.dot.gov/traffic-info)</a></li>
+        <li>Wildfire incidents &amp; perimeters: <a href="https://www.nifc.gov" target="_blank" rel="noopener noreferrer">NIFC (nifc.gov)</a></li>
+      </ul>
+      <p><strong>Privacy &amp; permissions:</strong> Route Atlas has its own dedicated <a href={demoUrl + 'route-weather-privacy.html'} target="_blank" rel="noopener noreferrer">Privacy Policy &amp; Disclaimers</a> (separate from Andy’s Dev Studio’s offline-only apps) explaining exactly why GPS location, microphone, and network access are used. We do not sell user data or run ad trackers.</p>
     </section>
 
     <footer className="studio-actions">
