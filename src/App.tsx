@@ -700,9 +700,10 @@ const TheGuildHallContent = ({ onNavigate }: { onNavigate: (tab: string) => void
               <span>Privacy Policy</span>
             </h4>
             <p className="text-xs text-zinc-500 italic mb-4">Effective Date: Oct 24, 2023 (Updated: Feb 2026)</p>
-            <p className="text-sm text-zinc-400 mb-4">I, Andy Davis, operate Andy's Dev Studio as a personal portfolio. I respect your privacy because I have no interest in your data. Applies to Infinite Drafting, Factor Hunter, and all studio software.</p>
+            <p className="text-sm text-zinc-400 mb-4">I, Andy Davis, operate Andy's Dev Studio as a personal portfolio. I respect your privacy because I have no interest in your data. Applies to Infinite Drafting, Factor Hunter, and our offline studio software.</p>
             <ul className="list-disc list-inside text-sm text-zinc-400 space-y-2">
               <li><strong className="text-zinc-300">Data Collection:</strong> This site does not use cookies for tracking or analytics. Any saved data (like Tester progress or drafting state) stays on your device via <code className="bg-zinc-950 px-1 py-0.5 rounded text-emerald-300">localStorage</code>.</li>
+              <li><strong className="text-zinc-300">Route Atlas: GPS &amp; Weather:</strong> Because Route Atlas uses live GPS, optional microphone (voice/CB), and public weather/DOT feeds, it is governed by its own dedicated <a href="https://route-weather.andy-596.workers.dev/route-weather-privacy.html" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">Route Atlas Privacy Policy &amp; Government Data Disclaimer</a>.</li>
               <li><strong className="text-zinc-300">Communications:</strong> If you contact me at <a href="mailto:andys.dev.studio@gmail.com" className="text-emerald-400 underline">andys.dev.studio@gmail.com</a>, I will see your info. I will never sell it or share it.</li>
             </ul>
             <div className="mt-4 pt-3 border-t border-zinc-800">
