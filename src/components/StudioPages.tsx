@@ -18,8 +18,11 @@ export function RouteWeatherCard({ onOpenProject }: { onOpenProject?: (id: strin
       <span className="studio-kicker">MAPS &amp; WEATHER</span>
       <h3>Route Atlas: GPS &amp; Weather</h3>
       <p>Plan a drive around the forecast along your route. Try radar, state road reports, emergency alerts, and available live traffic before deciding whether the Android app is right for you.</p>
-      <div className="studio-tags"><span>Live browser demo</span><span>Android · $9.99 planned</span></div>
-      <button className="drafting-button" onClick={() => onOpenProject?.('route-weather')}>Explore Route Atlas <ArrowRight size={16} /></button>
+      <div className="studio-tags"><span>Live browser demo</span><span>Google Play · $9.99 one-time</span></div>
+      <div className="studio-actions" style={{ marginTop: '12px' }}>
+        <a className="drafting-button" href="https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather&hl=en_US" target="_blank" rel="noopener noreferrer">Get on Google Play · $9.99 <ArrowRight size={16} /></a>
+        <button className="studio-button" onClick={() => onOpenProject?.('route-weather')}>Try live demo <ArrowRight size={16} /></button>
+      </div>
     </div>
     <div className="route-weather-art">
       <img src="/assets/route-weather.svg" alt="Route Atlas: GPS & Weather app icon" width="192" height="192" />

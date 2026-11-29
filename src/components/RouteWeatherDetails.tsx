@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, CloudSun, Map, Route } from 'lucide-react';
 import { ContextDiscussion } from './Community';
 
 const demoUrl = 'https://route-weather.andy-596.workers.dev/';
+const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather&hl=en_US';
 
 export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
   return <article className="studio-page route-weather-project">
@@ -9,11 +10,16 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
       <header>
         <div>
           <h1 id="route-weather-title">Route Atlas: GPS &amp; Weather</h1>
-          <p>Live browser demo</p>
+          <p>Live browser demo · Available now on Google Play</p>
         </div>
-        <a className="studio-button" href={demoUrl} target="_blank" rel="noopener noreferrer">
-          Open in a new tab <ArrowUpRight size={15} />
-        </a>
+        <div className="studio-actions" style={{ margin: 0 }}>
+          <a className="drafting-button" href={playStoreUrl} target="_blank" rel="noopener noreferrer">
+            Get on Google Play · $9.99 <ArrowUpRight size={15} />
+          </a>
+          <a className="studio-button" href={demoUrl} target="_blank" rel="noopener noreferrer">
+            Open demo in new tab <ArrowUpRight size={15} />
+          </a>
+        </div>
       </header>
       <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
         allow="geolocation https://route-weather.andy-596.workers.dev" />
@@ -24,7 +30,12 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
       <div>
         <h2 id="route-weather-intro">See the weather you’ll drive into.</h2>
         <p>A forecast at either end can miss what’s happening along the way. Route Atlas: GPS &amp; Weather puts forecasts on your route at the times you expect to reach them, so you can see where conditions might change.</p>
-        <div className="studio-tags"><span>Google Play release planned</span><span>$9.99 US · one-time purchase</span></div>
+        <div className="studio-tags"><span>Available on Google Play (Early Access)</span><span>$9.99 US · one-time purchase</span></div>
+        <div className="studio-actions" style={{ marginTop: '14px' }}>
+          <a className="drafting-button" href={playStoreUrl} target="_blank" rel="noopener noreferrer">
+            Get on Google Play · $9.99 <ArrowUpRight size={15} />
+          </a>
+        </div>
       </div>
       <img src="/assets/route-weather.svg" alt="Route Atlas: GPS & Weather app icon" width="192" height="192" />
     </section>
