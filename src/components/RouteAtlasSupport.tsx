@@ -16,11 +16,11 @@ export function RouteAtlasSupport() {
       <button type="button" className="studio-button" aria-pressed={kind==='Bug report'} onClick={()=>{setKind('Bug report');setNotice('');}}><Bug size={16}/> Report a bug</button>
       <button type="button" className="studio-button" aria-pressed={kind==='Feature request'} onClick={()=>{setKind('Feature request');setNotice('');}}><Lightbulb size={16}/> Suggest a feature</button>
       <a className="studio-button" href="#rookery"><ClipboardList size={16}/> Community &amp; bug tracker</a>
-      <a className="studio-button" href="https://discord.gg/nXtrdRYWfH" target="_blank" rel="noopener noreferrer"><MessageSquare size={16}/> Join Discord</a>
+      <a className="studio-button" href="https://discord.gg/nXtrdRYWfH" target="_blank" rel="noopener noreferrer"><MessageSquare size={16}/> Join the studio Discord</a>
     </div>
     <form className="studio-report community-compose" onSubmit={e=>{e.preventDefault();if(!description.trim())return;window.location.href='mailto:andys.dev.studio@gmail.com?subject='+encodeURIComponent('[Route Atlas] '+kind)+'&body='+encodeURIComponent(report());setNotice('Review and send the draft in your email app. Nothing has been submitted yet.');}}>
       <h3>{kind}</h3>
-      <p>No community membership is required to prepare a private email report. Public discussions and bug tracking use your existing studio identity.</p>
+      <p>No community membership is required to prepare a private email report. Public discussions and bug tracking use your existing studio identity. Discord membership is separate; follow the server’s verification instructions when joining.</p>
       <div className="studio-two-column">
         <label>App version (optional)<input value={version} maxLength={40} onChange={e=>setVersion(e.target.value)} placeholder="e.g. 0.40"/></label>
         <label>Device (optional)<input value={device} maxLength={100} onChange={e=>setDevice(e.target.value)} placeholder="e.g. Galaxy Note 20"/></label>
@@ -35,6 +35,6 @@ export function RouteAtlasSupport() {
     </form>
     <h3>Known issues &amp; development</h3>
     <p><strong>v0.40 — Set Dest without an active route:</strong> A fix is pending. Try planning the trip through the Plan Trip menu instead. Verify your route before driving.</p>
-    <p><strong>International offline maps:</strong> UK, India, Australia and Israel are development targets, not yet confirmed available downloads.</p>
+    <p><strong>International offline maps:</strong> International pilot downloads are being tested on Android. Offline map display and routing are not yet verified; international coverage is not part of the current public release.</p>
   </section>;
 }
