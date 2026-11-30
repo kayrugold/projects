@@ -30,6 +30,7 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
           <a className="studio-button" href={demoUrl} target="_blank" rel="noopener noreferrer">
             Open demo in new tab <ArrowUpRight size={15} />
           </a>
+          <button type="button" className="studio-button" onClick={() => document.getElementById("route-atlas-support")?.scrollIntoView({block:"start"})}>Support &amp; bug reports</button>
         </div>
       </header>
       <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
