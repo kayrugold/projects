@@ -1,8 +1,18 @@
-import { ArrowLeft, ArrowUpRight, CloudSun, Map, Route } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CloudSun, Map, Mic, Route } from 'lucide-react';
 import { ContextDiscussion } from './Community';
 
 const demoUrl = 'https://route-weather.andy-596.workers.dev/';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather&hl=en_US';
+
+const routerCommands = [
+  ['Navigate to a destination', 'Navigate to Stockton', 'Take me to Stockton'],
+  ['Open radar', 'Show radar', 'Open radar'],
+  ['Change your view', 'Zoom out four times', 'Return to drive mode'],
+  ['Show or hide forecast points', 'Toggle weather points'],
+  ['Tune the CB', 'Channel 17', 'Switch to channel 19'],
+  ['Start transmitting on the CB', 'Transmit', 'Key mic'],
+] as const;
+
 
 export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
   return <article className="studio-page route-weather-project">
@@ -56,6 +66,18 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
         <h3>GPS and spoken turns</h3>
         <p>Follow your position on the map and switch spoken directions on or off during a planned trip.</p>
       </div>
+    </section>
+
+    <section className="studio-panel" aria-labelledby="router-voice-guide">
+      <h2 id="router-voice-guide" className="flex items-center gap-2"><Mic size={20} aria-hidden="true" /> Meet Router</h2>
+      <p><strong>Router</strong> is your wake word. On Android, allow microphone access and turn on <strong>Hands-Free “Router”</strong> in the app menu. Say <strong>“Router”</strong> followed by what you want to do. You can also tap the mic and say the command directly. Some commands require a newer build.</p>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        {routerCommands.map(([task, ...phrases]) => <div key={task} className="rounded-md border border-white/10 p-3">
+          <dt className="font-semibold">{task}</dt>
+          {phrases.map(phrase => <dd key={phrase}>“Router, {phrase.charAt(0).toLowerCase() + phrase.slice(1)}”</dd>)}
+        </div>)}
+      </dl>
+      <p>For CB, both drivers need a connection, the same channel, and reception range that reaches each other. Say <strong>“Router, channel 17”</strong>, then <strong>“Router, transmit”</strong> when you’re ready to speak.</p>
     </section>
 
     <section className="studio-panel route-weather-video" aria-labelledby="route-weather-preview-video">
