@@ -33,7 +33,7 @@ const NavItem = ({ icon: Icon, label, onClick, active = false }: { icon: React.E
       }`}
   >
     <Icon className={`w-5 h-5 ${active ? 'text-emerald-400' : 'text-zinc-500 group-hover:text-emerald-400'}`} />
-    <span className="font-medium tracking-wide">{label}<span className="studio-nav-subtitle">{({'The Field Desk': 'Start here', 'The Forge': 'Tools & experiments', 'The Ledger': 'Software & releases', 'The Cargo Bay': 'Freebies, assets & merch', 'The Chronicles': 'Development journal', 'The Guild Hall': 'About, contact & policies', 'The Rookery': 'Feedback workshop', 'The Manifest': 'Website changelog'} as Record<string, string>)[label]}</span></span>
+    <span className="font-medium tracking-wide">{label}<span className="studio-nav-subtitle">{({'The Field Desk': 'Start here', 'The Forge': 'Tools & experiments', 'The Ledger': 'Apps, software & releases', 'The Cargo Bay': 'Freebies, assets & merch', 'The Chronicles': 'Development updates & journal', 'The Guild Hall': 'About, contact & policies', 'The Rookery': 'Community, support & bug reports', 'The Manifest': 'Website changelog'} as Record<string, string>)[label]}</span></span>
   </button>
 );
 

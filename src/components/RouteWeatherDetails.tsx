@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, CloudSun, Map, Mic, Route } from 'lucide-react';
 import { ContextDiscussion } from './Community';
+import { RouteAtlasSupport } from './RouteAtlasSupport';
 
 const demoUrl = 'https://route-weather.andy-596.workers.dev/';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather&hl=en_US';
@@ -29,6 +30,7 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
           <a className="studio-button" href={demoUrl} target="_blank" rel="noopener noreferrer">
             Open demo in new tab <ArrowUpRight size={15} />
           </a>
+          <button type="button" className="studio-button" onClick={() => document.getElementById("route-atlas-support")?.scrollIntoView({block:"start"})}>Support &amp; bug reports</button>
         </div>
       </header>
       <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
@@ -119,10 +121,11 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
       <p><strong>Privacy &amp; permissions:</strong> Route Atlas has its own dedicated <a href={demoUrl + 'route-weather-privacy.html'} target="_blank" rel="noopener noreferrer">Privacy Policy &amp; Disclaimers</a> (separate from Andy’s Dev Studio’s offline-only apps) explaining exactly why GPS location, microphone, and network access are used. We do not sell user data or run ad trackers.</p>
     </section>
 
+    <RouteAtlasSupport />
     <footer className="studio-actions">
       <button className="studio-button" onClick={onGoHome}><ArrowLeft size={15} /> The Field Desk</button>
       <a className="studio-button" href="#route-weather-demo-and-feedback">The Chronicles</a>
-      <a className="studio-button" href="mailto:andys.dev.studio@gmail.com?subject=Route%20Atlas%20feedback">Send feedback</a>
+      <a className="studio-button" href="#rookery">Support &amp; community</a>
       <a className="studio-button" href={demoUrl + 'route-weather-privacy.html'} target="_blank" rel="noopener noreferrer">Privacy policy</a>
       <a className="studio-button" href="https://github.com/kayrugold/route-weather/archive/refs/tags/v0.21.zip">Download GPLv3 source</a>
     </footer>
