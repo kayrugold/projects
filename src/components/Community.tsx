@@ -87,7 +87,7 @@ function PrivateSupportInbox(){
   const {identity,config}=useContext(CommunityContext);
   const [open,setOpen]=useState(false),[reports,setReports]=useState<SupportReport[]>([]),[offset,setOffset]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
   const generation=useRef(0);
-  const allowed=!!identity&&identity.id===config?.moderator&&!!config.supportReady;
+  const allowed=!!identity&&identity.id===config?.moderator&&!!config.supportInboxReady;
   async function load(){
     if(!allowed)return;
     const current=++generation.current;setBusy(true);setNotice('');

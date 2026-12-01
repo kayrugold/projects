@@ -1,14 +1,11 @@
-# Private support inbox deployment
+# Private support inbox rollout
 
-This additive feature uses the existing community DB binding, SITE_ORIGIN, ABUSE_SALT, Turnstile site key/secret, and moderator fingerprint. No new service or secret is required if those existing bindings are functional.
+1. Verify that the production Pages project binds `DB` to `andysdevstudio-community`, and that the configured moderator fingerprint identifies an active community member. Keep the existing moderator key and browser identity.
+2. Test with a separate preview D1 database, preview-specific `SITE_ORIGIN`, and synthetic data. Enable `SUPPORT_INTAKE_ENABLED=true` only in that preview for testing. Confirm a real Turnstile submission, moderator listing and status update, email fallback, and mobile layout.
+3. Before migration, record the production D1 Time Travel bookmark and export a private SQL backup. Keep the dump outside GitHub and public storage. Validate the export with a restore into an isolated local SQLite database. Apply `community/support-inbox.sql` to the verified production database, then confirm the new table and index.
+4. Review the public disclosure and decide how long live reports and backup copies should be kept and who will handle removal requests. The current implementation has no automatic report expiration. Set a retention and deletion process before enabling production intake.
+5. Deploy the tested commit with intake disabled. Confirm community health and email fallback. Set `SUPPORT_INTAKE_ENABLED=true` on the production Pages deployment and confirm `/api/community/config` returns `supportReady: true`. Run one clearly labeled synthetic report through intake and the moderator inbox, then close it.
+6. For the daily briefing, set a dedicated 64-character lowercase hex random secret as `SUPPORT_SUMMARY_TOKEN` in production Pages and as an Actions secret in the private operations repository. Keep it out of preview configuration. The endpoint returns only totals by status and the number received in the last 24 hours. It grants no access to the moderator inbox.
+7. To pause intake, remove or disable `SUPPORT_INTAKE_ENABLED` and redeploy. Existing reports remain available to the authenticated moderator inbox and the aggregate briefing. A code rollback can leave the additive D1 schema in place.
 
-1. Review and test the pull request and its build checks.
-2. Back up the existing Cloudflare D1 community database. Run community/support-inbox.sql against that exact database in the Cloudflare D1 console. Do not replace or reset the database.
-3. Deploy the reviewed branch to the production Pages site.
-4. Confirm /api/community/config returns supportReady=true.
-5. Submit a synthetic report via the website, passing Turnstile. Record the receipt ID.
-6. Open The Rookery with the existing moderator identity and find the Private customer support inbox. Confirm the synthetic report and change its status to closed.
-7. Verify a signed non-moderator identity cannot read or update reports, anonymous GET/POST cannot retrieve reports, invalid/replayed Turnstile tokens fail, and public boards do not expose report content.
-8. Check mobile layout and email fallback.
-
-Reports contain no requested contact information, so replies to anonymous submitters are not supported yet. Reports remain private; no Discord forwarding or analytics integration is enabled. Establish a retention/deletion policy and update privacy disclosures before enabling public intake. The migration is additive; the existing email fallback is retained when supportReady is false. Do not delete the database or its existing tables during rollback.
+Reports do not ask for contact information. Customers who need a reply can choose email. The public form directs deletion requests to the studio email and asks customers to supply their report reference. Do not forward report text to Discord, GitHub, or the briefing.
