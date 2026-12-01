@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import { canonical, handleCommunity, hex } from './api.mjs';
 import { localDatabase } from './local.mjs';
 
@@ -91,4 +93,22 @@ test('private intake, moderator access and aggregate-only briefing', async t => 
     newLast24Hours: 1,
     counts: { open: 0, investigating: 0, planned: 0, fixed: 0, closed: 1 },
   });
+});
+
+test('support migration is repeatable and preserves existing community identity and posts', t => {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  db.exec('DROP TABLE support_reports');
+  db.prepare('INSERT INTO members(id,public_key,created) VALUES(?,?,?)').run('member', 'public-key', 1);
+  db.prepare('INSERT INTO entries(id,kind,project,title,body,author,created) VALUES(?,?,?,?,?,?,?)')
+    .run('post', 'forum', 'Studio', 'Title', 'Existing post', 'member', 2);
+
+  const sql = readFileSync(new URL('./support-inbox.sql', import.meta.url), 'utf8');
+  db.exec(sql);
+  db.exec(sql);
+  assert.equal(db.prepare("SELECT public_key FROM members WHERE id='member'").get().public_key, 'public-key');
+  assert.equal(db.prepare("SELECT body FROM community_entries WHERE id='post'").get().body, 'Existing post');
+  assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='support_reports_created'").get().name, 'support_reports_created');
+  assert.equal(db.prepare('SELECT COUNT(*) AS total FROM support_reports').get().total, 0);
 });
