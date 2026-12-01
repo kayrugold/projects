@@ -51,7 +51,7 @@ export function RouteAtlasSupport() {
 
       <h3>{kind}</h3>
       <p>You can send a private report without a studio account. If you want a reply, use the email option.</p>
-      {config?.supportReady && <p className="studio-footnote">The studio moderator can read the report text and any app version or device you provide. The site records submission time and status, and Cloudflare processes network information for spam prevention. The daily studio briefing receives only counts. To request deletion, email the studio with the reference shown after submission.</p>}
+      {config?.supportReady && <p className="studio-footnote">The studio moderator can read the report text and any app version or device you provide. The site records submission time and status, and Cloudflare processes network information for spam prevention. The daily studio briefing receives only counts. To request deletion, email the studio with the reference shown after submission. <a className="studio-text-link" href="/privacy.html#website-support">Support privacy details</a></p>}
       <div className="studio-two-column">
         <label>App version (optional)<input value={version} maxLength={40} onChange={e=>setVersion(e.target.value)} placeholder="e.g. 0.40"/></label>
         <label>Device (optional)<input value={device} maxLength={100} onChange={e=>setDevice(e.target.value)} placeholder="e.g. Galaxy Note 20"/></label>
