@@ -82,6 +82,36 @@ function Post({entry,onChange}:{key?:React.Key;entry:Entry;onChange:()=>void}) {
     </div></details>}</div><span role="status">{busy?'Working…':notice}</span>
   </article>;
 }
+type SupportReport={id:string;kind:string;version:string;device:string;description:string;created:number;status:string};
+function PrivateSupportInbox(){
+  const {identity,config}=useContext(CommunityContext);
+  const [open,setOpen]=useState(false),[reports,setReports]=useState<SupportReport[]>([]),[offset,setOffset]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+  const generation=useRef(0);
+  const allowed=!!identity&&identity.id===config?.moderator&&!!config.supportInboxReady;
+  async function load(){
+    if(!allowed)return;
+    const current=++generation.current;setBusy(true);setNotice('');
+    try{const data=await communityRequest('support-desk',{offset},identity!);if(current===generation.current)setReports(data.reports||[]);}
+    catch(e){if(current===generation.current){setReports([]);setNotice((e as Error).message);}}
+    finally{if(current===generation.current)setBusy(false);}
+  }
+  useEffect(()=>{setReports([]);if(open&&allowed)void load();return()=>{generation.current++;};},[open,offset,identity,allowed]);
+  if(!allowed)return null;
+  return <details className="community-desk" onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary>Private customer support inbox</summary>
+    <p className="community-note">Route Atlas reports submitted through the website. Only the studio moderator can read these reports. Do not publish customer details without permission.</p>
+    <button className="studio-text-link" disabled={busy} onClick={load}>Refresh inbox</button>
+    <p role="status">{busy?'Loading…':notice}</p>
+    {!busy&&!notice&&reports.length===0&&<p>No private support reports on this page.</p>}
+    {reports.slice(0,50).map(r=><article key={r.id} className="community-post">
+      <div className="community-meta"><span>{r.kind} · {when(r.created)}</span><span>{r.id}</span></div>
+      <p>Version: {r.version||'Not provided'} · Device: {r.device||'Not provided'}</p>
+      <p className="community-body">{r.description}</p>
+      <label>Status<select disabled={busy} value={r.status} onChange={async e=>{const status=e.target.value;setBusy(true);setNotice('');try{await communityRequest('support-status',{id:r.id,status},identity!);await load();}catch(err){setNotice((err as Error).message);setBusy(false);}}}>{['open','investigating','planned','fixed','closed'].map(s=><option key={s}>{s}</option>)}</select></label>
+    </article>)}
+    <div className="community-post-actions"><button disabled={busy||offset===0} onClick={()=>setOffset(v=>Math.max(0,v-50))}>Previous</button><span>Page {offset/50+1}</span><button disabled={busy||reports.length<51} onClick={()=>setOffset(v=>v+50)}>Next</button></div>
+  </details>;
+}
 function ModeratorDesk({onChange}:{onChange:()=>void}) {
   const {identity}=useContext(CommunityContext);
   const [view,setView]=useState('reported'),[offset,setOffset]=useState(0),[open,setOpen]=useState(false),[entries,setEntries]=useState<Entry[]>([]),[members,setMembers]=useState<{id:string;created:number}[]>([]),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[more,setMore]=useState(false);
@@ -121,7 +151,7 @@ export function CommunityHub({context}:{context?:{scope:string;title:string}}) {
       {composing&&<Composer key={`${board}:${context?.scope||filter}`} kind={board} project={context?.scope || (filter==='All subjects'?'Studio':filter)} fixedProject={!!context} onPosted={()=>{setComposing(false);refresh();}}/>}
       {feedError&&<p role="status">{feedError}</p>}{loading?<p>Loading conversations…</p>:filtered.length?<div className="community-topics">{filtered.map(e=><button className="community-topic" key={e.id} onClick={()=>change(board,e.id)}>{!context&&<span className="community-tag">{scopeTitle(e.project)}{board==='bug'?` · ${e.status}`:''}</span>}<Badges entry={e}/><strong>{e.deleted?'[Deleted post]':e.title}</strong><span>{raven(e.author)} · {when(e.created)} · {e.replies||0} replies{board==='bug'?` · BUG-${e.id.slice(0,8)}`:''}</span></button>)}</div>:<div className="community-empty"><p>{filter!=='All subjects'?'No conversations match these filters.':context?'Have a question or something to add? Start the conversation.':'Room for the first conversation. What have you been exploring?'}</p></div>}
     </>}
-    {!!identity && identity.id===config?.moderator&&<ModeratorDesk onChange={refresh}/>}
+    {!!identity && identity.id===config?.moderator&&<><ModeratorDesk onChange={refresh}/><PrivateSupportInbox/></>}
     <details className="community-guidelines"><summary>A few house rules</summary><p className="community-note">Be curious. Be kind. No spam, harassment, or personal information. Posts and fingerprints are public and may be moderated. Latest 100 topics; up to 200 replies per thread are shown. Use Refresh to check for new replies.</p></details>
   </section>;
 }

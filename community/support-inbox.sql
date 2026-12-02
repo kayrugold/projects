@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS support_reports (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('Bug report','Feature request')), version TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', description TEXT NOT NULL, created INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','investigating','planned','fixed','closed')));
+CREATE INDEX IF NOT EXISTS support_reports_created ON support_reports(created DESC,id);
