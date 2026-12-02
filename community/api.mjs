@@ -23,6 +23,12 @@ async function readBody(request) {
 }
 const supportStatuses = ['open', 'investigating', 'planned', 'fixed', 'closed'];
 
+function supportIntakeConfigured(env) {
+  return env.SUPPORT_INTAKE_ENABLED === 'true'
+    && [env.TURNSTILE_SITE_KEY, env.TURNSTILE_SECRET, env.ABUSE_SALT]
+      .every(value => typeof value === 'string' && value.trim().length > 0);
+}
+
 async function supportInboxReady(env) {
   if (env.LOCAL_PREVIEW === true || !/^[a-f0-9]{64}$/.test(env.MODERATOR_KEY_ID ?? '')) return false;
   const row = await env.DB.prepare(`
@@ -74,8 +80,8 @@ export async function handleCommunity(request, env) {
     if (request.method === 'GET') {
       if (path === '/api/community/support-summary') return await supportSummary(request, env, now);
       if (path.endsWith('/config')) {
-        const inboxReady = url.origin === origin && await supportInboxReady(env);
-        return reply({ local, siteKey: local ? null : env.TURNSTILE_SITE_KEY, moderator: env.MODERATOR_KEY_ID || '', supportReady: inboxReady && env.SUPPORT_INTAKE_ENABLED === 'true', supportInboxReady: inboxReady });
+        const inboxReady = url.origin === origin && await supportInboxReady(env).catch(() => false);
+        return reply({ local, siteKey: local ? null : env.TURNSTILE_SITE_KEY, moderator: env.MODERATOR_KEY_ID || '', supportReady: inboxReady && supportIntakeConfigured(env), supportInboxReady: inboxReady });
       }
       if (path.endsWith('/entries')) {
         const kind = url.searchParams.get('kind') || 'forum', parent = url.searchParams.get('parent');
@@ -100,7 +106,7 @@ export async function handleCommunity(request, env) {
     let data; try { data = JSON.parse(raw); } catch { fail('Invalid JSON.'); }
     if (!data || typeof data !== 'object' || Array.isArray(data)) fail('Invalid request.');
     if (path === '/api/community/support-submit') {
-      if (env.SUPPORT_INTAKE_ENABLED !== 'true' || !await supportInboxReady(env)) fail('Private support intake is currently unavailable. Please use email.', 503);
+      if (!supportIntakeConfigured(env) || !await supportInboxReady(env)) fail('Private support intake is currently unavailable. Please use email.', 503);
       const kind = data.kind;
       if (!['Bug report','Feature request'].includes(kind)) fail('Unknown report type.');
       const description = text(data.description,3000,10);

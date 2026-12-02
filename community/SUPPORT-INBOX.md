@@ -9,3 +9,16 @@
 7. To pause intake, remove or disable `SUPPORT_INTAKE_ENABLED` and redeploy. Existing reports remain available to the authenticated moderator inbox and the aggregate briefing. A code rollback can leave the additive D1 schema in place.
 
 Reports do not ask for contact information. Customers who need a reply can choose email. The public form directs deletion requests to the studio email and asks customers to supply their report reference. Do not forward report text to Discord, GitHub, or the briefing.
+
+## Retention and deletion
+
+Confirm the retention schedule with the studio owner before enabling intake. A starting policy is a monthly review of closed or fixed reports older than 90 days from submission. Review older active reports before deciding whether they are still needed. Agree on when to remove the private migration export and record when the D1 Time Travel window expires.
+
+The studio owner receives removal requests by email. Verify the report reference in the private inbox. For an approved removal, use the matching UUID to select a single row by `id` in the verified production `support_reports` table. Check that it is the intended report, delete that row by the same `id`, and verify the row is gone. Keep an internal record of the action date and outcome without copying the report. A closed status leaves report content stored. Database backups may retain a copy until their retention expires.
+
+## Release evidence and recovery
+
+- Keep preview on a separate D1 database with a test moderator and preview-specific Turnstile configuration. Use the deployed preview origin for both `SITE_ORIGIN` and the Turnstile hostname allowlist. Keep the production summary credential out of preview.
+- Record the current production Pages deployment and a fresh D1 recovery bookmark before the migration. Restore the private export into a temporary SQLite database, verify integrity and compare table counts without printing customer data. Keep the backup and bookmark outside GitHub.
+- Before enabling intake, verify the original moderator browser can use the signed inbox on production. Confirm `supportInboxReady` is true and `supportReady` is false. The form requires both Turnstile settings and an abuse salt.
+- If there is a production problem, disable intake and use the recorded previous Pages deployment as needed. Leave the additive table in place. Use D1 recovery only for verified data damage, after accounting for newer community writes that restoration would rewind.

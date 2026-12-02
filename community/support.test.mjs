@@ -54,7 +54,19 @@ test('private intake, moderator access and aggregate-only briefing', async t => 
   assert.equal(disabled.supportInboxReady, true);
   assert.equal((await call('support-submit', report)).status, 503);
   env.SUPPORT_INTAKE_ENABLED = 'true';
+  // A whitespace-only intake setting must keep the form disabled.
+  const siteKey = env.TURNSTILE_SITE_KEY;
+  env.TURNSTILE_SITE_KEY = ' ';
+  const missingSiteKey = await (await call('config')).json();
+  assert.equal(missingSiteKey.supportReady, false);
+  assert.equal(missingSiteKey.supportInboxReady, true);
+  assert.equal((await call('support-submit', report)).status, 503);
+  env.TURNSTILE_SITE_KEY = siteKey;
   assert.equal((await (await call('config')).json()).supportReady, true);
+  const unavailableDB = { ...env, DB: { prepare() { throw new Error('Database unavailable'); } } };
+  const configResponse = await handleCommunity(await request('config'), unavailableDB);
+  assert.equal(configResponse.status, 200);
+  assert.equal((await configResponse.json()).supportReady, false);
   assert.equal((await call('support-submit', report, null, 'https://preview.example')).status, 404);
 
   let redeemed = false;
