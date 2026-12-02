@@ -1576,6 +1576,16 @@ export default function App() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
               <span>System Online ({CURRENT_STUDIO_VERSION})</span>
             </button>
+            <span className="hidden md:inline">|</span>
+            <a
+              href="https://ads-business-ops.pages.dev/dashboard/council/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 hover:text-amber-400 transition-colors"
+              title="Private owner operations (Cloudflare Access protected)"
+            >
+              Studio Ops
+            </a>
           </div>
         </div>
       </footer>
