@@ -4,6 +4,9 @@ import App from './App.tsx';
 import { CommunityProvider } from './components/Community';
 import './index.css';
 import { registerSW } from 'virtual:pwa-register';
+import { startWebsiteAnalytics } from './websiteAnalytics.mjs';
+
+const setAnalyticsEligibility = import.meta.env.VITE_STUDIO_ANALYTICS === 'true' ? startWebsiteAnalytics() : undefined;
 
 const updateSW = registerSW({
   onNeedRefresh() {
@@ -18,6 +21,6 @@ const updateSW = registerSW({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <CommunityProvider><App /></CommunityProvider>
+    <CommunityProvider onIdentityLoaded={setAnalyticsEligibility}><App /></CommunityProvider>
   </StrictMode>,
 );
