@@ -3,6 +3,7 @@ import { ContextDiscussion } from './Community';
 import { RouteAtlasSupport } from './RouteAtlasSupport';
 
 const demoUrl = 'https://route-weather.andy-596.workers.dev/';
+const demoEmbedOrigin = 'https://andysdevstudio.pages.dev';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather&hl=en_US';
 
 const routerCommands = [
@@ -33,9 +34,11 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
           <button type="button" className="studio-button" onClick={() => document.getElementById("route-atlas-support")?.scrollIntoView({block:"start"})}>Support &amp; bug reports</button>
         </div>
       </header>
-      <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
-        allow="geolocation https://route-weather.andy-596.workers.dev" />
-      <p className="studio-footnote">Open Plan, enter a start and destination, and calculate a route. Select a forecast point along the route, or try Radar and Layers. If location or voice access is unavailable in the preview, open it in a new tab.</p>
+      {window.location.origin === demoEmbedOrigin
+        ? <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
+            allow="geolocation https://route-weather.andy-596.workers.dev" />
+        : <p className="studio-footnote">Use Open demo in new tab to try Route Atlas from this preview.</p>}
+      <p className="studio-footnote">Open Plan, enter a start and destination, and calculate a route. Select a forecast point along the route, or try Radar and Layers. Open the demo in a new tab to use its location or voice features.</p>
     </section>
 
     <section className="studio-welcome drafting-grid route-weather-intro" aria-labelledby="route-weather-intro">

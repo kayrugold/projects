@@ -146,3 +146,33 @@
 .drafting-hero .drafting-price { font-size: 32px; }
 .drafting-hero .drafting-lead { line-height: 1.6; font-size: 13px; }
 @media (min-width: 480px) { .drafting-hero .drafting-edition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@layer components {
+  #studio-analytics-settings {
+    position: fixed;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    left: 0.75rem;
+    z-index: 100;
+    max-width: min(26rem, calc(100vw - 1.5rem));
+    padding: 0.5rem;
+    border: 1px solid #71717a;
+    border-radius: 0.5rem;
+    background: #18181b;
+    color: #fafafa;
+    font: 0.875rem/1.5 system-ui, sans-serif;
+  }
+
+  #studio-analytics-settings button {
+    min-height: 2.75rem;
+    padding: 0.375rem 0.5rem;
+    cursor: pointer;
+  }
+
+  #studio-analytics-settings :is(button, a):focus-visible {
+    outline: 2px solid #6ee7b7;
+    outline-offset: 2px;
+  }
+
+  #studio-analytics-settings a {
+    text-decoration: underline;
+  }
+}

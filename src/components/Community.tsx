@@ -6,8 +6,9 @@ const scopes = [{id:'Studio',title:'Studio'}, {id:'Route Weather',title:'Route A
 const scopeTitle = (id:string) => scopes.find(s=>s.id===id)?.title || id;
 import './community.css';
 const CommunityContext = createContext<{ identity:Identity|null; setIdentity:(i:Identity)=>void; config:Configuration|null; error:string; retry:()=>void }>({ identity:null,setIdentity:()=>{},config:null,error:'',retry:()=>{} });
-export function CommunityProvider({children}:{children:React.ReactNode}) {
-  const [identity,setIdentity]=useState<Identity|null>(null), [config,setConfig]=useState<Configuration|null>(null), [error,setError]=useState('');
+export function CommunityProvider({children,onIdentityLoaded}:{children:React.ReactNode;onIdentityLoaded?:(analyticsAllowed:boolean)=>void}) {
+  const [identity,storeIdentity]=useState<Identity|null>(null), [config,setConfig]=useState<Configuration|null>(null), [error,setError]=useState('');
+  const setIdentity=(next:Identity|null)=>{ onIdentityLoaded?.(!next); storeIdentity(next); };
   const retry=()=>{ setError(''); communityRequest('config').then(setConfig).catch(e=>setError(e.message)); };
   useEffect(()=>{ retry(); loadIdentity().then(setIdentity).catch(e=>setError(e.message)); },[]);
   return <CommunityContext.Provider value={{identity,setIdentity,config,error,retry}}>{children}</CommunityContext.Provider>;
