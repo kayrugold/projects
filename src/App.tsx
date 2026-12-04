@@ -58,6 +58,17 @@ const PinterestIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const XIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
 const SocialLink = ({ icon: Icon, label, href }: { icon: React.ElementType, label: string, href: string }) => (
   <a
     href={href}
@@ -1496,6 +1507,7 @@ export default function App() {
               <SocialLink icon={MessageSquare} label="Discord" href="https://discord.gg/nXtrdRYWfH" />
               <SocialLink icon={Instagram} label="Instagram" href="https://instagram.com/andysdevstudio" />
               <SocialLink icon={Youtube} label="YouTube" href="https://www.youtube.com/@andysdevstudio" />
+              <SocialLink icon={XIcon} label="X" href="https://x.com/andysdevstudio" />
             </div>
 
             <div className="grid grid-cols-5 gap-2 mt-4 pt-4 border-t border-zinc-800/50">
