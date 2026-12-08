@@ -34,12 +34,13 @@ function liveEnabled(env) {
   return env.MERCH_LIVE_FULFILLMENT !== "false";
 }
 
-async function printify(env, path, body) {
+async function printify(env, path, body, method) {
   const id = shopId(env);
   assert(/^\d+$/.test(id), 503, "Merch service is unavailable.");
+  const reqMethod = method || (body ? "POST" : "GET");
   return provider(`${PRINTIFY}/shops/${id}/${path}`, env.PRINTIFY_TOKEN, body ? {
-    method:"POST", headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
-  } : {});
+    method:reqMethod, headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
+  } : {method:reqMethod});
 }
 
 async function stripe(env, path, params, key) {
@@ -247,11 +248,111 @@ async function salesSummary(request, env) {
   });
 }
 
+function summarizeAdminProduct(product) {
+  const enabledVariants = (product.variants || []).filter(v => v.is_enabled);
+  const prices = enabledVariants.map(v => v.price).filter(n => Number.isSafeInteger(n) && n > 0);
+  const costs = enabledVariants.map(v => v.cost).filter(n => Number.isSafeInteger(n) && n >= 0);
+  const minPrice = prices.length ? Math.min(...prices) : 0;
+  const maxPrice = prices.length ? Math.max(...prices) : 0;
+  const minCost = costs.length ? Math.min(...costs) : 0;
+  const tags = Array.isArray(product.tags) ? product.tags : [];
+  const images = (product.images || [])
+    .filter(im => typeof im?.src === "string" && im.src.startsWith("https://"))
+    .map(im => ({src:im.src,position:im.position || "",isDefault:Boolean(im.is_default)}))
+    .sort((a,b) => Number(b.isDefault) - Number(a.isDefault));
+  const group = audience(product) || "other";
+  return {
+    id:product.id,
+    title:product.title || "Untitled Draft",
+    description:String(product.description || "").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(),
+    audience:group,
+    category:tags.find(tag => categories.includes(tag)) || "work-tees",
+    tags,
+    approved:approved(product),
+    visible:Boolean(product.visible),
+    createdAt:product.created_at || null,
+    images,
+    variantCount:enabledVariants.length,
+    minPriceCents:minPrice,
+    maxPriceCents:maxPrice,
+    minCostCents:minCost,
+    estProfitCents:minPrice > 0 && minCost > 0 ? Math.max(0, minPrice - minCost) : null,
+    printifyUrl:"https://printify.com/app/store/products/1",
+    storeUrl:`https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${product.id}`,
+  };
+}
+
+function assertBridgeAuth(request, env) {
+  assert(env.COUNCIL_MERCH_BRIDGE_TOKEN?.length >= 32,503,"Council merch bridge is not configured.");
+  const auth = request.headers.get("Authorization") || "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  assert(token && sameValue(token,env.COUNCIL_MERCH_BRIDGE_TOKEN),401,"Unauthorized.");
+}
+
+async function adminReviewGet(request, env) {
+  assertBridgeAuth(request, env);
+  const all = [];
+  for (let page = 1; page <= 10; page++) {
+    const {response,data} = await printify(env,`products.json?limit=50&page=${page}`);
+    assert(response.ok && Array.isArray(data.data),502,"Unable to read Printify products.");
+    all.push(...data.data);
+    if (!data.last_page || page >= data.last_page) break;
+  }
+  const items = all.map(summarizeAdminProduct);
+  const drafts = items.filter(p => !p.approved);
+  const live = items.filter(p => p.approved);
+  return json({shopId:shopId(env),draftCount:drafts.length,liveCount:live.length,drafts,live,fetchedAt:new Date().toISOString()});
+}
+
+async function adminReviewPost(request, env) {
+  assertBridgeAuth(request, env);
+  const payload = await request.json();
+  const action = payload?.action;
+  const rawIds = Array.isArray(payload?.productIds) ? payload.productIds : (typeof payload?.productId === "string" ? [payload.productId] : []);
+  const productIds = [...new Set(rawIds.filter(id => typeof id === "string" && /^[a-z0-9]{12,64}$/i.test(id)))];
+  assert(["approve","decline"].includes(action) && productIds.length && productIds.length <= 25,400,"Invalid action or product IDs.");
+  const results = [];
+  for (const pid of productIds) {
+    try {
+      if (action === "decline") {
+        const {response} = await printify(env,`products/${pid}.json`,null,"DELETE");
+        if (!response.ok) throw new Error(`Printify delete failed (${response.status})`);
+        results.push({id:pid,ok:true,action:"declined"});
+      } else {
+        const {response,data:product} = await printify(env,`products/${pid}.json`);
+        if (!response.ok || !product) throw new Error(`Product lookup failed (${response.status})`);
+        const group = audience(product);
+        if (!group) throw new Error("Product must have either public or pfg tag.");
+        const handle = `https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${pid}`;
+        if (product?.external?.id !== `linehaul:${pid}`) {
+          if (!product.is_locked) {
+            const pub = await printify(env,`products/${pid}/publish.json`,{
+              title:true,description:true,images:true,variants:true,tags:true,keyFeatures:true,shipping_template:true
+            });
+            if (!pub.response.ok) throw new Error(`Publish failed (${pub.response.status})`);
+          }
+          const ack = await printify(env,`products/${pid}/publishing_succeeded.json`,{external:{id:`linehaul:${pid}`,handle}});
+          if (!ack.response.ok) throw new Error(`Publish ack failed (${ack.response.status})`);
+        }
+        const vis = await printify(env,`products/${pid}.json`,{visible:true},"PUT");
+        if (!vis.response.ok) throw new Error(`Visibility update failed (${vis.response.status})`);
+        results.push({id:pid,ok:true,action:"approved",audience:group,handle});
+      }
+    } catch (err) {
+      results.push({id:pid,ok:false,error:err.message || "Action failed."});
+    }
+  }
+  const succeeded = results.filter(r => r.ok).length;
+  return json({ok:succeeded > 0,action,succeeded,failed:results.length - succeeded,results},succeeded > 0 ? 200 : 502);
+}
+
 export async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/merch-api(?=\/)/,"");
   try {
     if (path === "/stripe-webhook" && request.method==="POST") return await webhook(request,env);
+    if (path === "/admin-review" && request.method==="GET") return await adminReviewGet(request,env);
+    if (path === "/admin-review" && request.method==="POST") return await adminReviewPost(request,env);
     if (request.method==="POST") {
       assert(request.headers.get("Origin") === url.origin,403,"Use the storefront to continue.");
       assert(request.headers.get("Content-Type")?.startsWith("application/json"),415,"Expected JSON.");
