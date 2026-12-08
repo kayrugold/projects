@@ -1,6 +1,228 @@
 {
   "public": [
     {
+      "id": "6b182deb56899dc28002f4c4",
+      "title": "Cold Start Winter Run | Cuffed Knit Beanie",
+      "description": "COLD START. WINTER RUN. Warm ribbed knit beanie with bold stitched front emblem for cold starts. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:2026-12-08-public-beanies",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116426
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116426
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116426
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116426
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116432
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116432
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116432
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116432
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            118271
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            118271
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118271
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118271
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116421
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116421
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116421
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116421
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "14525531558019945171"
+        },
+        {
+          "id": 116421,
+          "price": 2799,
+          "title": "Dark Grey / One size",
+          "sku": "30366950157941763448"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "97852141321873656437"
+        },
+        {
+          "id": 116426,
+          "price": 2799,
+          "title": "Olive / One size",
+          "sku": "32701776904602840227"
+        },
+        {
+          "id": 116432,
+          "price": 2799,
+          "title": "Spruce / One size",
+          "sku": "87869416993696460263"
+        },
+        {
+          "id": 118271,
+          "price": 2799,
+          "title": "Heather Grey / One size",
+          "sku": "29086465303684737481"
+        }
+      ]
+    },
+    {
       "id": "6b182de22c0eeef74f00bc4b",
       "title": "Cold Start Winter Run | Distressed Dad Hat",
       "description": "COLD START. WINTER RUN. Washed distressed twill cap with clean embroidered linehaul crest. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
