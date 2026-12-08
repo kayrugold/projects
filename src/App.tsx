@@ -1400,8 +1400,8 @@ export default function App() {
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
             >
-              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
-              <span>{mobileMenuOpen ? 'Close menu' : 'Explore the studio'}</span>
+              {mobileMenuOpen ? <X size={15} /> : <Menu size={15} />}
+              <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
             </button>
             <button
               type="button"
@@ -1438,6 +1438,14 @@ export default function App() {
           </a>
         </div>
       </header>
+
+      {mobileMenuOpen && (
+        <div
+          className="studio-drawer-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
 
       <div className="studio-shell max-w-6xl mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
 
@@ -1478,7 +1486,40 @@ export default function App() {
             )}
           </div>
 
-          <div id="studio-navigation" className={`studio-navigation ${mobileMenuOpen ? 'is-open' : ''}`}>
+          <div
+            id="studio-navigation"
+            className={`studio-navigation ${mobileMenuOpen ? 'is-open' : ''}`}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && mobileMenuOpen) {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                return;
+              }
+              if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+              const target = e.target as HTMLElement | null;
+              if (target && target.tagName === 'INPUT') return;
+              const items = Array.from(e.currentTarget.querySelectorAll('nav button')) as HTMLButtonElement[];
+              if (!items.length) return;
+              e.preventDefault();
+              const idx = items.indexOf(document.activeElement as HTMLButtonElement);
+              const next = e.key === 'ArrowDown'
+                ? (idx < 0 ? 0 : (idx + 1) % items.length)
+                : (idx <= 0 ? items.length - 1 : idx - 1);
+              items[next].focus();
+              if (isSfxOn) audio.playClick();
+            }}
+          >
+            <div className="studio-drawer-header">
+              <span>~/STUDIO-NAV · ↑↓ ENTER</span>
+              <button
+                type="button"
+                className="studio-drawer-close"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation drawer"
+              >
+                <X size={15} />
+              </button>
+            </div>
           {/* Search */}
           <div className="relative">
             <div className="relative">
