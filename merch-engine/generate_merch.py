@@ -71,6 +71,28 @@ PFG_EVERYDAY = [
     "NIGHT ROUTE / PRO CREW",
     "ROLLING / HEAVY",
 ]
+COMEDY = [
+    "I RUN ON / DIESEL & SARCASM",
+    "DON'T HONK / GOVERNED AT 65",
+    "ZERO TO SIXTY / EVENTUALLY",
+    "YES I CAN / BACK THAT UP",
+    "DISPATCH SAID / EASY LOAD",
+    "COFFEE FIRST / PRE-TRIP SECOND",
+    "CAUTION / UNCAFFEINATED DRIVER",
+    "DOT INSPECTED / CAFFEINE DETECTED",
+    "WEIGH STATION / CLOSED PLEASE",
+    "MY OTHER RIDE / HAS 18 WHEELS",
+    "NOT LOST / JUST DETOURING",
+    "TRUST ME / I'M A NIGHT DRIVER",
+    "I SPEAK FLUENT / CB RADIO",
+    "SHIFT HAPPENS / KEEP ROLLING",
+    "DOCK BUMPING / CHAMPION",
+    "SLEEP IS FOR / DAY SHIFT",
+    "POWERED BY / TRUCK STOP COFFEE",
+    "NO I WON'T / HELP YOU MOVE",
+    "STOP TAILGATING / I'M HEAVY",
+    "ALLERGIC TO / MORNING TRAFFIC",
+]
 HOLIDAY = {
     "winter-run": [
         "COLD START / WINTER RUN",
@@ -394,15 +416,19 @@ def main():
             gear["embroidery"]=True
     seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "")
     rng_copy=random.Random(seed)
-    if event:
+    roll=rng_copy.random()
+    is_holiday_item=bool(event and roll < 0.40)
+    if is_holiday_item:
         pool=HOLIDAY[event["slug"]]
         slogan=rng_copy.choice(pool) if isinstance(pool, list) else pool
+    elif (event and roll >= 0.75) or (not event and roll >= 0.60):
+        slogan=rng_copy.choice(COMEDY)
     else:
         pool=(PFG_EVERYDAY + EVERYDAY) if args.mode=="pfg" else EVERYDAY
         slogan=rng_copy.choice(pool)
     title=f"{slogan.replace(' / ',' ').title()} | {gear['name']}"
     tags=[args.mode,args.category,"merch:"+seed]
-    if event:
+    if is_holiday_item:
         tags.extend(["holiday",event["slug"]])
     description=f"{slogan.replace(' / ','. ')}. {gear['copy']} {rng_copy.choice(COPY_CLOSERS)}"
     if args.workers_ai:
