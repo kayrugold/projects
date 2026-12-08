@@ -33,7 +33,7 @@ const NavItem = ({ icon: Icon, label, onClick, active = false }: { icon: React.E
       }`}
   >
     <Icon className={`w-5 h-5 ${active ? 'text-emerald-400' : 'text-zinc-500 group-hover:text-emerald-400'}`} />
-    <span className="font-medium tracking-wide">{label}<span className="studio-nav-subtitle">{({'The Field Desk': 'Start here', 'The Forge': 'Tools & experiments', 'The Ledger': 'Software & releases', 'The Cargo Bay': 'Freebies, assets & merch', 'The Chronicles': 'Development journal', 'The Guild Hall': 'About, contact & policies', 'The Rookery': 'Feedback workshop', 'The Manifest': 'Website changelog'} as Record<string, string>)[label]}</span></span>
+    <span className="font-medium tracking-wide">{label}<span className="studio-nav-subtitle">{({'The Field Desk': 'Start here', 'The Forge': 'Tools & experiments', 'The Ledger': 'Apps, software & releases', 'The Cargo Bay': 'Freebies, assets & merch', 'The Chronicles': 'Development updates & journal', 'The Guild Hall': 'About, contact & policies', 'The Rookery': 'Community, support & bug reports', 'The Manifest': 'Website changelog'} as Record<string, string>)[label]}</span></span>
   </button>
 );
 
@@ -713,7 +713,7 @@ const TheGuildHallContent = ({ onNavigate }: { onNavigate: (tab: string) => void
             <p className="text-xs text-zinc-500 italic mb-4">Effective Date: Oct 24, 2023 (Updated: Feb 2026)</p>
             <p className="text-sm text-zinc-400 mb-4">I, Andy Davis, operate Andy's Dev Studio as a personal portfolio. I respect your privacy because I have no interest in your data. Applies to Infinite Drafting, Factor Hunter, and our offline studio software.</p>
             <ul className="list-disc list-inside text-sm text-zinc-400 space-y-2">
-              <li><strong className="text-zinc-300">Data Collection:</strong> This site does not use cookies for tracking or analytics. Any saved data (like Tester progress or drafting state) stays on your device via <code className="bg-zinc-950 px-1 py-0.5 rounded text-emerald-300">localStorage</code>.</li>
+              <li><strong className="text-zinc-300">Data Collection:</strong> Google Analytics is optional on public studio pages. You can manage permission through Analytics settings. Saved tester progress and drafting state stay on your device.</li>
               <li><strong className="text-zinc-300">Route Atlas: GPS &amp; Weather:</strong> Because Route Atlas uses live GPS, optional microphone (voice/CB), and public weather/DOT feeds, it is governed by its own dedicated <a href="https://route-weather.andy-596.workers.dev/route-weather-privacy.html" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">Route Atlas Privacy Policy &amp; Government Data Disclaimer</a>.</li>
               <li><strong className="text-zinc-300">Communications:</strong> If you contact me at <a href="mailto:andys.dev.studio@gmail.com" className="text-emerald-400 underline">andys.dev.studio@gmail.com</a>, I will see your info. I will never sell it or share it.</li>
             </ul>
@@ -1586,6 +1586,16 @@ export default function App() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
               <span>System Online ({CURRENT_STUDIO_VERSION})</span>
             </button>
+            <span className="hidden md:inline">|</span>
+            <a
+              href="https://ads-business-ops.pages.dev/dashboard/council/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 hover:text-amber-400 transition-colors"
+              title="Private owner operations (Cloudflare Access protected)"
+            >
+              Studio Ops
+            </a>
           </div>
         </div>
       </footer>

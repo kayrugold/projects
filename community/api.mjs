@@ -21,6 +21,52 @@ async function readBody(request) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
   return new TextDecoder().decode(bytes);
 }
+const supportStatuses = ['open', 'investigating', 'planned', 'fixed', 'closed'];
+
+function supportIntakeConfigured(env) {
+  return env.SUPPORT_INTAKE_ENABLED === 'true'
+    && [env.TURNSTILE_SITE_KEY, env.TURNSTILE_SECRET, env.ABUSE_SALT]
+      .every(value => typeof value === 'string' && value.trim().length > 0);
+}
+
+async function supportInboxReady(env) {
+  if (env.LOCAL_PREVIEW === true || !/^[a-f0-9]{64}$/.test(env.MODERATOR_KEY_ID ?? '')) return false;
+  const row = await env.DB.prepare(`
+    SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='support_reports') AS has_table,
+           EXISTS(SELECT 1 FROM members WHERE id=? AND banned=0) AS has_moderator
+  `).bind(env.MODERATOR_KEY_ID).first();
+  return row?.has_table === 1 && row?.has_moderator === 1;
+}
+
+async function supportSummary(request, env, now) {
+  const secret = env.SUPPORT_SUMMARY_TOKEN;
+  if (env.LOCAL_PREVIEW === true || !/^[a-f0-9]{64}$/.test(secret ?? '')) fail('Not found.', 404);
+  const authorization = request.headers.get('authorization') ?? '';
+  if (!/^Bearer [a-f0-9]{64}$/.test(authorization)) fail('Unauthorized.', 401);
+
+  // Compare fixed-length digests without exiting the loop on a differing byte.
+  const expected = await digest('Bearer ' + secret);
+  const actual = await digest(authorization);
+  let difference = 0;
+  for (let i = 0; i < expected.length; i++) difference |= expected.charCodeAt(i) ^ actual.charCodeAt(i);
+  if (difference !== 0) fail('Unauthorized.', 401);
+
+  const table = await env.DB.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='support_reports'").first();
+  if (!table) fail('Support reporting is unavailable.', 503);
+  const { results } = await env.DB.prepare(`
+    SELECT status, COUNT(*) AS total, SUM(CASE WHEN created >= ? THEN 1 ELSE 0 END) AS recent
+    FROM support_reports GROUP BY status
+  `).bind(now - 24 * 60 * 60 * 1000).all();
+  const counts = Object.fromEntries(supportStatuses.map(status => [status, 0]));
+  let newLast24Hours = 0;
+  for (const row of results) {
+    if (!Object.hasOwn(counts, row.status)) continue;
+    counts[row.status] = row.total;
+    newLast24Hours += row.recent;
+  }
+  return reply({ newLast24Hours, counts });
+}
+
 export async function handleCommunity(request, env) {
   try {
     const url = new URL(request.url), path = url.pathname.replace(/\/$/, ''), now = Date.now();
@@ -29,8 +75,14 @@ export async function handleCommunity(request, env) {
     const origin = local ? url.origin : env.SITE_ORIGIN;
     if (request.headers.get('origin') && request.headers.get('origin') !== origin) fail('This origin is not allowed.', 403);
     const db = env.DB;
+    const supportRoute = ['/api/community/support-submit', '/api/community/support-summary', '/api/community/support-desk', '/api/community/support-status'].includes(path);
+    if (supportRoute && !local && url.origin !== origin) fail('Not found.', 404);
     if (request.method === 'GET') {
-      if (path.endsWith('/config')) return reply({ local, siteKey: local ? null : env.TURNSTILE_SITE_KEY, moderator: env.MODERATOR_KEY_ID || '' });
+      if (path === '/api/community/support-summary') return await supportSummary(request, env, now);
+      if (path.endsWith('/config')) {
+        const inboxReady = url.origin === origin && await supportInboxReady(env).catch(() => false);
+        return reply({ local, siteKey: local ? null : env.TURNSTILE_SITE_KEY, moderator: env.MODERATOR_KEY_ID || '', supportReady: inboxReady && supportIntakeConfigured(env), supportInboxReady: inboxReady });
+      }
       if (path.endsWith('/entries')) {
         const kind = url.searchParams.get('kind') || 'forum', parent = url.searchParams.get('parent');
         if (!['forum', 'discussion', 'bug', 'chat', 'reply'].includes(kind)) fail('Unknown board.');
@@ -53,6 +105,22 @@ export async function handleCommunity(request, env) {
     const raw = await readBody(request);
     let data; try { data = JSON.parse(raw); } catch { fail('Invalid JSON.'); }
     if (!data || typeof data !== 'object' || Array.isArray(data)) fail('Invalid request.');
+    if (path === '/api/community/support-submit') {
+      if (!supportIntakeConfigured(env) || !await supportInboxReady(env)) fail('Private support intake is currently unavailable. Please use email.', 503);
+      const kind = data.kind;
+      if (!['Bug report','Feature request'].includes(kind)) fail('Unknown report type.');
+      const description = text(data.description,3000,10);
+      const optional = (v,max) => v == null || v === '' ? '' : text(v,max);
+      const version = optional(data.version,40), device = optional(data.device,100);
+      if (typeof data.token !== 'string' || !data.token || data.token.length > 2048) fail('Complete the human check.',403);
+      await limited(db, 'support-network:'+await digest(env.ABUSE_SALT+':'+ip), 5,3600);
+      const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:data.token,remoteip:ip}),signal:AbortSignal.timeout(10000)});
+      const check = await response.json();
+      if (!check.success || check.hostname !== new URL(origin).hostname || check.action !== 'support-submit') fail('Human check failed. Please try again.',403);
+      const id = crypto.randomUUID();
+      await db.prepare('INSERT INTO support_reports(id,kind,version,device,description,created) VALUES(?,?,?,?,?,?)').bind(id,kind,version,device,description,now).run();
+      return reply({id},201);
+    }
     const keyText = request.headers.get('x-studio-key') || '', signature = request.headers.get('x-studio-signature') || '';
     const time = request.headers.get('x-studio-time') || '', nonce = request.headers.get('x-studio-nonce') || '';
     if (keyText.length > 180 || signature.length > 100 || !/^\d{13}$/.test(time) || Math.abs(now - Number(time)) > 60000 || !/^[a-f0-9-]{36}$/.test(nonce)) fail('Signature expired or malformed.', 401);
@@ -111,6 +179,18 @@ export async function handleCommunity(request, env) {
         db.prepare('DELETE FROM flags WHERE entry=?').bind(entry.id)
       ]);
       return reply({ok:true});
+    }
+    if (path === '/api/community/support-desk' || path === '/api/community/support-status') {
+      if (author !== env.MODERATOR_KEY_ID) fail('Moderator access required.',403);
+      if (path.endsWith('/support-status')) {
+        if (!supportStatuses.includes(data.status)) fail('Unknown status.');
+        const result = await db.prepare('UPDATE support_reports SET status=? WHERE id=?').bind(data.status,text(data.id,36,36)).run();
+        if (!result.meta.changes) fail('Report not found.',404);
+        return reply({ok:true});
+      }
+      const offset=Number(data.offset||0);
+      if (!Number.isSafeInteger(offset)||offset<0||offset>100000) fail('Invalid page.');
+      return reply({reports:(await db.prepare('SELECT id,kind,version,device,description,created,status FROM support_reports ORDER BY created DESC,id LIMIT 51 OFFSET ?').bind(offset).all()).results});
     }
     if (path.endsWith('/moderate') || path.endsWith('/flags') || path.endsWith('/desk')) {
       if (author !== env.MODERATOR_KEY_ID) fail('Moderator access required.', 403);

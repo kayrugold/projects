@@ -1,8 +1,20 @@
-import { ArrowLeft, ArrowUpRight, CloudSun, Map, Route } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CloudSun, Map, Mic, Route } from 'lucide-react';
 import { ContextDiscussion } from './Community';
+import { RouteAtlasSupport } from './RouteAtlasSupport';
 
 const demoUrl = 'https://route-weather.andy-596.workers.dev/';
+const demoEmbedOrigin = 'https://andysdevstudio.pages.dev';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather&hl=en_US';
+
+const routerCommands = [
+  ['Navigate to a destination', 'Navigate to Stockton', 'Take me to Stockton'],
+  ['Open radar', 'Show radar', 'Open radar'],
+  ['Change your view', 'Zoom out four times', 'Return to drive mode'],
+  ['Show or hide forecast points', 'Toggle weather points'],
+  ['Tune the CB', 'Channel 17', 'Switch to channel 19'],
+  ['Start transmitting on the CB', 'Transmit', 'Key mic'],
+] as const;
+
 
 export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
   return <article className="studio-page route-weather-project">
@@ -19,11 +31,14 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
           <a className="studio-button" href={demoUrl} target="_blank" rel="noopener noreferrer">
             Open demo in new tab <ArrowUpRight size={15} />
           </a>
+          <button type="button" className="studio-button" onClick={() => document.getElementById("route-atlas-support")?.scrollIntoView({block:"start"})}>Support &amp; bug reports</button>
         </div>
       </header>
-      <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
-        allow="geolocation https://route-weather.andy-596.workers.dev" />
-      <p className="studio-footnote">Open Plan, enter a start and destination, and calculate a route. Select a forecast point along the route, or try Radar and Layers. If location or voice access is unavailable in the preview, open it in a new tab.</p>
+      {window.location.origin === demoEmbedOrigin
+        ? <iframe src={demoUrl} title="Route Atlas: GPS & Weather live browser demo"
+            allow="geolocation https://route-weather.andy-596.workers.dev" />
+        : <p className="studio-footnote">Use Open demo in new tab to try Route Atlas from this preview.</p>}
+      <p className="studio-footnote">Open Plan, enter a start and destination, and calculate a route. Select a forecast point along the route, or try Radar and Layers. Open the demo in a new tab to use its location or voice features.</p>
     </section>
 
     <section className="studio-welcome drafting-grid route-weather-intro" aria-labelledby="route-weather-intro">
@@ -56,6 +71,18 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
         <h3>GPS and spoken turns</h3>
         <p>Follow your position on the map and switch spoken directions on or off during a planned trip.</p>
       </div>
+    </section>
+
+    <section className="studio-panel" aria-labelledby="router-voice-guide">
+      <h2 id="router-voice-guide" className="flex items-center gap-2"><Mic size={20} aria-hidden="true" /> Meet Router</h2>
+      <p><strong>Router</strong> is your wake word. On Android, allow microphone access and turn on <strong>Hands-Free “Router”</strong> in the app menu. Say <strong>“Router”</strong> followed by what you want to do. You can also tap the mic and say the command directly. Some commands require a newer build.</p>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        {routerCommands.map(([task, ...phrases]) => <div key={task} className="rounded-md border border-white/10 p-3">
+          <dt className="font-semibold">{task}</dt>
+          {phrases.map(phrase => <dd key={phrase}>“Router, {phrase.charAt(0).toLowerCase() + phrase.slice(1)}”</dd>)}
+        </div>)}
+      </dl>
+      <p>For CB, both drivers need a connection, the same channel, and reception range that reaches each other. Say <strong>“Router, channel 17”</strong>, then <strong>“Router, transmit”</strong> when you’re ready to speak.</p>
     </section>
 
     <section className="studio-panel route-weather-video" aria-labelledby="route-weather-preview-video">
@@ -97,10 +124,11 @@ export function RouteWeatherDetails({ onGoHome }: { onGoHome: () => void }) {
       <p><strong>Privacy &amp; permissions:</strong> Route Atlas has its own dedicated <a href={demoUrl + 'route-weather-privacy.html'} target="_blank" rel="noopener noreferrer">Privacy Policy &amp; Disclaimers</a> (separate from Andy’s Dev Studio’s offline-only apps) explaining exactly why GPS location, microphone, and network access are used. We do not sell user data or run ad trackers.</p>
     </section>
 
+    <RouteAtlasSupport />
     <footer className="studio-actions">
       <button className="studio-button" onClick={onGoHome}><ArrowLeft size={15} /> The Field Desk</button>
       <a className="studio-button" href="#route-weather-demo-and-feedback">The Chronicles</a>
-      <a className="studio-button" href="mailto:andys.dev.studio@gmail.com?subject=Route%20Atlas%20feedback">Send feedback</a>
+      <a className="studio-button" href="#rookery">Support &amp; community</a>
       <a className="studio-button" href={demoUrl + 'route-weather-privacy.html'} target="_blank" rel="noopener noreferrer">Privacy policy</a>
       <a className="studio-button" href="https://github.com/kayrugold/route-weather/archive/refs/tags/v0.21.zip">Download GPLv3 source</a>
     </footer>
