@@ -1,6 +1,6 @@
 const STRIPE = "https://api.stripe.com/v1";
 const PRINTIFY = "https://api.printify.com/v1";
-const categories = ["work-tees","pocket-tees","long-sleeves","hoodies","hats","stickers","tumblers"];
+const categories = ["work-tees","pocket-tees","long-sleeves","hoodies","hats","distressed-hats","beanies","stickers","tumblers"];
 const encoder = new TextEncoder();
 const portalCookie = "__Host-linehaul-crew";
 
@@ -88,9 +88,22 @@ function variants(product) {
     && Number.isSafeInteger(v.price) && v.price > 0);
 }
 
+function cleanDesc(value) {
+  return String(value || "")
+    .replace(/<[^>]*>/g," ")
+    .replace(/&nbsp;/gi," ")
+    .replace(/&amp;/gi,"&")
+    .replace(/&quot;/gi,'"')
+    .replace(/&#39;|&apos;/gi,"'")
+    .replace(/&lt;/gi,"<")
+    .replace(/&gt;/gi,">")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
 function cleanProduct(product) {
   return {
-    id:product.id, title:product.title, description:product.description.replace(/<[^>]*>/g," "),
+    id:product.id, title:product.title, description:cleanDesc(product.description),
     tags:product.tags, category:product.tags.find(tag => categories.includes(tag)) || "work-tees",
     images:(product.images || []).filter(im => /^https:\/\//.test(im.src))
       .map(im => ({src:im.src,variant_ids:im.variant_ids,default:im.is_default})),
@@ -264,7 +277,7 @@ function summarizeAdminProduct(product) {
   return {
     id:product.id,
     title:product.title || "Untitled Draft",
-    description:String(product.description || "").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(),
+    description:cleanDesc(product.description),
     audience:group,
     category:tags.find(tag => categories.includes(tag)) || "work-tees",
     tags,
@@ -346,6 +359,25 @@ async function adminReviewPost(request, env) {
   return json({ok:succeeded > 0,action,succeeded,failed:results.length - succeeded,results},succeeded > 0 ? 200 : 502);
 }
 
+async function adminCatalogGet(request, env) {
+  assertBridgeAuth(request, env);
+  const q = (new URL(request.url).searchParams.get("q") || "").trim().toLowerCase();
+  const {response,data} = await provider(`${PRINTIFY}/catalog/blueprints.json`, env.PRINTIFY_TOKEN);
+  assert(response.ok && Array.isArray(data),502,"Unable to load Printify catalog.");
+  const filtered = q
+    ? data.filter(b => `${b.title} ${b.brand} ${b.model} ${b.description}`.toLowerCase().includes(q))
+    : data.filter(b => /trucker|beanie|distressed|tumbler|hoodie|pocket|mug|desk mat|gildan/i.test(b.title || ""));
+  const items = filtered.slice(0, 36).map(b => ({
+    id:b.id,
+    title:b.title,
+    brand:b.brand || "",
+    model:b.model || "",
+    description:cleanDesc(b.description).slice(0, 180),
+    image:(Array.isArray(b.images) && b.images[0]) || "",
+  }));
+  return json({query:q,totalMatches:filtered.length,items});
+}
+
 export async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/merch-api(?=\/)/,"");
@@ -353,6 +385,7 @@ export async function handle(request, env) {
     if (path === "/stripe-webhook" && request.method==="POST") return await webhook(request,env);
     if (path === "/admin-review" && request.method==="GET") return await adminReviewGet(request,env);
     if (path === "/admin-review" && request.method==="POST") return await adminReviewPost(request,env);
+    if (path === "/admin-catalog" && request.method==="GET") return await adminCatalogGet(request,env);
     if (request.method==="POST") {
       assert(request.headers.get("Origin") === url.origin,403,"Use the storefront to continue.");
       assert(request.headers.get("Content-Type")?.startsWith("application/json"),415,"Expected JSON.");

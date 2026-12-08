@@ -28,12 +28,51 @@ def font(size):
     return ImageFont.truetype(str(FONT), size)
 
 
-def art(mode, size, slogan, seed, logo_path, backdrop=None):
+def load_emblem(path, max_size):
+    img = Image.open(path).convert("RGBA")
+    r, g, b, _ = img.split()
+    luma = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    # Key out near-black background cleanly while keeping crisp cream/amber lines.
+    alpha = luma.point(lambda v: 0 if v < 36 else (255 if v > 85 else int((v - 36) * 255 / 49)))
+    img.putalpha(alpha)
+    bbox = img.getbbox()
+    if bbox:
+        img = img.crop(bbox)
+    img.thumbnail(max_size, Image.Resampling.LANCZOS)
+    return img
+
+
+def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False):
     w, h = size
     rng = random.Random(seed)
     canvas = Image.new("RGBA", size)
     def points(items):
         return [(round(x*w), round(y*h)) for x, y in items]
+
+    cream = "#f5ead4" if embroidery else "#e9d8af"
+    amber = "#eab77c"
+    draw = ImageDraw.Draw(canvas)
+
+    if embroidery:
+        # Clean, bold, stitch-ready emblem — thick outlines, solid colors, zero grit speckle.
+        frame = [(0.08,.18),(.50,.08),(.92,.18),(.88,.76),(.50,.92),(.12,.76)]
+        draw.polygon(points(frame), fill=None, outline=cream, width=max(10, w//34))
+        draw.line(points([(.18,.34),(.82,.34)]), fill=amber, width=max(8, w//42))
+        draw.line(points([(.22,.72),(.78,.72)]), fill=amber, width=max(8, w//42))
+        if mode == "pfg" and logo_path and Path(logo_path).is_file():
+            logo = Image.open(logo_path).convert("RGBA")
+            logo.thumbnail((int(w*.44), int(h*.14)), Image.Resampling.LANCZOS)
+            canvas.alpha_composite(logo, ((w-logo.width)//2, int(h*.24)-logo.height//2))
+        else:
+            draw.text((w/2, h*.24), "LINEHAUL", font=font(w//13), fill=amber, anchor="mm")
+        lines = slogan.split(" / ")
+        for index, line in enumerate(lines):
+            fitted = font(w//7)
+            while fitted.getlength(line) > w*.74:
+                fitted = font(fitted.size - 2)
+            draw.text((w/2, h*(.53+(index-(len(lines)-1)/2)*.145)), line, font=fitted, fill=cream, anchor="mm")
+        draw.text((w/2, h*.81), "EST. ON THE ROAD", font=font(w//24), fill=cream, anchor="mm")
+        return canvas
 
     shield = [(0.10,.17),(.50,.09),(.90,.17),(.87,.70),(.72,.83),(.50,.92),(.28,.83),(.13,.70)]
     badge = [(0.11,.24),(.24,.13),(.76,.13),(.89,.24),(.89,.76),(.76,.87),(.24,.87),(.11,.76)]
@@ -46,25 +85,37 @@ def art(mode, size, slogan, seed, logo_path, backdrop=None):
         canvas.alpha_composite(Image.composite(Image.new("RGBA", size, (12,17,18,165)),
                                                Image.new("RGBA", size), mask))
     draw = ImageDraw.Draw(canvas)
-    cream = "#e9d8af"
     draw.polygon(points(shield), fill=None if backdrop else "#20272a", outline=cream, width=max(3,w//73))
     for offset in range(3):
-        y = .72 + offset*.025
+        y = .74 + offset*.024
         draw.line(points([(.23,y),(.77,y)]), fill=("#b86336" if offset == 1 else "#9b8d6d"), width=max(2,w//122))
-    draw.line(points([(.22,.345),(.78,.345)]), fill="#be7544", width=w//73)
+    draw.line(points([(.22,.33),(.78,.33)]), fill="#be7544", width=w//73)
     if mode == "pfg":
         logo = Image.open(logo_path).convert("RGBA")
         logo.thumbnail((int(w*.36),int(h*.115)), Image.Resampling.LANCZOS)
-        canvas.alpha_composite(logo, ((w-logo.width)//2, int(h*.265)-logo.height//2))
+        canvas.alpha_composite(logo, ((w-logo.width)//2, int(h*.255)-logo.height//2))
     else:
-        draw.text((w/2,h*.27),"ANDY'S DEV STUDIO",font=font(w//25), fill="#eab77c",anchor="mm")
+        draw.text((w/2,h*.26),"ANDY'S DEV STUDIO",font=font(w//25), fill=amber,anchor="mm")
+
+    emblems = sorted((ROOT / "assets/emblems").glob("*.png")) if (ROOT / "assets/emblems").is_dir() else []
+    if emblems:
+        emblem = load_emblem(rng.choice(emblems), (int(w*.38), int(h*.24)))
+        canvas.alpha_composite(emblem, ((w - emblem.width)//2, int(h*.46) - emblem.height//2))
+        text_center = .645
+        line_step = .092
+        max_font = w // 10
+    else:
+        text_center = .53
+        line_step = .118
+        max_font = w // 8
+
     lines = slogan.split(" / ")
     for index, line in enumerate(lines):
-        fitted = font(w//8)
+        fitted = font(max_font)
         while fitted.getlength(line)>w*.67:
             fitted = font(fitted.size-2)
-        draw.text((w/2,h*(.53+(index-(len(lines)-1)/2)*.118)),line,font=fitted,fill=cream,anchor="mm")
-    draw.text((w/2,h*.805),"L I N E H A U L",font=font(w//30),fill=cream,anchor="mm")
+        draw.text((w/2,h*(text_center+(index-(len(lines)-1)/2)*line_step)),line,font=fitted,fill=cream,anchor="mm")
+    draw.text((w/2,h*.82),"L I N E H A U L",font=font(w//30),fill=cream,anchor="mm")
     distress=Image.new("1",size,1)
     scratch=ImageDraw.Draw(distress)
     for _ in range(max(900,w*2)):
@@ -163,8 +214,17 @@ def placement(api, gear, args):
     all_variants = source.get("variants") or []
     is_apparel = args.category in {"work-tees","pocket-tees","long-sleeves","hoodies"}
 
+    is_embroidery = bool(gear.get("embroidery"))
+
     def pick_position(v):
-        phs = [p for p in v.get("placeholders",[]) if "embroidery" not in p.get("position","").lower() and p.get("decoration_method") != "embroidery"]
+        all_phs = v.get("placeholders",[])
+        if is_embroidery:
+            emb = [p for p in all_phs if "embroidery" in p.get("position","").lower() or p.get("decoration_method") == "embroidery"]
+            if emb:
+                front_emb = next((p["position"] for p in emb if "front" in p.get("position","").lower()), None)
+                return front_emb or emb[0]["position"]
+            return all_phs[0]["position"] if all_phs else None
+        phs = [p for p in all_phs if "embroidery" not in p.get("position","").lower() and p.get("decoration_method") != "embroidery"]
         if not phs:
             return None
         if any(p["position"] == args.position for p in phs):
@@ -185,7 +245,7 @@ def placement(api, gear, args):
                 continue
         else:
             color_val = options.get("color","").lower()
-            if color_val and args.category == "hats" and not any(c in color_val for c in ("black","navy","charcoal","heather","grey","gray")):
+            if color_val and args.category in {"hats","distressed-hats","beanies"} and not any(c in color_val for c in ("black","navy","charcoal","heather","grey","gray","olive","spruce")):
                 continue
         if chosen_position is None:
             chosen_position = pos
@@ -247,8 +307,9 @@ def main():
     if args.mode=="pfg" and not args.logo.is_file():
         parser.error("Put the approved pfg_logo.png in assets/ or provide --logo")
     args.out.mkdir(parents=True,exist_ok=True)
-    img=art(args.mode,(830,830) if args.category=="stickers" else (4500,5400),
-            slogan,seed,args.logo,ai_art() if args.workers_ai else None)
+    is_emb = bool(gear.get("embroidery"))
+    art_size = (830,830) if args.category=="stickers" else ((1800,1200) if is_emb else (4500,5400))
+    img=art(args.mode,art_size,slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=is_emb)
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
     previews=[]

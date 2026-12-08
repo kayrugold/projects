@@ -9,7 +9,7 @@ const tabs = document.querySelector(".tabs");
 const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 const labels = {
   all:"All Gear",holiday:"Holiday Specials","work-tees":"Work Tees","pocket-tees":"Pocket Tees",
-  "long-sleeves":"Long Sleeves",hoodies:"Hoodies",hats:"Hats",stickers:"Stickers",tumblers:"Tumblers"
+  "long-sleeves":"Long Sleeves",hoodies:"Hoodies",hats:"Trucker Caps","distressed-hats":"Distressed Hats",beanies:"Beanies",stickers:"Stickers",tumblers:"Tumblers"
 };
 let products = [];
 let selectedTab = "all";

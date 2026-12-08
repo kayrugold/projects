@@ -3,7 +3,9 @@
   "pocket-tees": {"name":"Heavyweight Pocket Tee","query":"pocket tee","price":2999,"copy":"Heavyweight pocket tee with room for a pen or delivery slip."},
   "long-sleeves": {"name":"Long-Sleeve Work Tee","query":"long sleeve","blueprint":49,"price":3099,"copy":"Long sleeves for cool dispatch hours and layering between stops."},
   "hoodies": {"name":"Gildan 18500 Pullover Hoodie","query":"Gildan 18500","blueprint":77,"price":4499,"copy":"Cotton-blend fleece pullover for cold starts."},
-  "hats": {"name":"Richardson 112 Trucker Cap","query":"Richardson 112","blueprint":1743,"price":3299,"copy":"Structured trucker cap with a mesh back."},
+  "hats": {"name":"Richardson 112 Trucker Cap","query":"Richardson 112","blueprint":1743,"price":3299,"embroidery":true,"copy":"Structured trucker cap with a mesh back and bold embroidered front emblem."},
+  "distressed-hats": {"name":"Distressed Dad Hat","query":"distressed dad hat","price":2999,"embroidery":true,"copy":"Washed distressed twill cap with clean embroidered linehaul crest."},
+  "beanies": {"name":"Cuffed Knit Beanie","query":"cuffed beanie","price":2799,"embroidery":true,"copy":"Warm ribbed knit beanie with bold stitched front emblem for cold starts."},
   "stickers": {"name":"Kiss-Cut Vinyl Sticker","query":"kiss-cut","blueprint":400,"price":499,"copy":"Kiss-cut vinyl for smooth, clean surfaces."},
   "tumblers": {"name":"Insulated Travel Tumbler","query":"tumbler","price":3499,"copy":"Insulated drinkware for long shifts."}
 }
