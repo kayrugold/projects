@@ -1,0 +1,22 @@
+{
+  "bannerText": "",
+  "freeShippingThresholdCents": 5000,
+  "audienceDeals": {
+    "public": 0,
+    "pfg": 15,
+    "cargo": 0
+  },
+  "categoryDeals": {
+    "holiday": 0,
+    "work-tees": 0,
+    "pocket-tees": 0,
+    "long-sleeves": 0,
+    "hoodies": 0,
+    "hats": 0,
+    "distressed-hats": 0,
+    "beanies": 0,
+    "tumblers": 0
+  },
+  "productDeals": {},
+  "minPriceForDiscountCents": 1200
+}

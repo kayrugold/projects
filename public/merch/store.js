@@ -14,6 +14,52 @@ const labels = {
 let products = [];
 let selectedTab = "all";
 let major;
+let deals = null;
+
+function computeDeal(basePriceCents, item) {
+  if (!deals || !Number.isSafeInteger(basePriceCents) || basePriceCents < (deals.minPriceForDiscountCents ?? 1200)) {
+    return { price: basePriceCents, oldPrice: null, label: "" };
+  }
+  const tags = Array.isArray(item.tags) ? item.tags : [];
+  let best = basePriceCents;
+  let label = "";
+  const pct = (p) => {
+    const n = Number(p);
+    if (!Number.isFinite(n) || n <= 0 || n > 30) return;
+    const c = Math.max(999, Math.round(basePriceCents * (100 - n) / 100));
+    if (c < best) { best = c; label = `${n}% OFF`; }
+  };
+  const fixed = (cents) => {
+    const n = Number(cents);
+    if (!Number.isSafeInteger(n) || n <= 0 || n > 1500) return;
+    const c = Math.max(999, basePriceCents - n);
+    if (c < best) { best = c; label = `$${(n / 100).toFixed(0)} OFF`; }
+  };
+  pct(deals.audienceDeals?.[group]);
+  pct(deals.categoryDeals?.[item.category]);
+  if (tags.includes("holiday")) pct(deals.categoryDeals?.holiday);
+  const pr = deals.productDeals?.[item.id];
+  if (pr?.type === "pct") pct(pr.value);
+  else if (pr?.type === "fixed") fixed(pr.value);
+  return { price: best, oldPrice: best < basePriceCents ? basePriceCents : null, label };
+}
+
+function renderDealBanner() {
+  document.getElementById("deal-strip")?.remove();
+  if (!deals) return;
+  const parts = [];
+  if (deals.bannerText?.trim()) parts.push(deals.bannerText.trim());
+  const audPct = Number(deals.audienceDeals?.[group] || 0);
+  if (audPct > 0) parts.push(group === "pfg" ? `PFG CREW RATE: ${audPct}% OFF AUTOMATICALLY APPLIED` : `STOREWIDE DEAL: ${audPct}% OFF AUTOMATICALLY APPLIED`);
+  const freeAt = Number(deals.freeShippingThresholdCents || 0);
+  if (freeAt > 0) parts.push(`FREE US SHIPPING ON ITEMS $${(freeAt / 100).toFixed(0)}+`);
+  if (!parts.length) return;
+  const strip = el("div", null, "deal-strip");
+  strip.id = "deal-strip";
+  strip.innerHTML = `<div class="shell deal-strip-inner"><span class="deal-tag">⚡ DISPATCH DEAL</span><span>${parts.join(" · ")}</span></div>`;
+  const tape = document.querySelector(".tape");
+  if (tape) tape.after(strip);
+}
 
 function el(tag, text, className) {
   const element = document.createElement(tag);
@@ -162,6 +208,9 @@ function renderCard(item) {
   shot.append(img, el("span", "Tap to zoom", "zoom-hint"));
   shot.addEventListener("click", () => openLightbox(img.src, item.title));
   if (item.tags.includes("holiday")) shot.append(el("span","Holiday edition","stamp"));
+  const dealStamp = el("span", "", "stamp deal-stamp");
+  dealStamp.hidden = true;
+  shot.append(dealStamp);
   const body = el("div",null,"card-body");
   body.append(el("span",labels[item.category],"meta"),el("h3",item.title),el("p",item.description));
   const variantLabel = el("label","Color and size");
@@ -195,7 +244,15 @@ function renderCard(item) {
     const photos = item.images.filter(im => !im.variant_ids?.length || im.variant_ids.includes(variant.id));
     const photo = photos.find(im => im.default) || photos[0] || item.images[0];
     img.src = photo?.src || "/merch/linehaul-art.webp";
-    price.textContent = usd.format(variant.price/100);
+    const d = computeDeal(variant.price, item);
+    if (d.oldPrice) {
+      price.innerHTML = `<span class="price-old">${usd.format(d.oldPrice/100)}</span> <span class="price-sale">${usd.format(d.price/100)}</span>`;
+      dealStamp.textContent = d.label;
+      dealStamp.hidden = false;
+    } else {
+      price.textContent = usd.format(variant.price/100);
+      dealStamp.hidden = true;
+    }
     sku.textContent = variant.sku ? `SKU ${variant.sku}` : "";
     for (const rocker of sizes.children) rocker.setAttribute("aria-pressed",String(Number(rocker.dataset.id)===variant.id));
   }
@@ -296,4 +353,9 @@ gate.addEventListener("submit",async event => {
   finally { button.disabled = false; }
 });
 await season().catch(() => {});
+try {
+  const dr = await fetch("/data/deals.json", { cache: "no-store" });
+  if (dr.ok) deals = await dr.json();
+} catch {}
+renderDealBanner();
 await load();

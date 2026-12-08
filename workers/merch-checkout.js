@@ -129,6 +129,55 @@ async function crewCatalog(request, env) {
   return json({pfg:items});
 }
 
+function computeDealPrice(basePriceCents, product, group, deals) {
+  if (!deals || !Number.isSafeInteger(basePriceCents) || basePriceCents < (deals.minPriceForDiscountCents ?? 1200)) {
+    return { finalPriceCents: basePriceCents, discountLabel: "" };
+  }
+  const tags = Array.isArray(product.tags) ? product.tags : [];
+  const cat = tags.find(t => categories.includes(t)) || "work-tees";
+  let bestPrice = basePriceCents;
+  let bestLabel = "";
+
+  const applyPct = (pct) => {
+    const p = Number(pct);
+    if (!Number.isFinite(p) || p <= 0 || p > 30) return;
+    const candidate = Math.max(999, Math.round(basePriceCents * (100 - p) / 100));
+    if (candidate < bestPrice) {
+      bestPrice = candidate;
+      bestLabel = `${p}% OFF`;
+    }
+  };
+  const applyFixed = (cents) => {
+    const c = Number(cents);
+    if (!Number.isSafeInteger(c) || c <= 0 || c > 1500) return;
+    const candidate = Math.max(999, basePriceCents - c);
+    if (candidate < bestPrice) {
+      bestPrice = candidate;
+      bestLabel = `$${(c / 100).toFixed(0)} OFF`;
+    }
+  };
+
+  applyPct(deals.audienceDeals?.[group]);
+  applyPct(deals.categoryDeals?.[cat]);
+  if (tags.includes("holiday")) applyPct(deals.categoryDeals?.holiday);
+  const pRule = deals.productDeals?.[product.id];
+  if (pRule?.type === "pct") applyPct(pRule.value);
+  else if (pRule?.type === "fixed") applyFixed(pRule.value);
+
+  return { finalPriceCents: bestPrice, discountLabel: bestLabel };
+}
+
+async function loadDeals(origin, env) {
+  if (!env?.ASSETS?.fetch) return null;
+  try {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/data/deals.json`));
+    if (res.ok) return await res.json();
+  } catch {
+    // Fallback to no active deals if deals.json is unavailable.
+  }
+  return null;
+}
+
 async function checkout(request, env) {
   assert(!/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) || liveEnabled(env),
     503,"Live checkout is currently paused.");
@@ -150,11 +199,16 @@ async function checkout(request, env) {
     ? `${origin}/?checkout=canceled&item=${productId}#cargo-bay`
     : `${origin}${shopPath}?checkout=canceled&item=${productId}`;
   const shippingRaw = env.MERCH_US_SHIPPING_CENTS ?? "499";
-  const shipping = Number(shippingRaw);
-  assert(Number.isSafeInteger(shipping) && shipping >= 0,503,"Shipping is unavailable.");
+  const baseShipping = Number(shippingRaw);
+  assert(Number.isSafeInteger(baseShipping) && baseShipping >= 0,503,"Shipping is unavailable.");
+  const deals = await loadDeals(origin, env);
+  const { finalPriceCents, discountLabel } = computeDealPrice(variant.price, product, group, deals);
+  const freeThreshold = Number(deals?.freeShippingThresholdCents || 0);
+  const shipping = (freeThreshold > 0 && finalPriceCents >= freeThreshold) ? 0 : baseShipping;
+  const shippingLabel = shipping === 0 ? "Free US Shipping" : "Standard US Shipping";
   const variantPhotos = (product.images || []).filter(im => typeof im?.src === "string" && im.src.startsWith("https://") && (!im.variant_ids?.length || im.variant_ids.includes(variant.id)));
   const checkoutPhoto = (variantPhotos.find(im => im.is_default) || variantPhotos[0] || (product.images || []).find(im => im?.src?.startsWith("https://")))?.src;
-  const checkoutDesc = cleanDesc(product.description).slice(0, 180);
+  const checkoutDesc = [discountLabel ? `DEAL APPLIED: ${discountLabel}.` : "", cleanDesc(product.description)].filter(Boolean).join(" ").slice(0, 180);
   const params = {
     mode:"payment","payment_method_types[0]":"card",
     success_url:successUrl,
@@ -167,12 +221,12 @@ async function checkout(request, env) {
     "line_items[0][adjustable_quantity][minimum]":"1",
     "line_items[0][adjustable_quantity][maximum]":"10",
     "line_items[0][price_data][currency]":"usd",
-    "line_items[0][price_data][unit_amount]":String(variant.price),
+    "line_items[0][price_data][unit_amount]":String(finalPriceCents),
     "line_items[0][price_data][product_data][name]":`${product.title} · ${variant.title}`.slice(0,120),
     ...(checkoutDesc ? {"line_items[0][price_data][product_data][description]":checkoutDesc} : {}),
     ...(checkoutPhoto ? {"line_items[0][price_data][product_data][images][0]":checkoutPhoto} : {}),
     "shipping_options[0][shipping_rate_data][type]":"fixed_amount",
-    "shipping_options[0][shipping_rate_data][display_name]":"Standard US Shipping",
+    "shipping_options[0][shipping_rate_data][display_name]":shippingLabel,
     "shipping_options[0][shipping_rate_data][fixed_amount][amount]":String(shipping),
     "shipping_options[0][shipping_rate_data][fixed_amount][currency]":"usd",
     "metadata[merch_pipeline]":"linehaul-v1","metadata[product_id]":productId,
