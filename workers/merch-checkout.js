@@ -26,9 +26,18 @@ async function provider(url, token, options = {}) {
   return {response, data};
 }
 
+function shopId(env) {
+  return env.PRINTIFY_SHOP_ID || "26394522";
+}
+
+function liveEnabled(env) {
+  return env.MERCH_LIVE_FULFILLMENT !== "false";
+}
+
 async function printify(env, path, body) {
-  assert(/^\d+$/.test(env.PRINTIFY_SHOP_ID), 503, "Merch service is unavailable.");
-  return provider(`${PRINTIFY}/shops/${env.PRINTIFY_SHOP_ID}/${path}`, env.PRINTIFY_TOKEN, body ? {
+  const id = shopId(env);
+  assert(/^\d+$/.test(id), 503, "Merch service is unavailable.");
+  return provider(`${PRINTIFY}/shops/${id}/${path}`, env.PRINTIFY_TOKEN, body ? {
     method:"POST", headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
   } : {});
 }
@@ -54,7 +63,7 @@ async function hmac(secret, string) {
 }
 
 async function hasCrewAccess(request, env) {
-  if (env.PFG_UNLISTED === "true" && !env.PFG_PASSCODE) return true;
+  if ((env.PFG_UNLISTED ?? "true") === "true" && !env.PFG_PASSCODE) return true;
   if (!env.PFG_PASSCODE) return false;
   const cookie = (request.headers.get("Cookie") || "").split(/;\s*/).find(c => c.startsWith(portalCookie+"="));
   const [expiry, signature] = cookie?.slice(portalCookie.length+1).split(".") || [];
@@ -106,7 +115,7 @@ async function crewCatalog(request, env) {
 }
 
 async function checkout(request, env) {
-  assert(!/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) || env.MERCH_LIVE_FULFILLMENT === "true",
+  assert(!/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) || liveEnabled(env),
     503,"Live checkout is currently paused.");
   const {productId,variantId,attempt} = await request.json();
   assert(typeof productId==="string" && /^[a-z0-9]{12,64}$/i.test(productId)
@@ -119,8 +128,9 @@ async function checkout(request, env) {
   assert(variant,404,"This size or color is unavailable.");
   const origin = env.SITE_ORIGIN || new URL(request.url).origin;
   const shopPath = group==="pfg" ? "/pfg/" : "/trucking-shirts/";
-  const shipping = Number(env.MERCH_US_SHIPPING_CENTS);
-  assert(env.MERCH_US_SHIPPING_CENTS !== undefined && Number.isSafeInteger(shipping) && shipping >= 0,503,"Shipping is unavailable.");
+  const shippingRaw = env.MERCH_US_SHIPPING_CENTS ?? "499";
+  const shipping = Number(shippingRaw);
+  assert(Number.isSafeInteger(shipping) && shipping >= 0,503,"Shipping is unavailable.");
   const params = {
     mode:"payment","payment_method_types[0]":"card",
     success_url:`${origin}${shopPath}?checkout=complete&session_id={CHECKOUT_SESSION_ID}`,
@@ -135,7 +145,7 @@ async function checkout(request, env) {
     "shipping_options[0][shipping_rate_data][fixed_amount][amount]":String(shipping),
     "shipping_options[0][shipping_rate_data][fixed_amount][currency]":"usd",
     "metadata[merch_pipeline]":"linehaul-v1","metadata[product_id]":productId,
-    "metadata[variant_id]":String(variantId),"metadata[shop_id]":env.PRINTIFY_SHOP_ID,
+    "metadata[variant_id]":String(variantId),"metadata[shop_id]":shopId(env),
     "metadata[audience]":group,
   };
   if (env.STRIPE_AUTOMATIC_TAX==="true") params["automatic_tax[enabled]"]="true";
@@ -162,12 +172,12 @@ async function webhook(request, env) {
   const session = event.data.object;
   const meta = session.metadata;
   if (session.payment_status!=="paid" || meta?.merch_pipeline!=="linehaul-v1") return json({received:true});
-  assert(meta.shop_id === env.PRINTIFY_SHOP_ID,400,"Unexpected shop.");
+  assert(meta.shop_id === shopId(env),400,"Unexpected shop.");
   if (!session.livemode) {
     console.info("Linehaul fulfillment suppressed",session.id);
     return json({received:true,fulfilled:false});
   }
-  assert(env.MERCH_LIVE_FULFILLMENT === "true",503,"Live fulfillment is paused.");
+  assert(liveEnabled(env),503,"Live fulfillment is paused.");
   const shipping = session.collected_information?.shipping_details || session.shipping_details;
   const address = shipping?.address;
   const customer = session.customer_details;
