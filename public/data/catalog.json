@@ -1,6 +1,228 @@
 {
   "public": [
     {
+      "id": "6b182deb56899dc28002f4c4",
+      "title": "Cold Start Winter Run | Cuffed Knit Beanie",
+      "description": "COLD START. WINTER RUN. Warm ribbed knit beanie with bold stitched front emblem for cold starts. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:2026-12-08-public-beanies",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116426
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116426
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116426
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116426/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116426
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116432
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116432
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116432
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116432/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116432
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116425/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116417/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            118271
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            118271
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118271
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/118271/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118271
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109382/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116421
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109401/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116421
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109988/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116421
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182deb56899dc28002f4c4/116421/109990/cold-start-winter-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116421
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "14525531558019945171"
+        },
+        {
+          "id": 116421,
+          "price": 2799,
+          "title": "Dark Grey / One size",
+          "sku": "30366950157941763448"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "97852141321873656437"
+        },
+        {
+          "id": 116426,
+          "price": 2799,
+          "title": "Olive / One size",
+          "sku": "32701776904602840227"
+        },
+        {
+          "id": 116432,
+          "price": 2799,
+          "title": "Spruce / One size",
+          "sku": "87869416993696460263"
+        },
+        {
+          "id": 118271,
+          "price": 2799,
+          "title": "Heather Grey / One size",
+          "sku": "29086465303684737481"
+        }
+      ]
+    },
+    {
       "id": "6b182de22c0eeef74f00bc4b",
       "title": "Cold Start Winter Run | Distressed Dad Hat",
       "description": "COLD START. WINTER RUN. Washed distressed twill cap with clean embroidered linehaul crest. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
@@ -119,7 +341,1682 @@
           "sku": "23100886390555051038"
         }
       ]
+    },
+    {
+      "id": "6b182ddad9bd4ba797083179",
+      "title": "Cold Start Winter Run | Richardson 112 Trucker Cap",
+      "description": "COLD START. WINTER RUN. Structured trucker cap with a mesh back and bold embroidered front emblem. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "hats",
+        "merch:2026-12-08-public-hats",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118724/110130/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118724
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118724/109459/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118724
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118724/110115/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118724
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118724/110118/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118724
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118728/110130/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118728
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118728/109459/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118728
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118728/110115/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118728
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118728/110118/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118728
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118723/110130/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118723
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118723/109459/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118723
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118723/110115/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118723
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118723/110118/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118723
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118722/110130/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118722/109459/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118722/110115/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118722/110118/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118726/110130/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118726
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118726/109459/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118726
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118726/110115/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118726
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118726/110118/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118726
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118727/110130/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118727
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118727/109459/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118727
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118727/110115/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118727
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182ddad9bd4ba797083179/118727/110118/cold-start-winter-run-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118727
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "28820554680160789343"
+        },
+        {
+          "id": 118723,
+          "price": 3299,
+          "title": "One size / Black / Charcoal",
+          "sku": "15605808439822552037"
+        },
+        {
+          "id": 118724,
+          "price": 3299,
+          "title": "One size / Black / White",
+          "sku": "19025276951373498407"
+        },
+        {
+          "id": 118726,
+          "price": 3299,
+          "title": "One size / Charcoal / Black",
+          "sku": "13261861403274465171"
+        },
+        {
+          "id": 118727,
+          "price": 3299,
+          "title": "One size / Heather Grey / Black",
+          "sku": "12161345840174098426"
+        },
+        {
+          "id": 118728,
+          "price": 3299,
+          "title": "One size / Heather Grey / White",
+          "sku": "86784516425047726101"
+        }
+      ]
+    },
+    {
+      "id": "6b1828dd9d85131577105885",
+      "title": "Cold Start Winter Run | Insulated Travel Tumbler",
+      "description": "COLD START. WINTER RUN. Insulated drinkware for long shifts. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "tumblers",
+        "merch:2026-12-08-public-tumblers",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "tumblers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828dd9d85131577105885/44519/849/cold-start-winter-run-insulated-travel-tumbler.jpg?camera_label=front",
+          "variant_ids": [
+            44519
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828dd9d85131577105885/44519/111755/cold-start-winter-run-insulated-travel-tumbler.jpg?camera_label=back",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828dd9d85131577105885/44519/867/cold-start-winter-run-insulated-travel-tumbler.jpg?camera_label=left",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828dd9d85131577105885/44519/868/cold-start-winter-run-insulated-travel-tumbler.jpg?camera_label=right",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 44519,
+          "price": 3499,
+          "title": "20oz",
+          "sku": "20498557875523995637"
+        }
+      ]
+    },
+    {
+      "id": "6b1828ba571dcb9025098f99",
+      "title": "Cold Start Winter Run | Heavyweight Pocket Tee",
+      "description": "COLD START. WINTER RUN. Heavyweight pocket tee with room for a pen or delivery slip. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "pocket-tees",
+        "merch:2026-12-08-public-pocket-tees",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "pocket-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102631/99922/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102631/99923/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102631/99924/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102631/99925/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102589/99922/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102589/99923/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102589/99924/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1828ba571dcb9025098f99/102589/99925/cold-start-winter-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 102587,
+          "price": 2999,
+          "title": "Navy / S",
+          "sku": "32244416233802485099"
+        },
+        {
+          "id": 102588,
+          "price": 2999,
+          "title": "Navy / M",
+          "sku": "17739347361907190745"
+        },
+        {
+          "id": 102589,
+          "price": 2999,
+          "title": "Navy / L",
+          "sku": "22364855683542872974"
+        },
+        {
+          "id": 102590,
+          "price": 2999,
+          "title": "Navy / XL",
+          "sku": "19431600801732783680"
+        },
+        {
+          "id": 102591,
+          "price": 3399,
+          "title": "Navy / 2XL",
+          "sku": "57406642895512620923"
+        },
+        {
+          "id": 102592,
+          "price": 3399,
+          "title": "Navy / 3XL",
+          "sku": "41536217929285633939"
+        },
+        {
+          "id": 102629,
+          "price": 2999,
+          "title": "Black / S",
+          "sku": "54935708447146625137"
+        },
+        {
+          "id": 102630,
+          "price": 2999,
+          "title": "Black / M",
+          "sku": "25583232235412324160"
+        },
+        {
+          "id": 102631,
+          "price": 2999,
+          "title": "Black / L",
+          "sku": "26354500326521508096"
+        },
+        {
+          "id": 102632,
+          "price": 2999,
+          "title": "Black / XL",
+          "sku": "20557063014516836237"
+        },
+        {
+          "id": 102633,
+          "price": 3399,
+          "title": "Black / 2XL",
+          "sku": "19273418814354648605"
+        },
+        {
+          "id": 102634,
+          "price": 3399,
+          "title": "Black / 3XL",
+          "sku": "52120275920062686306"
+        }
+      ]
+    },
+    {
+      "id": "6b180db1b3997baae003d1ff",
+      "title": "Cold Start Winter Run | Kiss-Cut Vinyl Sticker",
+      "description": "COLD START. WINTER RUN. Kiss-cut vinyl for smooth, clean surfaces. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:2026-12-08-public-stickers",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45750/16655/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45750/2176/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45750/20546/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45752/16655/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45752/2177/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45752/20547/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45754/16655/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45754/2178/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45754/20548/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45748/16655/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45748/2175/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180db1b3997baae003d1ff/45748/20545/cold-start-winter-run-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "17197497820152530981"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "86520200332020375659"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "31663509292530219531"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "98068492246900859327"
+        }
+      ]
+    },
+    {
+      "id": "6b180da6c8152047d2047e24",
+      "title": "Cold Start Winter Run | Long-Sleeve Work Tee",
+      "description": "COLD START. WINTER RUN. Long sleeves for cool dispatch hours and layering between stops. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:2026-12-08-public-long-sleeves",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25459/98502/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25459/98503/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25459/100648/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25459/128101/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25450/98502/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25450/98503/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25450/100648/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25450/128101/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180da6c8152047d2047e24/25450/110127/cold-start-winter-run-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "65162641593238337883"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "30784340204577641528"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "21790687477924196385"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "22103671563993430539"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "74728377178514475734"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "19946117288389215334"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "17775119163588054285"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "12520782859670783103"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "25368783959533964070"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "16540402023026171591"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "25537203281533568517"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "29749441955067077545"
+        }
+      ]
+    },
+    {
+      "id": "6b180d9762ffed5d440b67e0",
+      "title": "Cold Start Winter Run | Gildan 18500 Pullover Hoodie",
+      "description": "COLD START. WINTER RUN. Cotton-blend fleece pullover for cold starts. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:2026-12-08-public-hoodies",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32920/98424/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32920/98425/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32920/98426/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32920/98432/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32896/98424/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32896/98425/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32896/98426/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32896/98432/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d9762ffed5d440b67e0/32896/110151/cold-start-winter-run-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "85586297527203983531"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "19902286360897821905"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "24635989733412715141"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "17954813317608705648"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "19640457338194369106"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "16178103836143815851"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "57623902212947023391"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "33807669381808181303"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "55324139804979821005"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "16386601282118797151"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "24580185525594263004"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "14072728649064876444"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "13202334150181973370"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "15812108204187204088"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "15536690902141947941"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "25927169252780049938"
+        }
+      ]
     }
   ],
-  "cargo": []
+  "cargo": [
+    {
+      "id": "6b183959d7634ef6f308ac7a",
+      "title": "Debugging At 65 Mph | Insulated Travel Tumbler",
+      "description": "DEBUGGING. AT 65 MPH. Insulated drinkware for long shifts. Printed to hold up through shop grease, rain, and repeat washes.",
+      "tags": [
+        "cargo",
+        "tumblers",
+        "merch:2026-12-08-cargo-tumblers",
+        "approved"
+      ],
+      "category": "tumblers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b183959d7634ef6f308ac7a/44519/849/debugging-at-65-mph-insulated-travel-tumbler.jpg?camera_label=front",
+          "variant_ids": [
+            44519
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183959d7634ef6f308ac7a/44519/111755/debugging-at-65-mph-insulated-travel-tumbler.jpg?camera_label=back",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183959d7634ef6f308ac7a/44519/867/debugging-at-65-mph-insulated-travel-tumbler.jpg?camera_label=left",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183959d7634ef6f308ac7a/44519/868/debugging-at-65-mph-insulated-travel-tumbler.jpg?camera_label=right",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 44519,
+          "price": 3499,
+          "title": "20oz",
+          "sku": "27404564775011244293"
+        }
+      ]
+    },
+    {
+      "id": "6b18394a61ec0d27f20a63db",
+      "title": "Lattice Explorer Pure Signal | Kiss-Cut Vinyl Sticker",
+      "description": "LATTICE EXPLORER. PURE SIGNAL. Kiss-cut vinyl for smooth, clean surfaces. Built for drivers who start before sunrise and finish the run right.",
+      "tags": [
+        "cargo",
+        "stickers",
+        "merch:2026-12-08-cargo-stickers",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45750/16655/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45750/2176/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45750/20546/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45752/16655/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45752/2177/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45752/20547/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45754/16655/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45754/2178/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45754/20548/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45748/16655/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45748/2175/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b18394a61ec0d27f20a63db/45748/20545/lattice-explorer-pure-signal-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "38647648113087124647"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "33136192472010570296"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "29540292696150773971"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "33968437508527110655"
+        }
+      ]
+    },
+    {
+      "id": "6b183924501424d3fb07675a",
+      "title": "Forged In Code Tested On The Road | Gildan 18500 Pullover Hoodie",
+      "description": "FORGED IN CODE. TESTED ON THE ROAD. Cotton-blend fleece pullover for cold starts. No-nonsense road gear made for the yard, the cab, and the miles between.",
+      "tags": [
+        "cargo",
+        "hoodies",
+        "merch:2026-12-08-cargo-hoodies",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32920/98424/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32920/98425/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32920/98426/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32920/98432/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32896/98424/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32896/98425/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32896/98426/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32896/98432/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183924501424d3fb07675a/32896/110151/forged-in-code-tested-on-the-road-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "29710604867965810537"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "21215257276339553939"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "23012150012222930673"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "21994007993701179966"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "20380203926618035289"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "21063431707536041189"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "34556671195338062579"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "21907411761627297703"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "31224522156411812661"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "39351252181157172312"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "31958611325797407363"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "55905273491696787478"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "27280313686101557580"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "23690844354155796929"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "19236268319401736659"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "33269965468954336629"
+        }
+      ]
+    },
+    {
+      "id": "6b183907cf96c0337401a97b",
+      "title": "Crafted In The Field Desk | Gildan 5000 Work Tee",
+      "description": "CRAFTED IN. THE FIELD DESK. Heavy cotton work tee for yard checks and days in the cab. Cut for early dispatches, dock checks, and long highway stretches.",
+      "tags": [
+        "cargo",
+        "work-tees",
+        "merch:2026-12-08-cargo-work-tees",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/12124/102005/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/12124/102006/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/12124/102001/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/12124/127735/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/11986/102005/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/11986/102006/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/11986/102001/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/11986/127735/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b183907cf96c0337401a97b/11986/101998/crafted-in-the-field-desk-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "59903932949373544005"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "12063519451314300342"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "10398922870638968718"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "27112087330972277435"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "21802451195982054953"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "28417580067627747056"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "12500331849714217688"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "13809412478054118673"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "60250587820674201704"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "33885679824379044910"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "25141381831349970923"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "19576674402255313579"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "14115946715399342919"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "73158110000061076433"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "27822663916447701816"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "28949595007982002829"
+        }
+      ]
+    }
+  ]
 }
