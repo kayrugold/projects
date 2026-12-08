@@ -57,13 +57,14 @@ export function startWebsiteAnalytics(win = window, doc = document, eligible = f
   settings.setAttribute('aria-label', 'Website analytics preferences');
   settings.innerHTML = '<button type="button" data-action="settings">Analytics settings</button><div data-panel hidden><p>Allow optional Google Analytics to measure visits and product links? <a href="/privacy.html#website-analytics">Privacy policy</a></p><button type="button" data-action="granted">Allow analytics</button> <button type="button" data-action="denied">Decline analytics</button></div>';
   doc.body.append(settings);
+  if (settings.style) Object.assign(settings.style, { position: 'static', margin: '1rem' });
   const panel = settings.querySelector('[data-panel]');
   const toggle = settings.querySelector('[data-action="settings"]');
   const showPanel = (open) => {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
   };
-  showPanel(consent !== 'granted' && consent !== 'denied');
+  showPanel(false);
 
   function gtag() { win.dataLayer.push(arguments); }
   const changeRoute = () => {
@@ -105,9 +106,7 @@ export function startWebsiteAnalytics(win = window, doc = document, eligible = f
     previousPage = page(id);
   };
 
-  settings.addEventListener('click', (event) => {
-    const action = event.target.closest('button')?.dataset.action;
-    if (action === 'settings') showPanel(panel.hidden);
+  function saveConsent(action) {
     if (action !== 'granted' && action !== 'denied') return;
     consent = action;
     try { win.localStorage.setItem(preferenceKey, consent); } catch { /* Session-only preference. */ }
@@ -126,8 +125,18 @@ export function startWebsiteAnalytics(win = window, doc = document, eligible = f
       gtag('consent', 'update', { analytics_storage: 'granted' });
     }
     showPanel(false);
-    toggle.focus();
     changeRoute();
+  }
+
+  win.addEventListener('studio-analytics-choice', (event) => saveConsent(event.detail));
+
+  settings.addEventListener('click', (event) => {
+    const action = event.target.closest('button')?.dataset.action;
+    if (action === 'settings') showPanel(panel.hidden);
+    else {
+      saveConsent(action);
+      toggle.focus();
+    }
   });
 
   const trackLink = (event) => {
