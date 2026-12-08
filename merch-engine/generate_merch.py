@@ -56,6 +56,18 @@ EVERYDAY = [
     "WEST COAST / LINEHAUL",
     "KEEP ROLLING / STAY SHARP",
     "ROAD TESTED / CAB PROVEN",
+    "SHIFT INTO / OVERDRIVE",
+    "MILES BEFORE / SUNRISE",
+    "FOURTEEN HOURS / ZERO DRAMA",
+    "HIGHWAY GRIT / HEAVY STEEL",
+    "OUTLAW / LINEHAUL",
+    "HEADLIGHTS ON / WORLD OFF",
+    "CLIMB THE GRADE / OWN THE PASS",
+    "AIR BRAKES / & OPEN LANES",
+    "FUEL UP / ROLL OUT",
+    "BUILT ON / INTERSTATE FIVE",
+    "STEEL WHEELS / LONG SHADOWS",
+    "DIESEL SMOKE / MOUNTAIN AIR",
 ]
 PFG_EVERYDAY = [
     "COLD CHAIN / HOT COFFEE",
@@ -70,6 +82,12 @@ PFG_EVERYDAY = [
     "KEEP THE / KITCHEN STOCKED",
     "NIGHT ROUTE / PRO CREW",
     "ROLLING / HEAVY",
+    "RAMP DOWN / WORK DONE",
+    "ZERO MISSED / STOPS",
+    "WAREHOUSE / TO HIGHWAY",
+    "EARLY SHIFT / HEAVY LIFT",
+    "CHILLED FREIGHT / WARM CREW",
+    "BACKING INTO / TIGHT DOCKS",
 ]
 COMEDY = [
     "I RUN ON / DIESEL & SARCASM",
@@ -92,6 +110,16 @@ COMEDY = [
     "NO I WON'T / HELP YOU MOVE",
     "STOP TAILGATING / I'M HEAVY",
     "ALLERGIC TO / MORNING TRAFFIC",
+    "MY GPS HAS / TRUST ISSUES",
+    "HOLD MY / THERMOS",
+    "YES IT'S / HEAVY",
+    "FOUR WHEELERS / PLEASE MERGE",
+    "BLINKER MEANS / MOVE OVER",
+    "I BRAKE FOR / WEIGH STATIONS",
+    "NAPPING ON / MY THIRTY",
+    "PROFESSIONAL / LANE HOLDER",
+    "ASK ME ABOUT / MY LOGBOOK",
+    "I DO MY OWN / STUNTS IN REVERSE",
 ]
 CARGO_EVERYDAY = [
     "FORGED IN CODE / TESTED ON THE ROAD",
@@ -108,6 +136,14 @@ CARGO_EVERYDAY = [
     "CRAFTED IN / THE FIELD DESK",
     "LATTICE EXPLORER / PURE SIGNAL",
     "NO CLOUD / NO PROBLEM",
+    "SHIP REAL / SOFTWARE",
+    "INDIE DEV / HEAVY IRON",
+    "PRIMES NEVER / LIE",
+    "CODE BY NIGHT / HAUL BY DAWN",
+    "LOCAL FIRST / ZERO BLOAT",
+    "PURE MATH / REAL STEEL",
+    "WORKBENCH / TO HIGHWAY",
+    "BUILT BY ONE / USED BY MANY",
 ]
 HOLIDAY = {
     "winter-run": [
@@ -229,7 +265,11 @@ def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False):
     else:
         draw.text((w/2,h*.26),"ANDY'S DEV STUDIO",font=font(w//25), fill=amber,anchor="mm")
 
-    emblems = sorted((ROOT / "assets/emblems").glob("*.png")) if (ROOT / "assets/emblems").is_dir() else []
+    all_emblems = sorted((ROOT / "assets/emblems").glob("*.png")) if (ROOT / "assets/emblems").is_dir() else []
+    if mode == "cargo":
+        emblems = [e for e in all_emblems if e.stem.startswith("cargo-")] or all_emblems
+    else:
+        emblems = [e for e in all_emblems if not e.stem.startswith("cargo-")] or all_emblems
     if emblems:
         emblem = load_emblem(rng.choice(emblems), (int(w*.38), int(h*.24)))
         canvas.alpha_composite(emblem, ((w - emblem.width)//2, int(h*.46) - emblem.height//2))
