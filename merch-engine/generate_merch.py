@@ -139,13 +139,16 @@ def placement(api, gear, args):
             raise ValueError("The reference placement must cover all enabled variants")
         return ref["blueprint_id"],ref["print_provider_id"],variants,areas
 
-    if gear.get("template"):
-        raise ValueError("This item requires --template and --position using a Printify reference product")
     gear_id = args.blueprint or gear.get("blueprint")
     if not gear_id:
         blueprints = api.request("GET","/catalog/blueprints.json")
-        matches = [b for b in blueprints if gear["query"].lower() in b["title"].lower()]
-        raise ValueError("Select --blueprint from these catalog matches: " + str([(b["id"],b["title"]) for b in matches]))
+        q = gear["query"].lower()
+        matches = [b for b in blueprints if q in b["title"].lower() and not any(w in b["title"].lower() for w in ("youth","kids","toddler","baby","women"))]
+        if not matches:
+            matches = [b for b in blueprints if q in b["title"].lower()]
+        if not matches:
+            raise ValueError(f"No Printify catalog blueprint matches query {gear['query']!r}")
+        gear_id = matches[0]["id"]
     providers = api.request("GET",f"/catalog/blueprints/{gear_id}/print_providers.json")
     if not providers:
         raise ValueError(f"No print providers available for blueprint {gear_id}")
@@ -153,23 +156,60 @@ def placement(api, gear, args):
     if provider_id not in {p["id"] for p in providers}:
         if provider_id is not None:
             raise ValueError(f"Set --provider for blueprint {gear_id}: " + str([(p["id"],p["title"]) for p in providers]))
-        preferred = ("monster digital", "swiftpod", "printify choice")
+        preferred = ("monster digital", "swiftpod", "printify choice", "spod", "district photo")
         chosen = next((p for name in preferred for p in providers if name in p.get("title","").lower()), providers[0])
         provider_id = chosen["id"]
     source = api.request("GET",f"/catalog/blueprints/{gear_id}/print_providers/{provider_id}/variants.json?show-out-of-stock=0")
-    variants=[]
-    for variant in source["variants"]:
-        options=variant["options"]
-        if args.category != "stickers" and (options.get("color","").lower() not in args.colors
-              or options.get("size","").upper() not in {"S","M","L","XL","2XL","3XL","4XL","5XL","XXL","XXXL"}):
+    all_variants = source.get("variants") or []
+    is_apparel = args.category in {"work-tees","pocket-tees","long-sleeves","hoodies"}
+
+    def pick_position(v):
+        phs = [p for p in v.get("placeholders",[]) if "embroidery" not in p.get("position","").lower() and p.get("decoration_method") != "embroidery"]
+        if not phs:
+            return None
+        if any(p["position"] == args.position for p in phs):
+            return args.position
+        return phs[0]["position"]
+
+    chosen_position = None
+    variants = []
+    for variant in all_variants:
+        options = variant.get("options") or {}
+        pos = pick_position(variant)
+        if not pos:
             continue
-        if not any(p["position"]==args.position for p in variant["placeholders"]):
+        if is_apparel:
+            color_ok = options.get("color","").lower() in args.colors
+            size_ok = options.get("size","").upper() in {"S","M","L","XL","2XL","3XL","4XL","5XL","XXL","XXXL"}
+            if not (color_ok and size_ok):
+                continue
+        else:
+            color_val = options.get("color","").lower()
+            if color_val and args.category == "hats" and not any(c in color_val for c in ("black","navy","charcoal","heather","grey","gray")):
+                continue
+        if chosen_position is None:
+            chosen_position = pos
+        if pos != chosen_position:
             continue
-        variants.append({"id":variant["id"],"price":gear["price"]+surcharge(options.get("size","")),"is_enabled":True})
+        variants.append({"id":variant["id"],"price":gear["price"]+surcharge(options.get("size","") or variant.get("title","")),"is_enabled":True})
+
     if not variants:
-        raise ValueError("No catalog variants match the selected colors, sizes and print position")
+        for variant in all_variants[:12]:
+            pos = pick_position(variant)
+            if not pos:
+                continue
+            if chosen_position is None:
+                chosen_position = pos
+            if pos != chosen_position:
+                continue
+            options = variant.get("options") or {}
+            variants.append({"id":variant["id"],"price":gear["price"]+surcharge(options.get("size","") or variant.get("title","")),"is_enabled":True})
+
+    if not variants or not chosen_position:
+        raise ValueError(f"No printable catalog variants found for blueprint {gear_id} provider {provider_id}")
+    scale = .85 if args.category in {"hats","tumblers"} else .9
     return gear_id,provider_id,variants,[{"variant_ids":[v["id"] for v in variants],
-             "placeholders":[{"position":args.position,"images":[{"x":.5,"y":.5,"scale":.9,"angle":0}]}]}]
+             "placeholders":[{"position":chosen_position,"images":[{"x":.5,"y":.5,"scale":scale,"angle":0}]}]}]
 
 
 def surcharge(title):

@@ -1,9 +1,9 @@
 {
   "work-tees": {"name":"Gildan 5000 Work Tee","query":"Gildan 5000","blueprint":6,"price":2499,"copy":"Heavy cotton work tee for yard checks and days in the cab."},
-  "pocket-tees": {"name":"Heavyweight Pocket Tee","query":"pocket","price":2999,"copy":"Heavyweight pocket tee with room for a pen or delivery slip.","template":true},
+  "pocket-tees": {"name":"Heavyweight Pocket Tee","query":"pocket tee","price":2999,"copy":"Heavyweight pocket tee with room for a pen or delivery slip."},
   "long-sleeves": {"name":"Long-Sleeve Work Tee","query":"long sleeve","blueprint":49,"price":3099,"copy":"Long sleeves for cool dispatch hours and layering between stops."},
   "hoodies": {"name":"Gildan 18500 Pullover Hoodie","query":"Gildan 18500","blueprint":77,"price":4499,"copy":"Cotton-blend fleece pullover for cold starts."},
-  "hats": {"name":"Richardson 112 Trucker Cap","query":"Richardson 112","blueprint":1743,"price":3299,"copy":"Structured trucker cap with a mesh back.","template":true},
+  "hats": {"name":"Richardson 112 Trucker Cap","query":"Richardson 112","blueprint":1743,"price":3299,"copy":"Structured trucker cap with a mesh back."},
   "stickers": {"name":"Kiss-Cut Vinyl Sticker","query":"kiss-cut","blueprint":400,"price":499,"copy":"Kiss-cut vinyl for smooth, clean surfaces."},
-  "tumblers": {"name":"Insulated Travel Tumbler","query":"tumbler","price":3399,"copy":"Insulated drinkware for long shifts.","template":true}
+  "tumblers": {"name":"Insulated Travel Tumbler","query":"tumbler","price":3499,"copy":"Insulated drinkware for long shifts."}
 }

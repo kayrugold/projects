@@ -47,7 +47,10 @@ def main():
                     logo=Path(tmp)/"pfg_logo.png"
                     logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"],validate=True))
                     args.extend(["--logo",str(logo)])
-                run("generate_merch.py",args)
+                try:
+                    run("generate_merch.py",args)
+                except subprocess.CalledProcessError as exc:
+                    print(f"WARNING: Skipped {mode}/{category} due to generator error (exit {exc.returncode})", file=sys.stderr)
     run("sync_catalog.py",[])
 
 
