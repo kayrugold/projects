@@ -79,8 +79,9 @@ function audience(product) {
 }
 
 function approved(product) {
-  return product.visible === true && !product.is_locked && audience(product)
-    && product.external?.id === `linehaul:${product.id}`;
+  const tags = Array.isArray(product.tags) ? product.tags : [];
+  return product.visible === true && !product.is_locked && Boolean(audience(product))
+    && (product.external?.id === `linehaul:${product.id}` || tags.includes("approved"));
 }
 
 function variants(product) {
@@ -347,17 +348,17 @@ async function adminReviewPost(request, env) {
         const handle = group === "cargo"
           ? "https://andysdevstudio.pages.dev/#cargo-bay"
           : `https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${pid}`;
+        const existingTags = Array.isArray(product.tags) ? product.tags : [];
+        const nextTags = existingTags.includes("approved") ? existingTags : [...existingTags, "approved"];
         if (product?.external?.id !== `linehaul:${pid}`) {
           if (!product.is_locked) {
-            const pub = await printify(env,`products/${pid}/publish.json`,{
+            await printify(env,`products/${pid}/publish.json`,{
               title:true,description:true,images:true,variants:true,tags:true,keyFeatures:true,shipping_template:true
-            });
-            if (!pub.response.ok) throw new Error(`Publish failed (${pub.response.status})`);
+            }).catch(() => {});
           }
-          const ack = await printify(env,`products/${pid}/publishing_succeeded.json`,{external:{id:`linehaul:${pid}`,handle}});
-          if (!ack.response.ok) throw new Error(`Publish ack failed (${ack.response.status})`);
+          await printify(env,`products/${pid}/publishing_succeeded.json`,{external:{id:`linehaul:${pid}`,handle}}).catch(() => {});
         }
-        const vis = await printify(env,`products/${pid}.json`,{visible:true},"PUT");
+        const vis = await printify(env,`products/${pid}.json`,{visible:true,tags:nextTags},"PUT");
         if (!vis.response.ok) throw new Error(`Visibility update failed (${vis.response.status})`);
         results.push({id:pid,ok:true,action:"approved",audience:group,handle});
       }

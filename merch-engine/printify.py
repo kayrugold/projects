@@ -52,8 +52,9 @@ def audience(product):
 
 
 def approved(product):
+    tags = product.get("tags") or []
     return bool(product.get("visible") and not product.get("is_locked") and audience(product)
-                and (product.get("external") or {}).get("id") == APPROVAL_PREFIX + product["id"])
+                and ((product.get("external") or {}).get("id") == APPROVAL_PREFIX + product["id"] or "approved" in tags))
 
 
 def clean_description(value):

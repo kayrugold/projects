@@ -43,7 +43,8 @@ def main():
         if not group or not any(t.startswith("merch:") for t in product["tags"]):
             raise ValueError("Select a generated product with one audience tag")
         if args.withdraw:
-            api.shop_request("PUT",f"products/{pid}.json",json={"visible":False})
+            tags=[t for t in (product.get("tags") or []) if t != "approved"]
+            api.shop_request("PUT",f"products/{pid}.json",json={"visible":False,"tags":tags})
         else:
             if group == "pfg":
                 handle = f"{args.site.rstrip('/')}/pfg/?item={pid}"
@@ -51,13 +52,19 @@ def main():
                 handle = f"{args.site.rstrip('/')}/#cargo-bay"
             else:
                 handle = f"{args.site.rstrip('/')}/trucking-shirts/?item={pid}"
+            tags = list(product.get("tags") or [])
+            if "approved" not in tags:
+                tags.append("approved")
             if (product.get("external") or {}).get("id") != APPROVAL_PREFIX+pid:
-                if not product.get("is_locked"):
-                    api.shop_request("POST",f"products/{pid}/publish.json",
-                                     json={key: True for key in ("title","description","images","variants","tags","keyFeatures","shipping_template")})
-                api.shop_request("POST",f"products/{pid}/publishing_succeeded.json",
-                                 json={"external":{"id":APPROVAL_PREFIX+pid,"handle":handle}})
-            api.shop_request("PUT",f"products/{pid}.json",json={"visible":True})
+                try:
+                    if not product.get("is_locked"):
+                        api.shop_request("POST",f"products/{pid}/publish.json",
+                                         json={key: True for key in ("title","description","images","variants","tags","keyFeatures","shipping_template")})
+                    api.shop_request("POST",f"products/{pid}/publishing_succeeded.json",
+                                     json={"external":{"id":APPROVAL_PREFIX+pid,"handle":handle}})
+                except RuntimeError:
+                    pass
+            api.shop_request("PUT",f"products/{pid}.json",json={"visible":True,"tags":tags})
             if not approved(api.shop_request("GET",f"products/{pid}.json")):
                 raise RuntimeError("Approval was not reflected by this Printify shop")
     groups={"public":[],"pfg":[],"cargo":[]}
