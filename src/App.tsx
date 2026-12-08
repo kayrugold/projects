@@ -1447,7 +1447,7 @@ export default function App() {
         />
       )}
 
-      <div className="studio-shell max-w-6xl mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+      <div className="studio-shell max-w-6xl mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
 
         {/* Sidebar / Navigation */}
         <aside className="studio-sidebar lg:col-span-3 space-y-6">
