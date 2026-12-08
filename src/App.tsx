@@ -1387,7 +1387,44 @@ export default function App() {
         </div>
       )}
 
-      <div className="studio-shell max-w-6xl mx-auto px-4 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+      <header className="studio-topbar" aria-label="Studio header">
+        <div className="studio-topbar-inner">
+          <button
+            type="button"
+            onClick={() => {
+              if (isSfxOn) audio.playClick();
+              setSiteMode('studio');
+              setActiveProject(null);
+              handleTabChange('field-desk');
+            }}
+            className="studio-topbar-brand terminal-glow"
+          >
+            <span className="studio-topbar-dot" aria-hidden="true" />
+            <span>Andy&apos;s Dev Studio</span>
+            <span className="studio-topbar-sub">· Workshop &amp; Road Gear</span>
+          </button>
+          <a
+            href="/trucking-shirts/"
+            className="linehaul-header-cta"
+            onClick={() => { if (isSfxOn) audio.playClick(); }}
+            aria-label="Shop Linehaul & Trucking Gear"
+          >
+            <span className="linehaul-header-cta-icon" aria-hidden="true">
+              <Truck className="w-4 h-4" />
+            </span>
+            <span className="linehaul-header-cta-copy">
+              <span className="linehaul-header-cta-kicker">Official Merch Shop</span>
+              <span className="linehaul-header-cta-title">Linehaul &amp; Trucking Gear</span>
+            </span>
+            <span className="linehaul-header-cta-arrow">
+              <span>Shop</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <div className="studio-shell max-w-6xl mx-auto px-4 pt-8 pb-12 md:pt-12 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
 
         {/* Sidebar / Navigation */}
         <aside className="studio-sidebar lg:col-span-3 space-y-8">
@@ -1428,6 +1465,22 @@ export default function App() {
               )}
             </div>
             <p className="text-sm text-zinc-400 italic mt-4">"Forged in code, tested on the road."</p>
+            <a
+              href="/trucking-shirts/"
+              className="linehaul-header-cta linehaul-sidebar-cta"
+              onClick={() => { if (isSfxOn) audio.playClick(); }}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="linehaul-header-cta-icon" aria-hidden="true">
+                  <Truck className="w-4 h-4" />
+                </span>
+                <span className="linehaul-header-cta-copy min-w-0">
+                  <span className="linehaul-header-cta-kicker">Shop Apparel &amp; Gear</span>
+                  <span className="linehaul-header-cta-title truncate">Linehaul &amp; Trucking Gear</span>
+                </span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="studio-sidebar-controls"><button className="studio-button studio-mobile-toggle" aria-expanded={mobileMenuOpen} aria-controls="studio-navigation" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}{mobileMenuOpen ? 'Close menu' : 'Explore the studio'}</button></div>
