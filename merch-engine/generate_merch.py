@@ -492,6 +492,7 @@ def main():
     parser.add_argument("--template")
     parser.add_argument("--blueprint",type=int)
     parser.add_argument("--custom-title")
+    parser.add_argument("--custom-slogan")
     parser.add_argument("--provider",type=int)
     parser.add_argument("--position",default="front")
     parser.add_argument("--colors",nargs="+",type=str.lower,default=["black","navy"])
@@ -511,11 +512,14 @@ def main():
             gear["copy"]="Heavy-duty workbench and desk gear built to handle daily use."
         else:
             gear["copy"]="Road-tested workwear and studio gear built for daily miles."
-    seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "")
+    custom_slug = re.sub(r"[^a-z0-9]+", "-", (args.custom_slogan or "").lower()).strip("-")[:24]
+    seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "") + (f"-{custom_slug}" if custom_slug else "")
     rng_copy=random.Random(seed)
     roll=rng_copy.random()
-    is_holiday_item=bool(event and roll < 0.40)
-    if is_holiday_item and args.mode != "cargo":
+    is_holiday_item=bool(event and roll < 0.40 and not args.custom_slogan)
+    if args.custom_slogan:
+        slogan = args.custom_slogan.strip().upper()
+    elif is_holiday_item and args.mode != "cargo":
         pool=HOLIDAY[event["slug"]]
         slogan=rng_copy.choice(pool) if isinstance(pool, list) else pool
     elif args.mode == "cargo":

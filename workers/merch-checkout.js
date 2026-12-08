@@ -397,7 +397,7 @@ async function adminReviewPost(request, env) {
   const action = payload?.action;
   const rawIds = Array.isArray(payload?.productIds) ? payload.productIds : (typeof payload?.productId === "string" ? [payload.productId] : []);
   const productIds = [...new Set(rawIds.filter(id => typeof id === "string" && /^[a-z0-9]{12,64}$/i.test(id)))];
-  assert(["approve","decline"].includes(action) && productIds.length && productIds.length <= 25,400,"Invalid action or product IDs.");
+  assert(["approve","decline","withdraw"].includes(action) && productIds.length && productIds.length <= 25,400,"Invalid action or product IDs.");
   const results = [];
   for (const pid of productIds) {
     try {
@@ -405,6 +405,13 @@ async function adminReviewPost(request, env) {
         const {response} = await printify(env,`products/${pid}.json`,null,"DELETE");
         if (!response.ok) throw new Error(`Printify delete failed (${response.status})`);
         results.push({id:pid,ok:true,action:"declined"});
+      } else if (action === "withdraw") {
+        const {response,data:product} = await printify(env,`products/${pid}.json`);
+        if (!response.ok || !product) throw new Error(`Product lookup failed (${response.status})`);
+        const nextTags = (Array.isArray(product.tags) ? product.tags : []).filter(t => t !== "approved");
+        const vis = await printify(env,`products/${pid}.json`,{visible:false,tags:nextTags},"PUT");
+        if (!vis.response.ok) throw new Error(`Withdraw failed (${vis.response.status})`);
+        results.push({id:pid,ok:true,action:"withdrawn"});
       } else {
         const {response,data:product} = await printify(env,`products/${pid}.json`);
         if (!response.ok || !product) throw new Error(`Product lookup failed (${response.status})`);

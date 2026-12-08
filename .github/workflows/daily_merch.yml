@@ -22,6 +22,12 @@ on:
       custom_title:
         description: Optional blank name for generate-blueprint
         type: string
+      custom_slogan:
+        description: Optional custom phrase (use / for line break)
+        type: string
+      category:
+        description: Optional category (work-tees, hoodies, beanies, etc.)
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -42,6 +48,8 @@ jobs:
       BLUEPRINT_ID: ${{ inputs.blueprint_id }}
       AUDIENCE: ${{ inputs.audience }}
       CUSTOM_TITLE: ${{ inputs.custom_title }}
+      CUSTOM_SLOGAN: ${{ inputs.custom_slogan }}
+      CATEGORY: ${{ inputs.category }}
     steps:
       - uses: actions/checkout@v4
         with:

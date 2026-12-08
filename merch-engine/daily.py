@@ -25,13 +25,21 @@ def main():
     if operation=="generate-blueprint":
         bp=(os.environ.get("BLUEPRINT_ID") or "").strip()
         mode=(os.environ.get("AUDIENCE") or "public").strip().lower()
-        if not bp.isdigit() or mode not in {"public","pfg","cargo"}:
-            raise ValueError("Provide numeric BLUEPRINT_ID and audience (public, pfg, or cargo)")
+        cat=(os.environ.get("CATEGORY") or "work-tees").strip().lower()
+        if cat not in GEAR:
+            cat="work-tees"
+        if (bp and not bp.isdigit()) or mode not in {"public","pfg","cargo"}:
+            raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public, pfg, or cargo)")
         with TemporaryDirectory() as tmp:
-            args=["--submit","--mode",mode,"--category","work-tees","--blueprint",bp]
+            args=["--submit","--mode",mode,"--category",cat]
+            if bp:
+                args.extend(["--blueprint",bp])
             custom_title=(os.environ.get("CUSTOM_TITLE") or "").strip()
             if custom_title:
                 args.extend(["--custom-title",custom_title[:80]])
+            custom_slogan=(os.environ.get("CUSTOM_SLOGAN") or "").strip()
+            if custom_slogan:
+                args.extend(["--custom-slogan",custom_slogan[:90]])
             if mode=="pfg":
                 logo=Path(tmp)/"pfg_logo.png"
                 logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"],validate=True))
