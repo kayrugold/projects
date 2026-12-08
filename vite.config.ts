@@ -16,6 +16,10 @@ export default defineConfig(({mode}) => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        workbox: {
+          navigateFallbackDenylist: [/^\/(?:trucking-shirts|pfg|merch-api)(?:\/|$)/],
+          globIgnores: ['pfg/**', 'trucking-shirts/**', 'data/catalog.json'],
+        },
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
         manifest: {
           name: "Andy's Dev Studio",

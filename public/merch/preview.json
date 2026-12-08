@@ -1,0 +1,240 @@
+{
+  "public": [
+    {
+      "id": "preview-1",
+      "title": "Night Line Haul Crew",
+      "category": "work-tees",
+      "description": "Distressed highway badge on a heavy cotton work tee.",
+      "tags": [
+        "public",
+        "work-tees"
+      ],
+      "images": [
+        {
+          "src": "/merch/sample-shop.webp",
+          "variant_ids": []
+        }
+      ],
+      "variants": [
+        {
+          "id": 1,
+          "title": "Black / S",
+          "price": 2499,
+          "sku": "LH-1BS"
+        },
+        {
+          "id": 2,
+          "title": "Black / M",
+          "price": 2499,
+          "sku": "LH-1BM"
+        },
+        {
+          "id": 3,
+          "title": "Black / L",
+          "price": 2499,
+          "sku": "LH-1BL"
+        },
+        {
+          "id": 4,
+          "title": "Black / XL",
+          "price": 2499,
+          "sku": "LH-1BXL"
+        },
+        {
+          "id": 5,
+          "title": "Black / 2XL",
+          "price": 2849,
+          "sku": "LH-1B2XL"
+        },
+        {
+          "id": 6,
+          "title": "Navy / S",
+          "price": 2499,
+          "sku": "LH-1NS"
+        },
+        {
+          "id": 7,
+          "title": "Navy / M",
+          "price": 2499,
+          "sku": "LH-1NM"
+        },
+        {
+          "id": 8,
+          "title": "Navy / L",
+          "price": 2499,
+          "sku": "LH-1NL"
+        },
+        {
+          "id": 9,
+          "title": "Navy / XL",
+          "price": 2499,
+          "sku": "LH-1NXL"
+        },
+        {
+          "id": 10,
+          "title": "Navy / 2XL",
+          "price": 2849,
+          "sku": "LH-1N2XL"
+        }
+      ]
+    },
+    {
+      "id": "preview-2",
+      "title": "Mile After Mile",
+      "category": "work-tees",
+      "description": "Distressed highway badge on a heavy cotton work tee.",
+      "tags": [
+        "public",
+        "work-tees"
+      ],
+      "images": [
+        {
+          "src": "/merch/sample-steel.webp",
+          "variant_ids": []
+        }
+      ],
+      "variants": [
+        {
+          "id": 1,
+          "title": "Black / S",
+          "price": 2499,
+          "sku": "LH-2BS"
+        },
+        {
+          "id": 2,
+          "title": "Black / M",
+          "price": 2499,
+          "sku": "LH-2BM"
+        },
+        {
+          "id": 3,
+          "title": "Black / L",
+          "price": 2499,
+          "sku": "LH-2BL"
+        },
+        {
+          "id": 4,
+          "title": "Black / XL",
+          "price": 2499,
+          "sku": "LH-2BXL"
+        },
+        {
+          "id": 5,
+          "title": "Black / 2XL",
+          "price": 2849,
+          "sku": "LH-2B2XL"
+        },
+        {
+          "id": 6,
+          "title": "Navy / S",
+          "price": 2499,
+          "sku": "LH-2NS"
+        },
+        {
+          "id": 7,
+          "title": "Navy / M",
+          "price": 2499,
+          "sku": "LH-2NM"
+        },
+        {
+          "id": 8,
+          "title": "Navy / L",
+          "price": 2499,
+          "sku": "LH-2NL"
+        },
+        {
+          "id": 9,
+          "title": "Navy / XL",
+          "price": 2499,
+          "sku": "LH-2NXL"
+        },
+        {
+          "id": 10,
+          "title": "Navy / 2XL",
+          "price": 2849,
+          "sku": "LH-2N2XL"
+        }
+      ]
+    },
+    {
+      "id": "preview-3",
+      "title": "Cold Start Winter Run",
+      "category": "work-tees",
+      "description": "Distressed highway badge on a heavy cotton work tee.",
+      "tags": [
+        "public",
+        "work-tees",
+        "holiday",
+        "winter-run"
+      ],
+      "images": [
+        {
+          "src": "/merch/sample-cab.webp",
+          "variant_ids": []
+        }
+      ],
+      "variants": [
+        {
+          "id": 1,
+          "title": "Black / S",
+          "price": 2699,
+          "sku": "LH-3BS"
+        },
+        {
+          "id": 2,
+          "title": "Black / M",
+          "price": 2699,
+          "sku": "LH-3BM"
+        },
+        {
+          "id": 3,
+          "title": "Black / L",
+          "price": 2699,
+          "sku": "LH-3BL"
+        },
+        {
+          "id": 4,
+          "title": "Black / XL",
+          "price": 2699,
+          "sku": "LH-3BXL"
+        },
+        {
+          "id": 5,
+          "title": "Black / 2XL",
+          "price": 3049,
+          "sku": "LH-3B2XL"
+        },
+        {
+          "id": 6,
+          "title": "Navy / S",
+          "price": 2699,
+          "sku": "LH-3NS"
+        },
+        {
+          "id": 7,
+          "title": "Navy / M",
+          "price": 2699,
+          "sku": "LH-3NM"
+        },
+        {
+          "id": 8,
+          "title": "Navy / L",
+          "price": 2699,
+          "sku": "LH-3NL"
+        },
+        {
+          "id": 9,
+          "title": "Navy / XL",
+          "price": 2699,
+          "sku": "LH-3NXL"
+        },
+        {
+          "id": 10,
+          "title": "Navy / 2XL",
+          "price": 3049,
+          "sku": "LH-3N2XL"
+        }
+      ]
+    }
+  ]
+}

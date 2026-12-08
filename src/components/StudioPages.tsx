@@ -34,6 +34,17 @@ export function StudioHome({ onNavigate, onOpenProject }: { onNavigate: (id: str
   return <div className="studio-page">
     <header className="studio-welcome drafting-grid"><span className="studio-kicker">~/FIELD-DESK · WELCOME TO THE WORKSHOP</span><h2>Curiosity, written<br />in code<span className="studio-cursor" aria-hidden="true">_</span></h2><p>I'm Andy. I build useful tools, explore the mathematics of numbers, and make room for the occasional adventure—all from a studio that travels with me.</p><div className="studio-actions"><a className="drafting-button" href="https://xyrtania.andy-596.workers.dev">Enter Xyrtania <ArrowRight size={16} /></a><button className="studio-button" onClick={() => onNavigate('forge')}>Explore the tools</button><button className="studio-button" onClick={() => onNavigate('developer')}>Meet the developer</button></div><span className="studio-footnote">Forged in code, tested on the road.</span></header>
     <RouteWeatherCard onOpenProject={onOpenProject} />
+    <section className="studio-feature" aria-labelledby="linehaul-spotlight">
+      <div>
+        <span className="studio-kicker">WORKWEAR &amp; ROAD GEAR</span>
+        <h3 id="linehaul-spotlight">Linehaul &amp; Trucking Gear</h3>
+        <p>Work tees, layers, and decals for the yard, the cab, and the miles between.</p>
+        <div className="studio-actions" style={{ marginTop: '12px' }}>
+          <a className="drafting-button" href="/trucking-shirts/">Browse the gear <ArrowRight size={16} /></a>
+        </div>
+      </div>
+      <img src="/merch/linehaul-art.webp" alt="Distressed Night Line Haul Crew badge" width="340" height="408" loading="lazy" />
+    </section>
     <section className="studio-feature border-emerald-500/50 bg-gradient-to-br from-emerald-950/20 via-zinc-950 to-zinc-950" id="bear-freebie-spotlight">
       <div>
         <span className="studio-kicker text-emerald-400">COMMUNITY ASSET DROP · FREE VECTOR & CRICUT PACK</span>

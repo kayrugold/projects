@@ -1,0 +1,264 @@
+const STRIPE = "https://api.stripe.com/v1";
+const PRINTIFY = "https://api.printify.com/v1";
+const categories = ["work-tees","pocket-tees","long-sleeves","hoodies","hats","stickers","tumblers"];
+const encoder = new TextEncoder();
+const portalCookie = "__Host-linehaul-crew";
+
+class RouteError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function json(body, status = 200) {
+  return Response.json(body, {status, headers: {"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"}});
+}
+
+function assert(condition, status, message) {
+  if (!condition) throw new RouteError(status, message);
+}
+
+async function provider(url, token, options = {}) {
+  assert(token, 503, "Merch service is unavailable.");
+  const response = await fetch(url, {...options, headers: {...options.headers, Authorization:`Bearer ${token}`}});
+  const data = await response.json().catch(() => ({}));
+  return {response, data};
+}
+
+async function printify(env, path, body) {
+  assert(/^\d+$/.test(env.PRINTIFY_SHOP_ID), 503, "Merch service is unavailable.");
+  return provider(`${PRINTIFY}/shops/${env.PRINTIFY_SHOP_ID}/${path}`, env.PRINTIFY_TOKEN, body ? {
+    method:"POST", headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
+  } : {});
+}
+
+async function stripe(env, path, params, key) {
+  const headers = {"Stripe-Version":"2025-10-29.clover"};
+  if (key) headers["Idempotency-Key"] = key;
+  return provider(`${STRIPE}/${path}`, env.STRIPE_SECRET_KEY, params ? {
+    method:"POST", headers:{...headers,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(params)
+  } : {headers});
+}
+
+function sameValue(a, b) {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length,b.length); i++) diff |= (a.charCodeAt(i)||0) ^ (b.charCodeAt(i)||0);
+  return diff === 0;
+}
+
+async function hmac(secret, string) {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
+  const bytes = await crypto.subtle.sign("HMAC",key,encoder.encode(string));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,"0")).join("");
+}
+
+async function hasCrewAccess(request, env) {
+  if (env.PFG_UNLISTED === "true" && !env.PFG_PASSCODE) return true;
+  if (!env.PFG_PASSCODE) return false;
+  const cookie = (request.headers.get("Cookie") || "").split(/;\s*/).find(c => c.startsWith(portalCookie+"="));
+  const [expiry, signature] = cookie?.slice(portalCookie.length+1).split(".") || [];
+  return Boolean(/^\d+$/.test(expiry) && Number(expiry) > Date.now()
+    && signature && sameValue(signature,await hmac(env.PFG_PASSCODE,`crew:${expiry}`)));
+}
+
+function audience(product) {
+  const tags = product.tags || [];
+  if (tags.includes("public") === tags.includes("pfg")) return undefined;
+  return tags.includes("pfg") ? "pfg" : "public";
+}
+
+function approved(product) {
+  return product.visible === true && !product.is_locked && audience(product)
+    && product.external?.id === `linehaul:${product.id}`;
+}
+
+function variants(product) {
+  return (product.variants || []).filter(v => v.is_enabled && v.is_available === true
+    && Number.isSafeInteger(v.price) && v.price > 0);
+}
+
+function cleanProduct(product) {
+  return {
+    id:product.id, title:product.title, description:product.description.replace(/<[^>]*>/g," "),
+    tags:product.tags, category:product.tags.find(tag => categories.includes(tag)) || "work-tees",
+    images:(product.images || []).filter(im => /^https:\/\//.test(im.src))
+      .map(im => ({src:im.src,variant_ids:im.variant_ids,default:im.is_default})),
+    variants:variants(product).map(({id,price,title,sku}) => ({id,price,title,sku}))
+  };
+}
+
+async function crewCatalog(request, env) {
+  assert(await hasCrewAccess(request,env),401,"Enter the crew passcode.");
+  const items = [];
+  for (let page = 1; ; page++) {
+    const {response,data} = await printify(env,`products.json?limit=50&page=${page}`);
+    assert(response.ok && Array.isArray(data.data) && Number.isInteger(data.last_page),502,"Unable to load the catalog.");
+    for (const product of data.data) {
+      if (approved(product) && audience(product)==="pfg") {
+        const item = cleanProduct(product);
+        if (item.variants.length && item.images.length) items.push(item);
+      }
+    }
+    if (page >= data.last_page) break;
+  }
+  return json({pfg:items});
+}
+
+async function checkout(request, env) {
+  assert(!/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) || env.MERCH_LIVE_FULFILLMENT === "true",
+    503,"Live checkout is currently paused.");
+  const {productId,variantId,attempt} = await request.json();
+  assert(typeof productId==="string" && /^[a-z0-9]{12,64}$/i.test(productId)
+    && Number.isSafeInteger(variantId) && /^[a-f\d-]{36}$/i.test(attempt),400,"Choose a valid product and variant.");
+  const {response,data:product} = await printify(env,`products/${productId}.json`);
+  assert(response.ok && approved(product),404,"This product is unavailable.");
+  const group = audience(product);
+  assert(group!=="pfg" || await hasCrewAccess(request,env),401,"Enter the crew passcode.");
+  const variant = variants(product).find(v => v.id === variantId);
+  assert(variant,404,"This size or color is unavailable.");
+  const origin = env.SITE_ORIGIN || new URL(request.url).origin;
+  const shopPath = group==="pfg" ? "/pfg/" : "/trucking-shirts/";
+  const shipping = Number(env.MERCH_US_SHIPPING_CENTS);
+  assert(env.MERCH_US_SHIPPING_CENTS !== undefined && Number.isSafeInteger(shipping) && shipping >= 0,503,"Shipping is unavailable.");
+  const params = {
+    mode:"payment","payment_method_types[0]":"card",
+    success_url:`${origin}${shopPath}?checkout=complete&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url:`${origin}${shopPath}?checkout=canceled&item=${productId}`,
+    "shipping_address_collection[allowed_countries][0]":"US",
+    "phone_number_collection[enabled]":"true",
+    "line_items[0][quantity]":"1","line_items[0][price_data][currency]":"usd",
+    "line_items[0][price_data][unit_amount]":String(variant.price),
+    "line_items[0][price_data][product_data][name]":`${product.title} · ${variant.title}`.slice(0,120),
+    "shipping_options[0][shipping_rate_data][type]":"fixed_amount",
+    "shipping_options[0][shipping_rate_data][display_name]":"Standard shipping",
+    "shipping_options[0][shipping_rate_data][fixed_amount][amount]":String(shipping),
+    "shipping_options[0][shipping_rate_data][fixed_amount][currency]":"usd",
+    "metadata[merch_pipeline]":"linehaul-v1","metadata[product_id]":productId,
+    "metadata[variant_id]":String(variantId),"metadata[shop_id]":env.PRINTIFY_SHOP_ID,
+    "metadata[audience]":group,
+  };
+  if (env.STRIPE_AUTOMATIC_TAX==="true") params["automatic_tax[enabled]"]="true";
+  const session = await stripe(env,"checkout/sessions",params,`linehaul-${attempt}`);
+  assert(session.response.ok && session.data.url,502,"Unable to start Stripe Checkout.");
+  return json({url:session.data.url});
+}
+
+export async function verifySignature(body, header, secret, now = Date.now()) {
+  if (!secret || !header) return false;
+  const fields = header.split(",").map(s => s.trim());
+  const time = fields.find(s => s.startsWith("t="))?.slice(2);
+  if (!/^\d+$/.test(time) || Math.abs(now/1000-Number(time)) > 300) return false;
+  const wanted = await hmac(secret,`${time}.${body}`);
+  return fields.filter(s => s.startsWith("v1=")).some(s => sameValue(s.slice(3),wanted));
+}
+
+async function webhook(request, env) {
+  const body = await request.text();
+  assert(await verifySignature(body,request.headers.get("Stripe-Signature"),env.STRIPE_WEBHOOK_SECRET),
+    400,"Invalid webhook signature.");
+  const event = JSON.parse(body);
+  if (!["checkout.session.completed","checkout.session.async_payment_succeeded"].includes(event.type)) return json({received:true});
+  const session = event.data.object;
+  const meta = session.metadata;
+  if (session.payment_status!=="paid" || meta?.merch_pipeline!=="linehaul-v1") return json({received:true});
+  assert(meta.shop_id === env.PRINTIFY_SHOP_ID,400,"Unexpected shop.");
+  if (!session.livemode) {
+    console.info("Linehaul fulfillment suppressed",session.id);
+    return json({received:true,fulfilled:false});
+  }
+  assert(env.MERCH_LIVE_FULFILLMENT === "true",503,"Live fulfillment is paused.");
+  const shipping = session.collected_information?.shipping_details || session.shipping_details;
+  const address = shipping?.address;
+  const customer = session.customer_details;
+  const [first,...last] = (shipping?.name || "").trim().split(/\s+/);
+  assert(address?.country==="US" && first && customer?.email && customer.phone
+    && address.line1 && address.city && address.state && address.postal_code,422,"Shipping details are incomplete.");
+  const result = await printify(env,"orders.json",{
+    external_id:session.id, shipping_method:1, send_shipping_notification:true,
+    line_items:[{product_id:meta.product_id,variant_id:Number(meta.variant_id),quantity:1}],
+    address_to:{first_name:first,last_name:last.join(" ") || first,email:customer.email,phone:customer.phone,
+      country:address.country,region:address.state,address1:address.line1,address2:address.line2 || "",
+      city:address.city,zip:address.postal_code}
+  });
+  const duplicate = result.response.status === 409 && result.data.order?.external_id === session.id;
+  assert(result.response.ok || duplicate,502,"Printify order submission failed.");
+  return json({received:true,fulfilled:true});
+}
+
+async function orderStatus(request, env) {
+  const id = new URL(request.url).searchParams.get("session_id");
+  assert(/^cs_(test|live)_[a-zA-Z0-9]+$/.test(id),400,"Invalid checkout session.");
+  const {response,data} = await stripe(env,`checkout/sessions/${id}`);
+  assert(response.ok && data.metadata?.merch_pipeline==="linehaul-v1",404,"Checkout session unavailable.");
+  assert(data.metadata.audience!=="pfg" || await hasCrewAccess(request,env),401,"Enter the crew passcode.");
+  return json({paid:data.payment_status==="paid"});
+}
+
+async function unlock(request, env) {
+  assert(env.PFG_PASSCODE?.length >= 16,503,"Crew passcode is unavailable.");
+  const {passcode} = await request.json();
+  assert(typeof passcode==="string" && passcode.length<=256 && sameValue(passcode,env.PFG_PASSCODE),401,"Incorrect crew passcode.");
+  const expiry = Date.now()+12*60*60*1000;
+  const signature = await hmac(env.PFG_PASSCODE,`crew:${expiry}`);
+  const response = json({ok:true});
+  response.headers.set("Set-Cookie",`${portalCookie}=${expiry}.${signature}; Path=/; Max-Age=43200; Secure; HttpOnly; SameSite=Strict`);
+  return response;
+}
+
+async function salesSummary(request, env) {
+  assert(env.COUNCIL_SUMMARY_TOKEN?.length >= 24,503,"Council summary credential is not configured.");
+  const auth = request.headers.get("Authorization") || "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  assert(token && sameValue(token,env.COUNCIL_SUMMARY_TOKEN),401,"Unauthorized.");
+  const {response,data} = await stripe(env,"checkout/sessions?limit=100");
+  assert(response.ok && Array.isArray(data.data),502,"Unable to read sales summary.");
+  const byAudience = {public:{orders:0,grossCents:0},pfg:{orders:0,grossCents:0}};
+  let totalOrders = 0;
+  let grossRevenueCents = 0;
+  for (const session of data.data) {
+    if (session.payment_status !== "paid" || session.metadata?.merch_pipeline !== "linehaul-v1") continue;
+    if (!session.livemode && env.MERCH_LIVE_FULFILLMENT === "true") continue;
+    const amount = Number.isSafeInteger(session.amount_total) ? session.amount_total : 0;
+    const group = session.metadata.audience === "pfg" ? "pfg" : "public";
+    totalOrders += 1;
+    grossRevenueCents += amount;
+    byAudience[group].orders += 1;
+    byAudience[group].grossCents += amount;
+  }
+  return json({
+    pipeline:"linehaul-v1",
+    liveFulfillment:env.MERCH_LIVE_FULFILLMENT === "true",
+    currency:"usd",
+    totalOrders,
+    grossRevenueCents,
+    byAudience,
+    generatedAt:new Date().toISOString(),
+  });
+}
+
+export async function handle(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/^\/merch-api(?=\/)/,"");
+  try {
+    if (path === "/stripe-webhook" && request.method==="POST") return await webhook(request,env);
+    if (request.method==="POST") {
+      assert(request.headers.get("Origin") === url.origin,403,"Use the storefront to continue.");
+      assert(request.headers.get("Content-Type")?.startsWith("application/json"),415,"Expected JSON.");
+      assert(Number(request.headers.get("Content-Length")||0) <= 4096,413,"Request is too large.");
+      if (path === "/create-checkout") return await checkout(request,env);
+      if (path === "/unlock") return await unlock(request,env);
+    }
+    if (path === "/catalog" && request.method==="GET") return await crewCatalog(request,env);
+    if (path === "/order-status" && request.method==="GET") return await orderStatus(request,env);
+    if (path === "/sales-summary" && request.method==="GET") return await salesSummary(request,env);
+    return json({error:"Route unavailable."},404);
+  } catch (error) {
+    if (error instanceof RouteError) return json({error:error.message},error.status);
+    if (error instanceof SyntaxError) return json({error:"Invalid JSON."},400);
+    console.error("Linehaul request failed", error.name);
+    return json({error:"Merch service is temporarily unavailable."},502);
+  }
+}
+
+export default {fetch:handle};

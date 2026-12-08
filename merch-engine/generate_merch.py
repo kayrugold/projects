@@ -1,0 +1,240 @@
+"""Generate local art, or create a reviewed-by-owner Printify draft with --submit."""
+import argparse
+import json
+import os
+import random
+import re
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+from season import ROOT, current
+from printify import Printify
+
+GEAR = json.loads((Path(__file__).parent / "gear.json").read_text())
+EVERYDAY = ["NIGHT LINE / HAUL CREW", "MILE AFTER / MILE", "YARD TO / YARD", "FIRST OUT / LAST IN", "KEEP THE / FREIGHT MOVING", "GRAVEYARD / DISPATCH", "DIESEL / BEFORE DAWN"]
+HOLIDAY = {
+    "winter-run": "COLD START / WINTER RUN", "independence-day": "FREIGHT RUN / JULY FOURTH",
+    "night-shift": "MIDNIGHT / HAUL", "memorial-day": "MILES OF / REMEMBRANCE",
+    "veterans-day": "HONOR THE / ROAD BEHIND", "new-year": "NEW YEAR / SAME ROUTE",
+    "st-patricks-day": "LUCK RIDES / SHOTGUN", "fathers-day": "DAD'S / DISPATCH",
+    "labor-day": "BUILT BY / WORKING HANDS", "driver-appreciation": "THANK A / DRIVER",
+}
+FONT = ROOT / "assets/fonts/BlackOpsOne-Regular.ttf"
+
+
+def font(size):
+    return ImageFont.truetype(str(FONT), size)
+
+
+def art(mode, size, slogan, seed, logo_path, backdrop=None):
+    w, h = size
+    rng = random.Random(seed)
+    canvas = Image.new("RGBA", size)
+    def points(items):
+        return [(round(x*w), round(y*h)) for x, y in items]
+
+    shield = [(0.10,.17),(.50,.09),(.90,.17),(.87,.70),(.72,.83),(.50,.92),(.28,.83),(.13,.70)]
+    badge = [(0.11,.24),(.24,.13),(.76,.13),(.89,.24),(.89,.76),(.76,.87),(.24,.87),(.11,.76)]
+    stripe_badge = [(0.12,.22),(.22,.12),(.93,.12),(.88,.78),(.78,.88),(.07,.88)]
+    shield = rng.choice([shield,badge,stripe_badge])
+    mask = Image.new("L", size)
+    ImageDraw.Draw(mask).polygon(points(shield), fill=255)
+    if backdrop:
+        canvas.paste(ImageOps.fit(backdrop.convert("RGB"), size), (0, 0), mask)
+        canvas.alpha_composite(Image.composite(Image.new("RGBA", size, (12,17,18,165)),
+                                               Image.new("RGBA", size), mask))
+    draw = ImageDraw.Draw(canvas)
+    cream = "#e9d8af"
+    draw.polygon(points(shield), fill=None if backdrop else "#20272a", outline=cream, width=max(3,w//73))
+    for offset in range(3):
+        y = .72 + offset*.025
+        draw.line(points([(.23,y),(.77,y)]), fill=("#b86336" if offset == 1 else "#9b8d6d"), width=max(2,w//122))
+    draw.line(points([(.22,.345),(.78,.345)]), fill="#be7544", width=w//73)
+    if mode == "pfg":
+        logo = Image.open(logo_path).convert("RGBA")
+        logo.thumbnail((int(w*.36),int(h*.115)), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(logo, ((w-logo.width)//2, int(h*.265)-logo.height//2))
+    else:
+        draw.text((w/2,h*.27),"ANDY'S DEV STUDIO",font=font(w//25), fill="#eab77c",anchor="mm")
+    lines = slogan.split(" / ")
+    for index, line in enumerate(lines):
+        fitted = font(w//8)
+        while fitted.getlength(line)>w*.67:
+            fitted = font(fitted.size-2)
+        draw.text((w/2,h*(.53+(index-(len(lines)-1)/2)*.118)),line,font=fitted,fill=cream,anchor="mm")
+    draw.text((w/2,h*.805),"L I N E H A U L",font=font(w//30),fill=cream,anchor="mm")
+    distress=Image.new("1",size,1)
+    scratch=ImageDraw.Draw(distress)
+    for _ in range(max(900,w*2)):
+        x,y=rng.randrange(w),rng.randrange(h)
+        r=rng.randrange(1,max(2,w//325))
+        scratch.ellipse((x,y,x+r*2,y+r),fill=0)
+    canvas.putalpha(ImageChops.multiply(canvas.getchannel("A"),distress.convert("L")))
+    return canvas
+
+
+def lifestyle(design, path, output):
+    template = Image.open(path).convert("RGBA")
+    x,y,w,h = json.loads(path.with_suffix(".json").read_text())["box"]
+    ink = ImageOps.contain(design, (w,h), Image.Resampling.LANCZOS)
+    x += (w-ink.width)//2
+    y += (h-ink.height)//2
+    cloth = template.crop((x,y,x+ink.width,y+ink.height)).convert("L")
+    # Normalize dark fabric while preserving the template's wrinkles and lighting.
+    lighting = ImageOps.autocontrast(cloth, cutoff=2).point(lambda value: 132 + value*123//255)
+    shadowed = ImageChops.multiply(ink.convert("RGB"), Image.merge("RGB",(lighting,)*3))
+    shadowed.putalpha(ink.getchannel("A"))
+    template.alpha_composite(shadowed,(x,y))
+    template.convert("RGB").save(output,quality=86)
+
+
+def ai_art():
+    """Optional Workers AI via REST. Explicit opt-in is required."""
+    import base64
+    import io
+    import requests
+    root = "https://api.cloudflare.com/client/v4/accounts/" + os.environ["CF_ACCOUNT_ID"] + "/ai/run/"
+    auth = {"Authorization": "Bearer " + os.environ["CF_AI_TOKEN"]}
+    image = requests.post(root + "@cf/black-forest-labs/flux-1-schnell", headers=auth,
+                          json={"prompt":"Abstract dark distressed asphalt texture, burnt copper and black, no objects, no text"},timeout=90)
+    image.raise_for_status()
+    payload = image.json()["result"]["image"] if "json" in image.headers.get("Content-Type","") else None
+    return Image.open(io.BytesIO(base64.b64decode(payload) if payload else image.content)).copy()
+
+
+def ai_copy(slogan):
+    import requests
+    root = "https://api.cloudflare.com/client/v4/accounts/" + os.environ["CF_ACCOUNT_ID"] + "/ai/run/"
+    response = requests.post(root + "@cf/meta/llama-3.1-8b-instruct",
+                             headers={"Authorization":"Bearer " + os.environ["CF_AI_TOKEN"]},
+                             json={"prompt":f"Write exactly one concise workwear tagline for {slogan}. No price, claims, brands or facts.","max_tokens":36},timeout=45)
+    response.raise_for_status()
+    return " ".join(response.json()["result"]["response"].split())[:180]
+
+
+def placement(api, gear, args):
+    if args.template:
+        ref = api.shop_request("GET", f"products/{args.template}.json")
+        variants = [{"id":v["id"],"price":gear["price"] + surcharge(v["title"]),"is_enabled":True}
+                    for v in ref["variants"] if v.get("is_enabled") and v.get("is_available",True)]
+        enabled = {v["id"] for v in variants}
+        # The reference product can contain separate print regions for different variants.
+        areas = []
+        for area in ref["print_areas"]:
+            ids = [i for i in area["variant_ids"] if i in enabled]
+            if not ids:
+                continue
+            matches = [p for p in area["placeholders"] if p["position"] == args.position]
+            if len(matches) != 1 or len(matches[0]["images"]) != 1:
+                raise ValueError("Reference needs one artwork layer in the specified position per enabled variant")
+            match = matches[0]
+            if match.get("decoration_method") == "embroidery" or "embroidery" in match["position"]:
+                raise ValueError("The distressed raster is for printing. Use a printed cap reference.")
+            layer = {key:match["images"][0][key] for key in ("x","y","scale","angle") if key in match["images"][0]}
+            placeholder = {"position":args.position,"images":[layer]}
+            areas.append({"variant_ids":ids,"placeholders":[placeholder]})
+        if not variants or {i for area in areas for i in area["variant_ids"]} != enabled:
+            raise ValueError("The reference placement must cover all enabled variants")
+        return ref["blueprint_id"],ref["print_provider_id"],variants,areas
+
+    if gear.get("template"):
+        raise ValueError("This item requires --template and --position using a Printify reference product")
+    gear_id = args.blueprint or gear.get("blueprint")
+    if not gear_id:
+        blueprints = api.request("GET","/catalog/blueprints.json")
+        matches = [b for b in blueprints if gear["query"].lower() in b["title"].lower()]
+        raise ValueError("Select --blueprint from these catalog matches: " + str([(b["id"],b["title"]) for b in matches]))
+    providers = api.request("GET",f"/catalog/blueprints/{gear_id}/print_providers.json")
+    if not providers:
+        raise ValueError(f"No print providers available for blueprint {gear_id}")
+    provider_id = args.provider
+    if provider_id not in {p["id"] for p in providers}:
+        if provider_id is not None:
+            raise ValueError(f"Set --provider for blueprint {gear_id}: " + str([(p["id"],p["title"]) for p in providers]))
+        preferred = ("monster digital", "swiftpod", "printify choice")
+        chosen = next((p for name in preferred for p in providers if name in p.get("title","").lower()), providers[0])
+        provider_id = chosen["id"]
+    source = api.request("GET",f"/catalog/blueprints/{gear_id}/print_providers/{provider_id}/variants.json?show-out-of-stock=0")
+    variants=[]
+    for variant in source["variants"]:
+        options=variant["options"]
+        if args.category != "stickers" and (options.get("color","").lower() not in args.colors
+              or options.get("size","").upper() not in {"S","M","L","XL","2XL","3XL","4XL","5XL","XXL","XXXL"}):
+            continue
+        if not any(p["position"]==args.position for p in variant["placeholders"]):
+            continue
+        variants.append({"id":variant["id"],"price":gear["price"]+surcharge(options.get("size","")),"is_enabled":True})
+    if not variants:
+        raise ValueError("No catalog variants match the selected colors, sizes and print position")
+    return gear_id,provider_id,variants,[{"variant_ids":[v["id"] for v in variants],
+             "placeholders":[{"position":args.position,"images":[{"x":.5,"y":.5,"scale":.9,"angle":0}]}]}]
+
+
+def surcharge(title):
+    return 400 if re.search(r"(?<!\w)(2XL|3XL|4XL|5XL|XXL|XXXL)(?!\w)",title,re.I) else 0
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode",choices=["public","pfg"],default="public")
+    parser.add_argument("--category",choices=GEAR,default="work-tees")
+    parser.add_argument("--date",type=date.fromisoformat,default=datetime.now(ZoneInfo("America/Los_Angeles")).date())
+    parser.add_argument("--logo",type=Path,default=ROOT/"assets/pfg_logo.png")
+    parser.add_argument("--out",type=Path,default=ROOT/"output")
+    parser.add_argument("--submit",action="store_true")
+    parser.add_argument("--template")
+    parser.add_argument("--blueprint",type=int)
+    parser.add_argument("--provider",type=int)
+    parser.add_argument("--position",default="front")
+    parser.add_argument("--colors",nargs="+",type=str.lower,default=["black","navy"])
+    parser.add_argument("--workers-ai",action="store_true")
+    args=parser.parse_args()
+    event=current(args.date)
+    seed=f"{args.date}-{args.mode}-{args.category}"
+    slogan=HOLIDAY[event["slug"]] if event else random.Random(seed).choice(EVERYDAY)
+    gear=GEAR[args.category]
+    title=f"{slogan.replace(' / ',' ').title()} | {gear['name']}"
+    tags=[args.mode,args.category,"merch:"+seed]
+    if event:
+        tags.extend(["holiday",event["slug"]])
+    description=f"{slogan.replace(' / ','. ')}. {gear['copy']}"
+    if args.workers_ai:
+        description += " " + ai_copy(slogan)
+    if args.mode=="public":
+        description += " Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price)."
+    if args.mode=="pfg" and not args.logo.is_file():
+        parser.error("Put the approved pfg_logo.png in assets/ or provide --logo")
+    args.out.mkdir(parents=True,exist_ok=True)
+    img=art(args.mode,(830,830) if args.category=="stickers" else (4500,5400),
+            slogan,seed,args.logo,ai_art() if args.workers_ai else None)
+    png=args.out/f"{seed}.png"
+    img.save(png,dpi=(300,300))
+    previews=[]
+    for template in sorted((ROOT/"assets/mockups").glob(f"{args.category}-*.png")):
+        preview=args.out/f"{seed}-{template.stem}.webp"
+        lifestyle(img,template,preview)
+        previews.append(str(preview))
+    result={"title":title,"tags":tags,"description":description,"art":str(png),"previews":previews}
+    if args.submit:
+        api=Printify()
+        api.verify_api_shop()
+        product=next((p for p in api.products() if "merch:"+seed in (p.get("tags") or [])),None)
+        if product is None:
+            blueprint,provider,variants,areas=placement(api,gear,args)
+            artwork=api.upload(png)
+            for area in areas:
+                area["placeholders"][0]["images"][0]["id"]=artwork
+            product=api.shop_request("POST","products.json",json={"title":title,"description":description,
+                "tags":tags,"visible":False,"blueprint_id":blueprint,"print_provider_id":provider,
+                "variants":variants,"print_areas":areas})
+        result.update(product_id=product["id"],printify_mockups=product.get("images") or [],
+                      variants=[{key: variant[key] for key in ("id","title","price","cost") if key in variant}
+                                for variant in product.get("variants",[]) if variant.get("is_enabled")])
+    (args.out/f"{seed}.json").write_text(json.dumps(result,indent=2)+"\n")
+    print(json.dumps(result,indent=2))
+
+
+if __name__=="__main__":
+    main()

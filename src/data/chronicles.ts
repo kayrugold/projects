@@ -11,6 +11,20 @@ export interface ChronicleEntry {
 
 export const chroniclesData: ChronicleEntry[] = [
   {
+    id: 'linehaul-gear-launch',
+    title: 'Introducing Linehaul & Trucking Gear',
+    date: 'December 8, 2026',
+    summary: 'A small outfitter for work shirts and road gear.',
+    tags: ['Linehaul', 'Workwear'],
+    content: `
+<article id="linehaul-gear-launch">
+  <h3>Introducing Linehaul &amp; Trucking Gear</h3>
+  <figure><img src="/merch/linehaul-art.webp" alt="Distressed Night Line Haul Crew highway badge" width="340" height="408" loading="lazy"></figure>
+  <p>I’m opening a small outfitter for work shirts and road gear. Each design starts as a Printify draft so I can check the blank, artwork placement, and price before it goes on sale.</p>
+  <p><a href="/trucking-shirts/">Browse Linehaul &amp; Trucking Gear</a> · <a href="https://play.google.com/store/apps/details?id=com.andysdevstudio.routeweather">Find Route Atlas on Google Play</a></p>
+</article>`,
+  },
+  {
     id: 'route-weather-demo-and-feedback',
     title: 'Route Atlas: GPS & Weather — Try a Trip and Tell Me What You Find',
     date: 'November 21, 2026',

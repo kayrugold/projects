@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pfg
+Disallow: /merch-api/
+Sitemap: https://andysdevstudio.pages.dev/sitemap.xml

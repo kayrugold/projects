@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Volume2 } from 'lucide-react';
+import { getAnalyticsConsent, initStoredAnalytics, saveAnalyticsConsent } from '../utils/analytics';
 import './boot.css';
 
 export function StudioBoot({onEnter,onInstall,installable}:{onEnter:()=>void;onInstall:()=>void;installable:boolean}) {
   const [progress,setProgress]=useState(20),[status,setStatus]=useState('Checking studio files…');
   const [installed,setInstalled]=useState(()=>window.matchMedia('(display-mode: standalone)').matches || !!(navigator as Navigator & {standalone?:boolean}).standalone);
+  const [analytics,setAnalytics]=useState(()=>getAnalyticsConsent()==='granted');
   const [guide,setGuide]=useState(false);
+  useEffect(()=>{initStoredAnalytics();},[]);
   useEffect(()=>{
     const display=window.matchMedia('(display-mode: standalone)');
     const detect=()=>setInstalled(display.matches || !!(navigator as Navigator & {standalone?:boolean}).standalone);
@@ -48,7 +51,11 @@ export function StudioBoot({onEnter,onInstall,installable}:{onEnter:()=>void;onI
       <header><h1 id="bios-title">ANDY'S DEV STUDIO BIOS</h1><span>{progress===100?'100% READY':'BOOTING…'}</span></header>
       <div className="bios-checks"><div><span>System Update:</span><strong title={status} role="status">{status}</strong></div><div><span>PWA Install Status:</span><span>{installed?'INSTALLED':'WEB BROWSER'}</span></div></div>
       <div className="bios-progress"><span>{progress===100?'[ OK ]':'[ .. ]'}</span><div role="progressbar" aria-label="Studio startup checks" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{width:progress+'%'}}/></div><b>{progress}%</b></div>
-      <button className="bios-power" disabled={progress<100} onClick={onEnter}><Volume2 size={16} aria-hidden="true"/>POWER ON CRT &amp; ENTER STUDIO</button>
+      <label style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'12px',fontSize:'0.85rem',cursor:'pointer'}}>
+        <input type="checkbox" checked={analytics} onChange={e=>setAnalytics(e.target.checked)} />
+        <span>Enable anonymous site analytics</span>
+      </label>
+      <button className="bios-power" disabled={progress<100} onClick={()=>{saveAnalyticsConsent(analytics?'granted':'denied');onEnter();}}><Volume2 size={16} aria-hidden="true"/>POWER ON CRT &amp; ENTER STUDIO</button>
       {!installed&&<div className="bios-install">{installable&&<button onClick={onInstall}>Install studio on this device</button>}<button onClick={()=>setGuide(v=>!v)} aria-expanded={guide} aria-controls="bios-guide">PWA Installation Guide →</button>{guide&&<p id="bios-guide">Use your browser's Install app option. On iPhone or iPad, open Safari's Share menu and choose Add to Home Screen. Installation is optional; you can enter the studio here.</p>}</div>}
     </section>
   </main>;

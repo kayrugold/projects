@@ -1,0 +1,8 @@
+/pfg
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+/pfg/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+/trucking-shirts/*
+  Referrer-Policy: strict-origin-when-cross-origin

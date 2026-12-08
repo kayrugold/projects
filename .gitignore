@@ -17,3 +17,7 @@ coverage/
 /bear0ads/
 *.password.txt
 studio-recovery-*.json
+output/
+assets/pfg_logo.png
+__pycache__/
+*.pyc

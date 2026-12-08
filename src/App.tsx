@@ -1342,16 +1342,14 @@ export default function App() {
     }
   };
 
-  if (bootSequence) {
-    return <StudioBoot installable={isInstallable} onInstall={handleInstallClick} onEnter={()=>{
-      // Keep audio activation inside the trusted click, including keyboard activation.
-      audio.toggleMusic(true); audio.playClick();
-      setIsMusicOn(true); setIsSfxOn(true); setBootSequence(false);
-    }}/>;
-  }
-
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-300 font-mono relative selection:bg-emerald-500/30 selection:text-emerald-200">
+    <>
+      {bootSequence && <StudioBoot installable={isInstallable} onInstall={handleInstallClick} onEnter={()=>{
+        // Keep audio activation inside the trusted click, including keyboard activation.
+        audio.toggleMusic(true); audio.playClick();
+        setIsMusicOn(true); setIsSfxOn(true); setBootSequence(false);
+      }}/>}
+      <div inert={bootSequence || undefined} hidden={bootSequence} className="min-h-screen bg-zinc-950 text-zinc-300 font-mono relative selection:bg-emerald-500/30 selection:text-emerald-200">
       {crtEnabled && <div className="crt-overlay" aria-hidden="true" />}
 
       {/* App Launch Overlay */}
@@ -1623,6 +1621,7 @@ export default function App() {
         isFullscreen={isFullscreen}
         activeTab={activeTab}
       />
-    </div>
+      </div>
+    </>
   );
 }

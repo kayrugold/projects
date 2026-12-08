@@ -1,0 +1,209 @@
+const group = document.body.dataset.audience;
+const query = new URLSearchParams(location.search);
+let previewMode = group === "public" && query.get("preview") === "1";
+const notice = document.querySelector("#notice");
+const count = document.querySelector("#count");
+const grid = document.querySelector("#products");
+const gate = document.querySelector("#gate");
+const tabs = document.querySelector(".tabs");
+const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const labels = {
+  all:"All Gear",holiday:"Holiday Specials","work-tees":"Work Tees","pocket-tees":"Pocket Tees",
+  "long-sleeves":"Long Sleeves",hoodies:"Hoodies",hats:"Hats",stickers:"Stickers",tumblers:"Tumblers"
+};
+let products = [];
+let selectedTab = "all";
+let major;
+
+function el(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function message(text) {
+  notice.hidden = !text;
+  notice.textContent = text || "";
+}
+
+async function api(path, body) {
+  const response = await fetch(`/merch-api/${path}`,body ? {
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
+  } : {});
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data.error || "Store unavailable."),{status:response.status});
+  return data;
+}
+
+async function season() {
+  const response = await fetch("/merch/seasons.json");
+  if (!response.ok) return;
+  const rows = await response.json();
+  const date = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const override = query.get("theme");
+  const active = override ? rows.filter(row => row.slug === override) : rows.filter(row => row.start<=date && row.end>=date);
+  active.sort((a,b) => Number(a.day<date)-Number(b.day<date) || a.day.localeCompare(b.day));
+  major = active.find(row => row.tier==="major");
+  const minor = active.find(row => row.tier==="minor");
+  if (major) {
+    document.body.dataset.majorTheme = major.slug;
+    document.body.style.setProperty("--tape",major.color);
+    document.body.style.setProperty("--accent",major.color);
+  }
+  if (minor) {
+    document.body.dataset.minorTheme = minor.slug;
+    document.body.style.setProperty("--minor",minor.color);
+    labels.seasonal = "Seasonal Pick";
+  }
+  if (major || minor) {
+    const stamp = document.querySelector("#season");
+    stamp.textContent = major?.label || minor.label;
+    stamp.hidden = false;
+  }
+}
+
+function renderCard(item) {
+  const card = el("article",null,"card");
+  card.id = item.id;
+  const shot = el("div",null,"shot");
+  const img = el("img");
+  img.loading = "lazy";
+  img.alt = item.title;
+  shot.append(img);
+  if (item.tags.includes("holiday")) shot.append(el("span","Holiday edition","stamp"));
+  const body = el("div",null,"card-body");
+  body.append(el("span",labels[item.category],"meta"),el("h3",item.title),el("p",item.description));
+  const variantLabel = el("label","Color and size");
+  const field = el("select");
+  variantLabel.append(field);
+  const grouped = new Map();
+  for (const variant of item.variants) {
+    const [color,size] = variant.title.split(" / ");
+    const groupName = size ? color : "Options";
+    if (!grouped.has(groupName)) grouped.set(groupName,[]);
+    grouped.get(groupName).push({...variant,label:size || color});
+  }
+  for (const color of grouped.keys()) field.add(new Option(color,color));
+  if (grouped.size>1) body.append(variantLabel);
+  const sizes = el("div",null,"choice");
+  sizes.setAttribute("role","group");
+  sizes.setAttribute("aria-label","Available sizes or options");
+  const sku = el("div",null,"meta");
+  const price = el("span",null,"price");
+  const action = el("button",previewMode ? "Dropping soon" : "Buy now","buy");
+  action.type = "button";
+  action.disabled = previewMode;
+  const pricing = el("div",null,"pricing");
+  pricing.append(price,action);
+  body.append(sizes,sku,pricing);
+  let pick;
+  let attempt;
+  function select(variant) {
+    pick = variant;
+    attempt = crypto.randomUUID();
+    const photos = item.images.filter(im => !im.variant_ids?.length || im.variant_ids.includes(variant.id));
+    const photo = photos.find(im => im.default) || photos[0] || item.images[0];
+    img.src = photo?.src || "/merch/linehaul-art.webp";
+    price.textContent = usd.format(variant.price/100);
+    sku.textContent = variant.sku ? `SKU ${variant.sku}` : "";
+    for (const rocker of sizes.children) rocker.setAttribute("aria-pressed",String(Number(rocker.dataset.id)===variant.id));
+  }
+  function selectColor() {
+    const options = grouped.get(field.value);
+    sizes.replaceChildren(...options.map(variant => {
+      const rocker = el("button",variant.label,"rocker");
+      rocker.type = "button";
+      rocker.dataset.id = variant.id;
+      rocker.addEventListener("click",() => select(variant));
+      return rocker;
+    }));
+    select(options[0]);
+  }
+  field.addEventListener("change",selectColor);
+  selectColor();
+  action.addEventListener("click",async () => {
+    action.disabled = true;
+    message("");
+    try {
+      const data = await api("create-checkout",{productId:item.id,variantId:pick.id,attempt});
+      location.assign(data.url);
+    } catch (error) {
+      message(error.message);
+      notice.scrollIntoView({block:"nearest"});
+      action.disabled = false;
+    }
+  });
+  card.append(shot,body);
+  return card;
+}
+
+function render() {
+  const list = products.filter(item => selectedTab==="all" || item.category===selectedTab
+    || (selectedTab==="holiday" && item.tags.includes("holiday"))
+    || (selectedTab==="seasonal" && item.tags.includes(document.body.dataset.minorTheme)));
+  if (major) list.sort((a,b) => Number(b.tags.includes(major.slug))-Number(a.tags.includes(major.slug)));
+  for (const tab of tabs.children) tab.setAttribute("aria-pressed",String(tab.dataset.tab===selectedTab));
+  grid.replaceChildren(...list.map(renderCard));
+  count.textContent = list.length ? `${list.length} ${list.length===1 ? "item" : "items"}` : "";
+  if (!list.length) grid.append(el("p",products.length ? "No products in this category yet." : "No gear is available to order yet.","fine"));
+}
+
+async function load() {
+  try {
+    const data = group==="pfg" ? await api("catalog") : await fetch(previewMode ? "/merch/preview.json" : "/data/catalog.json").then(response => {
+      if (!response.ok) throw new Error("The catalog is unavailable.");
+      return response.json();
+    });
+    products = data[group] || [];
+    let autoLookbook = false;
+    if (group === "public" && !products.length && !previewMode) {
+      const sampleRes = await fetch("/merch/preview.json");
+      if (sampleRes.ok) {
+        const sampleData = await sampleRes.json();
+        products = sampleData.public || [];
+        previewMode = true;
+        autoLookbook = true;
+      }
+    }
+    gate.hidden = true;
+    tabs.replaceChildren(...Object.entries(labels).map(([key,label]) => {
+      const button = el("button",label,"rocker");
+      button.type = "button";
+      button.dataset.tab = key;
+      button.addEventListener("click",() => {selectedTab=key;render();});
+      return button;
+    }));
+    tabs.hidden = !products.length;
+    render();
+    const item = query.get("item");
+    if (item) document.getElementById(item)?.scrollIntoView();
+    if (autoLookbook) message("First run in press — previewing launch designs while Printify drafts are reviewed. Live ordering opens shortly.");
+    else if (previewMode) message("Store preview. Sample items are for display only.");
+    if (query.get("checkout")==="canceled") message("Checkout canceled. You can try again anytime.");
+    if (query.get("checkout")==="complete") {
+      const data = await api(`order-status?session_id=${encodeURIComponent(query.get("session_id")||"")}`);
+      message(data.paid ? "Payment received. Watch your email for the shipping update." : "Payment is still processing.");
+      notice.scrollIntoView();
+    }
+  } catch(error) {
+    gate.hidden = !(group==="pfg" && error.status===401);
+    message(error.message);
+  }
+}
+
+gate.addEventListener("submit",async event => {
+  event.preventDefault();
+  const field = document.querySelector("#passcode");
+  const button = gate.querySelector("button");
+  button.disabled = true;
+  try {
+    await api("unlock",{passcode:field.value});
+    field.value = "";
+    message("");
+    await load();
+  } catch(error) { message(error.message); }
+  finally { button.disabled = false; }
+});
+await season().catch(() => {});
+await load();

@@ -1,0 +1,55 @@
+"""GitHub Actions entry point with a JSON-configured draft batch."""
+import base64
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from generate_merch import GEAR
+from season import ROOT
+
+ENGINE = ROOT / "merch-engine"
+
+
+def run(script, args):
+    subprocess.run([sys.executable,str(ENGINE/script),*args],check=True)
+
+
+def main():
+    operation=os.getenv("OPERATION") or "drafts-and-sync"
+    if operation in {"approve","withdraw"}:
+        run("sync_catalog.py",["--"+operation,os.environ["PRODUCT_ID"]])
+        return
+    if operation not in {"drafts-and-sync","sync-only"}:
+        raise ValueError("Unknown operation")
+    if operation=="drafts-and-sync":
+        raw_config=(os.environ.get("MERCH_GEAR_CONFIG") or "").strip()
+        if raw_config:
+            config=json.loads(raw_config)
+        else:
+            config=[{"mode":"public","category":"work-tees"}]
+            if (os.environ.get("PFG_LOGO_BASE64") or "").strip():
+                config.append({"mode":"pfg","category":"work-tees"})
+        with TemporaryDirectory() as tmp:
+            for entry in config:
+                mode,category=entry["mode"],entry["category"]
+                if mode not in {"pfg","public"} or category not in GEAR:
+                    raise ValueError("Unknown audience or category")
+                args=["--submit","--mode",mode,"--category",category]
+                for key in ("template","provider","blueprint","position"):
+                    if key in entry:
+                        args.extend(["--"+key,str(entry[key])])
+                if entry.get("colors"):
+                    args.extend(["--colors",*entry["colors"]])
+                if mode=="pfg":
+                    logo=Path(tmp)/"pfg_logo.png"
+                    logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"],validate=True))
+                    args.extend(["--logo",str(logo)])
+                run("generate_merch.py",args)
+    run("sync_catalog.py",[])
+
+
+if __name__=="__main__":
+    main()
