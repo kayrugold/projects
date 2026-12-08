@@ -27,10 +27,8 @@ class Printify:
     def verify_api_shop(self):
         shops = self.request("GET", "/shops.json")
         shop = next((shop for shop in shops if str(shop["id"]) == self.shop), None)
-        allowed = {"custom_integration", "api", "disconnected"}
-        if not shop or shop.get("sales_channel") not in allowed:
-            channel = shop.get("sales_channel") if shop else "not_found"
-            raise ValueError(f"PRINTIFY_SHOP_ID {self.shop} is not an API/custom store (sales_channel={channel!r}).")
+        if not shop:
+            raise ValueError(f"PRINTIFY_SHOP_ID {self.shop} was not found in this Printify account.")
 
     def products(self):
         page = 1
