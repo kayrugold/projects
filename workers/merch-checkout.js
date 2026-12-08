@@ -44,7 +44,7 @@ async function printify(env, path, body, method) {
 }
 
 async function stripe(env, path, params, key) {
-  const headers = {"Stripe-Version":"2025-10-29.clover"};
+  const headers = {};
   if (key) headers["Idempotency-Key"] = key;
   return provider(`${STRIPE}/${path}`, env.STRIPE_SECRET_KEY, params ? {
     method:"POST", headers:{...headers,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(params)
@@ -171,7 +171,8 @@ async function checkout(request, env) {
   };
   if (env.STRIPE_AUTOMATIC_TAX==="true") params["automatic_tax[enabled]"]="true";
   const session = await stripe(env,"checkout/sessions",params,`linehaul-${attempt}`);
-  assert(session.response.ok && session.data.url,502,"Unable to start Stripe Checkout.");
+  const stripeErr = session.data?.error?.message;
+  assert(session.response.ok && session.data.url,502,stripeErr ? `Stripe Checkout error: ${stripeErr}` : "Unable to start Stripe Checkout.");
   return json({url:session.data.url});
 }
 
