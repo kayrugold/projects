@@ -13,14 +13,98 @@ from season import ROOT, current
 from printify import Printify
 
 GEAR = json.loads((Path(__file__).parent / "gear.json").read_text())
-EVERYDAY = ["NIGHT LINE / HAUL CREW", "MILE AFTER / MILE", "YARD TO / YARD", "FIRST OUT / LAST IN", "KEEP THE / FREIGHT MOVING", "GRAVEYARD / DISPATCH", "DIESEL / BEFORE DAWN"]
+EVERYDAY = [
+    "NIGHT LINE / HAUL CREW",
+    "MILE AFTER / MILE",
+    "YARD TO / YARD",
+    "FIRST OUT / LAST IN",
+    "KEEP THE / FREIGHT MOVING",
+    "GRAVEYARD / DISPATCH",
+    "DIESEL / BEFORE DAWN",
+    "BLACK COFFEE / HEAVY IRON",
+    "EIGHTEEN WHEELS / ZERO EXCUSES",
+    "DROP & HOOK / ROLL ON",
+    "PRE-TRIP / BEFORE SUNRISE",
+    "MOUNTAIN GRADE / JAKE BRAKE",
+    "OPEN ROAD / CLOSED CAB",
+    "NIGHT SHIFT / FREIGHT RUNNER",
+    "MILES PAID / IN DIESEL",
+    "BETWEEN THE / DITCHES",
+    "OUTRUN THE / WEATHER",
+    "CHROME STACKS / LONG NIGHTS",
+    "HEAVY HAUL / STEADY HANDS",
+    "RUN HARD / STAY SAFE",
+    "ASPHALT / THERAPY",
+    "SLEEP IN / THE SLEEPER",
+    "EARLY LOAD / LATE ARRIVAL",
+    "NO SHORTCUTS / JUST MILES",
+    "BUILT FOR / THE LONG HAUL",
+    "SHIFT GEARS / NOT EXCUSES",
+    "HIGHWAY / DISCIPLINE",
+    "COAST TO / COAST FREIGHT",
+    "TWO HANDS / TEN GEARS",
+    "DAWN PATROL / LINEHAUL",
+    "RED TAIL LIGHTS / OPEN MILES",
+    "IRON HORSE / DIESEL BLOOD",
+    "DISPATCHED / AT MIDNIGHT",
+    "WHEEL TIME / EARNED",
+    "STEEL CAB / GRITTY MILES",
+    "ROLLING / THUNDER FREIGHT",
+    "DEADHEAD / NO MORE",
+    "LOGBOOK / FULL",
+    "ALL WEATHER / ALL MILES",
+    "WEST COAST / LINEHAUL",
+    "KEEP ROLLING / STAY SHARP",
+    "ROAD TESTED / CAB PROVEN",
+]
+PFG_EVERYDAY = [
+    "COLD CHAIN / HOT COFFEE",
+    "REEFER RUNNING / ALL NIGHT",
+    "DOCK TO / DOOR CREW",
+    "FIRST STOP / BEFORE DAWN",
+    "FOODSERVICE / NIGHT CREW",
+    "YARD TO / DOCK",
+    "HEAVY PALLETS / STEADY HANDS",
+    "EARLY DISPATCH / ON TIME",
+    "CREW BUILT / ROAD TESTED",
+    "KEEP THE / KITCHEN STOCKED",
+    "NIGHT ROUTE / PRO CREW",
+    "ROLLING / HEAVY",
+]
 HOLIDAY = {
-    "winter-run": "COLD START / WINTER RUN", "independence-day": "FREIGHT RUN / JULY FOURTH",
-    "night-shift": "MIDNIGHT / HAUL", "memorial-day": "MILES OF / REMEMBRANCE",
-    "veterans-day": "HONOR THE / ROAD BEHIND", "new-year": "NEW YEAR / SAME ROUTE",
-    "st-patricks-day": "LUCK RIDES / SHOTGUN", "fathers-day": "DAD'S / DISPATCH",
-    "labor-day": "BUILT BY / WORKING HANDS", "driver-appreciation": "THANK A / DRIVER",
+    "winter-run": [
+        "COLD START / WINTER RUN",
+        "CHAIN LAW / READY",
+        "BLACK ICE / HEAVY IRON",
+        "SNOW PASS / NIGHT HAUL",
+        "FROST ON / THE STACKS",
+    ],
+    "independence-day": [
+        "FREIGHT RUN / JULY FOURTH",
+        "AMERICAN / LINEHAUL",
+        "STARS STRIPES / HEAVY IRON",
+        "FREEDOM / ROLLS ON EIGHTEEN",
+    ],
+    "night-shift": [
+        "MIDNIGHT / HAUL",
+        "GRAVEYARD / LINEHAUL",
+        "NIGHT OWL / DIESEL CREW",
+    ],
+    "memorial-day": ["MILES OF / REMEMBRANCE", "HONOR THE / FALLEN"],
+    "veterans-day": ["HONOR THE / ROAD BEHIND", "PROUD TO / ROLL FREE"],
+    "new-year": ["NEW YEAR / SAME ROUTE", "FRESH MILES / HEAVY IRON", "NEW LOGBOOK / SAME GRIT"],
+    "st-patricks-day": ["LUCK RIDES / SHOTGUN", "GREEN LIGHTS / ALL NIGHT"],
+    "fathers-day": ["DAD'S / DISPATCH", "BUILT LIKE / DAD'S RIG"],
+    "labor-day": ["BUILT BY / WORKING HANDS", "EARNED ON / THE ASPHALT"],
+    "driver-appreciation": ["THANK A / DRIVER", "NO TRUCKS / NO FREIGHT", "RESPECT THE / RIG"],
 }
+COPY_CLOSERS = [
+    "Cut for early dispatches, dock checks, and long highway stretches.",
+    "Printed to hold up through shop grease, rain, and repeat washes.",
+    "Built for drivers who start before sunrise and finish the run right.",
+    "No-nonsense road gear made for the yard, the cab, and the miles between.",
+    "Clean distressed workwear graphics that look better after a few thousand miles.",
+]
 FONT = ROOT / "assets/fonts/BlackOpsOne-Regular.ttf"
 
 
@@ -299,12 +383,18 @@ def main():
         if any(w in gear["name"].lower() for w in ("beanie","cap","hat","visor")):
             gear["embroidery"]=True
     seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "")
-    slogan=HOLIDAY[event["slug"]] if event else random.Random(seed).choice(EVERYDAY)
+    rng_copy=random.Random(seed)
+    if event:
+        pool=HOLIDAY[event["slug"]]
+        slogan=rng_copy.choice(pool) if isinstance(pool, list) else pool
+    else:
+        pool=(PFG_EVERYDAY + EVERYDAY) if args.mode=="pfg" else EVERYDAY
+        slogan=rng_copy.choice(pool)
     title=f"{slogan.replace(' / ',' ').title()} | {gear['name']}"
     tags=[args.mode,args.category,"merch:"+seed]
     if event:
         tags.extend(["holiday",event["slug"]])
-    description=f"{slogan.replace(' / ','. ')}. {gear['copy']}"
+    description=f"{slogan.replace(' / ','. ')}. {gear['copy']} {rng_copy.choice(COPY_CLOSERS)}"
     if args.workers_ai:
         description += " " + ai_copy(slogan)
     if args.mode=="public":
