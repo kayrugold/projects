@@ -4,6 +4,7 @@ import { RouteWeatherDetails } from './components/RouteWeatherDetails';
 import { StudioBoot } from './components/StudioBoot';
 import { ContextDiscussion, SiteChat } from './components/Community';
 import { ProductDemo } from './components/ProductDemo';
+import { CargoBayMerch } from './components/CargoBayMerch';
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Menu, X, Monitor } from 'lucide-react';
 import { StudioHome, ForgeGallery, FeedbackWorkshop, ProjectOverview, projectForPage, RouteWeatherCard } from './components/StudioPages';
@@ -371,6 +372,8 @@ const TheCargoBayContent = () => {
               </div>
               <span className="text-xs text-zinc-500">Fulfilled by Printify</span>
             </div>
+
+            <CargoBayMerch />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {cargoData.map((item) => (

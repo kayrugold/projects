@@ -47,7 +47,7 @@ class Printify:
 
 
 def audience(product):
-    groups = {"public", "pfg"} & set(product.get("tags") or [])
+    groups = {"public", "pfg", "cargo"} & set(product.get("tags") or [])
     return next(iter(groups)) if len(groups) == 1 else None
 
 

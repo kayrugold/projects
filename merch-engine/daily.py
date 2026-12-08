@@ -25,8 +25,8 @@ def main():
     if operation=="generate-blueprint":
         bp=(os.environ.get("BLUEPRINT_ID") or "").strip()
         mode=(os.environ.get("AUDIENCE") or "public").strip().lower()
-        if not bp.isdigit() or mode not in {"public","pfg"}:
-            raise ValueError("Provide numeric BLUEPRINT_ID and audience (public or pfg)")
+        if not bp.isdigit() or mode not in {"public","pfg","cargo"}:
+            raise ValueError("Provide numeric BLUEPRINT_ID and audience (public, pfg, or cargo)")
         with TemporaryDirectory() as tmp:
             args=["--submit","--mode",mode,"--category","work-tees","--blueprint",bp]
             custom_title=(os.environ.get("CUSTOM_TITLE") or "").strip()
@@ -52,7 +52,7 @@ def main():
         with TemporaryDirectory() as tmp:
             for entry in config:
                 mode,category=entry["mode"],entry["category"]
-                if mode not in {"pfg","public"} or category not in GEAR:
+                if mode not in {"pfg","public","cargo"} or category not in GEAR:
                     raise ValueError("Unknown audience or category")
                 args=["--submit","--mode",mode,"--category",category]
                 for key in ("template","provider","blueprint","position"):

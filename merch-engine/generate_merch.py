@@ -93,6 +93,22 @@ COMEDY = [
     "STOP TAILGATING / I'M HEAVY",
     "ALLERGIC TO / MORNING TRAFFIC",
 ]
+CARGO_EVERYDAY = [
+    "FORGED IN CODE / TESTED ON THE ROAD",
+    "FACTOR HUNTER / PRIME PRECISION",
+    "XYRTANIA / BEYOND THE WORKSHOP",
+    "INFINITE DRAFTING / NO BOUNDARIES",
+    "ROUTE ATLAS / OUTRUN THE STORM",
+    "ZERO SUBSCRIPTIONS / OWN YOUR TOOLS",
+    "NUMBER THEORY / AFTER MIDNIGHT",
+    "BUILD TOOLS / SOLVE PROBLEMS",
+    "PETERBILT / DEV STUDIO",
+    "MATH & IRON / BUILT TO LAST",
+    "DEBUGGING / AT 65 MPH",
+    "CRAFTED IN / THE FIELD DESK",
+    "LATTICE EXPLORER / PURE SIGNAL",
+    "NO CLOUD / NO PROBLEM",
+]
 HOLIDAY = {
     "winter-run": [
         "COLD START / WINTER RUN",
@@ -231,7 +247,7 @@ def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False):
         while fitted.getlength(line)>w*.67:
             fitted = font(fitted.size-2)
         draw.text((w/2,h*(text_center+(index-(len(lines)-1)/2)*line_step)),line,font=fitted,fill=cream,anchor="mm")
-    draw.text((w/2,h*.82),"L I N E H A U L",font=font(w//30),fill=cream,anchor="mm")
+    draw.text((w/2,h*.82),"ANDY'S DEV STUDIO" if mode=="cargo" else "L I N E H A U L",font=font(w//30),fill=cream,anchor="mm")
     distress=Image.new("1",size,1)
     scratch=ImageDraw.Draw(distress)
     for _ in range(max(900,w*2)):
@@ -394,7 +410,7 @@ def surcharge(title):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode",choices=["public","pfg"],default="public")
+    parser.add_argument("--mode",choices=["public","pfg","cargo"],default="public")
     parser.add_argument("--category",choices=GEAR,default="work-tees")
     parser.add_argument("--date",type=date.fromisoformat,default=datetime.now(ZoneInfo("America/Los_Angeles")).date())
     parser.add_argument("--logo",type=Path,default=ROOT/"assets/pfg_logo.png")
@@ -418,9 +434,11 @@ def main():
     rng_copy=random.Random(seed)
     roll=rng_copy.random()
     is_holiday_item=bool(event and roll < 0.40)
-    if is_holiday_item:
+    if is_holiday_item and args.mode != "cargo":
         pool=HOLIDAY[event["slug"]]
         slogan=rng_copy.choice(pool) if isinstance(pool, list) else pool
+    elif args.mode == "cargo":
+        slogan=rng_copy.choice(CARGO_EVERYDAY)
     elif (event and roll >= 0.75) or (not event and roll >= 0.60):
         slogan=rng_copy.choice(COMEDY)
     else:
@@ -428,7 +446,7 @@ def main():
         slogan=rng_copy.choice(pool)
     title=f"{slogan.replace(' / ',' ').title()} | {gear['name']}"
     tags=[args.mode,args.category,"merch:"+seed]
-    if is_holiday_item:
+    if is_holiday_item and args.mode != "cargo":
         tags.extend(["holiday",event["slug"]])
     description=f"{slogan.replace(' / ','. ')}. {gear['copy']} {rng_copy.choice(COPY_CLOSERS)}"
     if args.workers_ai:

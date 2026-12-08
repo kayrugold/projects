@@ -74,8 +74,8 @@ async function hasCrewAccess(request, env) {
 
 function audience(product) {
   const tags = product.tags || [];
-  if (tags.includes("public") === tags.includes("pfg")) return undefined;
-  return tags.includes("pfg") ? "pfg" : "public";
+  const matches = ["public","pfg","cargo"].filter(t => tags.includes(t));
+  return matches.length === 1 ? matches[0] : undefined;
 }
 
 function approved(product) {
@@ -141,14 +141,20 @@ async function checkout(request, env) {
   const variant = variants(product).find(v => v.id === variantId);
   assert(variant,404,"This size or color is unavailable.");
   const origin = env.SITE_ORIGIN || new URL(request.url).origin;
-  const shopPath = group==="pfg" ? "/pfg/" : "/trucking-shirts/";
+  const shopPath = group==="pfg" ? "/pfg/" : (group==="cargo" ? "/#cargo-bay" : "/trucking-shirts/");
+  const successUrl = group==="cargo"
+    ? `${origin}/?checkout=complete&session_id={CHECKOUT_SESSION_ID}#cargo-bay`
+    : `${origin}${shopPath}?checkout=complete&session_id={CHECKOUT_SESSION_ID}`;
+  const cancelUrl = group==="cargo"
+    ? `${origin}/?checkout=canceled&item=${productId}#cargo-bay`
+    : `${origin}${shopPath}?checkout=canceled&item=${productId}`;
   const shippingRaw = env.MERCH_US_SHIPPING_CENTS ?? "499";
   const shipping = Number(shippingRaw);
   assert(Number.isSafeInteger(shipping) && shipping >= 0,503,"Shipping is unavailable.");
   const params = {
     mode:"payment","payment_method_types[0]":"card",
-    success_url:`${origin}${shopPath}?checkout=complete&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url:`${origin}${shopPath}?checkout=canceled&item=${productId}`,
+    success_url:successUrl,
+    cancel_url:cancelUrl,
     "shipping_address_collection[allowed_countries][0]":"US",
     "phone_number_collection[enabled]":"true",
     "line_items[0][quantity]":"1","line_items[0][price_data][currency]":"usd",
@@ -237,14 +243,14 @@ async function salesSummary(request, env) {
   assert(token && sameValue(token,env.COUNCIL_SUMMARY_TOKEN),401,"Unauthorized.");
   const {response,data} = await stripe(env,"checkout/sessions?limit=100");
   assert(response.ok && Array.isArray(data.data),502,"Unable to read sales summary.");
-  const byAudience = {public:{orders:0,grossCents:0},pfg:{orders:0,grossCents:0}};
+  const byAudience = {public:{orders:0,grossCents:0},pfg:{orders:0,grossCents:0},cargo:{orders:0,grossCents:0}};
   let totalOrders = 0;
   let grossRevenueCents = 0;
   for (const session of data.data) {
     if (session.payment_status !== "paid" || session.metadata?.merch_pipeline !== "linehaul-v1") continue;
     if (!session.livemode && env.MERCH_LIVE_FULFILLMENT === "true") continue;
     const amount = Number.isSafeInteger(session.amount_total) ? session.amount_total : 0;
-    const group = session.metadata.audience === "pfg" ? "pfg" : "public";
+    const group = ["pfg","cargo"].includes(session.metadata.audience) ? session.metadata.audience : "public";
     totalOrders += 1;
     grossRevenueCents += amount;
     byAudience[group].orders += 1;
@@ -291,7 +297,9 @@ function summarizeAdminProduct(product) {
     minCostCents:minCost,
     estProfitCents:minPrice > 0 && minCost > 0 ? Math.max(0, minPrice - minCost) : null,
     printifyUrl:"https://printify.com/app/store/products/1",
-    storeUrl:`https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${product.id}`,
+    storeUrl:group === "cargo"
+      ? "https://andysdevstudio.pages.dev/#cargo-bay"
+      : `https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${product.id}`,
   };
 }
 
@@ -335,8 +343,10 @@ async function adminReviewPost(request, env) {
         const {response,data:product} = await printify(env,`products/${pid}.json`);
         if (!response.ok || !product) throw new Error(`Product lookup failed (${response.status})`);
         const group = audience(product);
-        if (!group) throw new Error("Product must have either public or pfg tag.");
-        const handle = `https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${pid}`;
+        if (!group) throw new Error("Product must have public, pfg, or cargo tag.");
+        const handle = group === "cargo"
+          ? "https://andysdevstudio.pages.dev/#cargo-bay"
+          : `https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${pid}`;
         if (product?.external?.id !== `linehaul:${pid}`) {
           if (!product.is_locked) {
             const pub = await printify(env,`products/${pid}/publish.json`,{

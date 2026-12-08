@@ -45,7 +45,12 @@ def main():
         if args.withdraw:
             api.shop_request("PUT",f"products/{pid}.json",json={"visible":False})
         else:
-            handle=f"{args.site.rstrip('/')}/{'pfg' if group=='pfg' else 'trucking-shirts'}/?item={pid}"
+            if group == "pfg":
+                handle = f"{args.site.rstrip('/')}/pfg/?item={pid}"
+            elif group == "cargo":
+                handle = f"{args.site.rstrip('/')}/#cargo-bay"
+            else:
+                handle = f"{args.site.rstrip('/')}/trucking-shirts/?item={pid}"
             if (product.get("external") or {}).get("id") != APPROVAL_PREFIX+pid:
                 if not product.get("is_locked"):
                     api.shop_request("POST",f"products/{pid}/publish.json",
@@ -55,16 +60,16 @@ def main():
             api.shop_request("PUT",f"products/{pid}.json",json={"visible":True})
             if not approved(api.shop_request("GET",f"products/{pid}.json")):
                 raise RuntimeError("Approval was not reflected by this Printify shop")
-    groups={"public":[],"pfg":[]}
+    groups={"public":[],"pfg":[],"cargo":[]}
     for product in api.products():
         if approved(product):
             item=serialize(product)
             if item["images"] and item["variants"]:
                 groups[audience(product)].append(item)
-    save(ROOT/"public/data/catalog.json",{"public":groups["public"]})
+    save(ROOT/"public/data/catalog.json",{"public":groups["public"],"cargo":groups["cargo"]})
     save(ROOT/"output/catalog.json",groups)
     write_calendar()
-    print(f'Synced {len(groups["public"])} public and {len(groups["pfg"])} crew products')
+    print(f'Synced {len(groups["public"])} public, {len(groups["cargo"])} cargo, and {len(groups["pfg"])} crew products')
 
 
 if __name__=="__main__":
