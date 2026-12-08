@@ -3,7 +3,7 @@ import { ProductDemo } from './ProductDemo';
 import { XyrtaniaConsole } from './XyrtaniaConsole';
 import { StudioBeacon } from './StudioBeacon';
 import React, { useState } from 'react';
-import { ArrowRight, Play, FileText, Copy, Mail, Terminal, Compass, MessageSquare, Download } from 'lucide-react';
+import { ArrowRight, Play, FileText, Copy, Mail, Terminal, Compass, MessageSquare, Download, Newspaper } from 'lucide-react';
 import { forgeData, ForgeEntry } from '../data/forge';
 import { projectGuides } from '../data/projectGuides';
 
@@ -32,8 +32,36 @@ export function RouteWeatherCard({ onOpenProject }: { onOpenProject?: (id: strin
 
 export function StudioHome({ onNavigate, onOpenProject }: { onNavigate: (id: string) => void; onOpenProject: (id: string) => void }) {
   return <div className="studio-page">
-    <header className="studio-welcome drafting-grid"><span className="studio-kicker">~/FIELD-DESK · WELCOME TO THE WORKSHOP</span><h2>Curiosity, written<br />in code<span className="studio-cursor" aria-hidden="true">_</span></h2><p>I'm Andy. I build useful tools, explore the mathematics of numbers, and make room for the occasional adventure—all from a studio that travels with me.</p><div className="studio-actions"><a className="drafting-button" href="https://xyrtania.andy-596.workers.dev">Enter Xyrtania <ArrowRight size={16} /></a><button className="studio-button" onClick={() => onNavigate('forge')}>Explore the tools</button><button className="studio-button" onClick={() => onNavigate('developer')}>Meet the developer</button></div><span className="studio-footnote">Forged in code, tested on the road.</span></header>
+    <header className="studio-welcome drafting-grid"><span className="studio-kicker">~/FIELD-DESK · WELCOME TO THE WORKSHOP</span><h2>Curiosity, written<br />in code<span className="studio-cursor" aria-hidden="true">_</span></h2><p>I'm Andy. I build useful tools, explore the mathematics of numbers, and make room for the occasional adventure—all from a studio that travels with me.</p><div className="studio-actions"><a className="drafting-button" href="https://xyrtania.andy-596.workers.dev">Enter Xyrtania <ArrowRight size={16} /></a><a className="studio-button" href="https://the-daily-absurd.pages.dev/" target="_blank" rel="noopener noreferrer"><Newspaper size={16} /> The Daily Absurd</a><button className="studio-button" onClick={() => onNavigate('forge')}>Explore the tools</button><button className="studio-button" onClick={() => onNavigate('developer')}>Meet the developer</button></div><span className="studio-footnote">Forged in code, tested on the road.</span></header>
     <RouteWeatherCard onOpenProject={onOpenProject} />
+    <section className="studio-feature border-amber-500/40 bg-gradient-to-br from-amber-950/20 via-zinc-950 to-zinc-950" aria-labelledby="daily-absurd-spotlight">
+      <div>
+        <span className="studio-kicker text-amber-400">DAILY SATIRE BROADSHEET · FRESH AT 5 AM</span>
+        <h3 id="daily-absurd-spotlight">The Daily Absurd</h3>
+        <p>Independent nonsense since tomorrow. A living vintage satire newspaper published every morning — featuring playful political allegory, clean puns, clickable cartoon theater sketches, Daily Laughter, and a full back-issue archive.</p>
+        <div className="studio-tags"><span>New issue daily</span><span>Living Comics</span><span>100% Free</span></div>
+        <div className="studio-actions" style={{ marginTop: '12px' }}>
+          <a className="drafting-button" href="https://the-daily-absurd.pages.dev/" target="_blank" rel="noopener noreferrer">Read Today&apos;s Edition <ArrowRight size={16} /></a>
+        </div>
+      </div>
+      <div className="bg-[#fff1d6] text-[#251a20] p-6 border-2 border-[#251a20] flex flex-col justify-between min-h-[210px] shadow-[6px_6px_0_rgba(0,0,0,0.45)]">
+        <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-[0.14em] border-b-2 border-[#251a20] pb-2">
+          <span>Daily Satire</span>
+          <span className="text-[#bf302e]">5 AM Edition</span>
+        </div>
+        <div className="my-4 text-center">
+          <div className="font-serif text-3xl font-black leading-none tracking-tight text-[#251a20]">
+            THE DAILY <span className="text-[#bf302e]">ABSURD</span>
+          </div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5c4a40] mt-2">
+            Extremely reliable laughter
+          </p>
+        </div>
+        <div className="text-center text-[10px] font-black uppercase tracking-[0.12em] bg-[#251a20] text-[#ffe15f] py-1.5 px-2">
+          Living Strips · Sketch Theater · Archive
+        </div>
+      </div>
+    </section>
     <section className="studio-feature" aria-labelledby="linehaul-spotlight">
       <div>
         <span className="studio-kicker">WORKWEAR &amp; ROAD GEAR</span>
