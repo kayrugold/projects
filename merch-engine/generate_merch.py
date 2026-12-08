@@ -251,59 +251,83 @@ def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False):
         draw.text((w/2, h*.81), "EST. ON THE ROAD", font=font(w//24), fill=cream, anchor="mm")
         return canvas
 
-    shield = [(0.10,.17),(.50,.09),(.90,.17),(.87,.70),(.72,.83),(.50,.92),(.28,.83),(.13,.70)]
-    badge = [(0.11,.24),(.24,.13),(.76,.13),(.89,.24),(.89,.76),(.76,.87),(.24,.87),(.11,.76)]
-    stripe_badge = [(0.12,.22),(.22,.12),(.93,.12),(.88,.78),(.78,.88),(.07,.88)]
-    shield = rng.choice([shield,badge,stripe_badge])
-    mask = Image.new("L", size)
-    ImageDraw.Draw(mask).polygon(points(shield), fill=255)
-    if backdrop:
-        canvas.paste(ImageOps.fit(backdrop.convert("RGB"), size), (0, 0), mask)
-        canvas.alpha_composite(Image.composite(Image.new("RGBA", size, (12,17,18,165)),
-                                               Image.new("RGBA", size), mask))
-    draw = ImageDraw.Draw(canvas)
-    draw.polygon(points(shield), fill=None if backdrop else "#20272a", outline=cream, width=max(3,w//73))
-    for offset in range(3):
-        y = .74 + offset*.024
-        draw.line(points([(.23,y),(.77,y)]), fill=("#b86336" if offset == 1 else "#9b8d6d"), width=max(2,w//122))
-    draw.line(points([(.22,.33),(.78,.33)]), fill="#be7544", width=w//73)
-    if mode == "pfg":
-        logo = Image.open(logo_path).convert("RGBA")
-        logo.thumbnail((int(w*.36),int(h*.115)), Image.Resampling.LANCZOS)
-        canvas.alpha_composite(logo, ((w-logo.width)//2, int(h*.255)-logo.height//2))
-    else:
-        draw.text((w/2,h*.26),"ANDY'S DEV STUDIO",font=font(w//25), fill=amber,anchor="mm")
+    # Only stickers need a solid dark backing; apparel/mugs/tumblers print ink-only on transparent
+    # so the garment fabric shows through cleanly (no stiff opaque "giant block" slab).
+    is_sticker = (w == 830 and h == 830)
+    layout = "sticker" if is_sticker else rng.choice(["open-emblem", "ring-crest", "hollow-shield", "workwear-bars"])
 
     all_emblems = sorted((ROOT / "assets/emblems").glob("*.png")) if (ROOT / "assets/emblems").is_dir() else []
     if mode == "cargo":
         emblems = [e for e in all_emblems if e.stem.startswith("cargo-")] or all_emblems
     else:
         emblems = [e for e in all_emblems if not e.stem.startswith("cargo-")] or all_emblems
+
+    footer_label = "ANDY'S DEV STUDIO" if mode == "cargo" else "L I N E H A U L"
+
+    if layout == "sticker":
+        badge = [(0.10,.22),(.22,.10),(.78,.10),(.90,.22),(.90,.78),(.78,.90),(.22,.90),(.10,.78)]
+        draw.polygon(points(badge), fill="#1b2023", outline=cream, width=max(4, w//68))
+    elif layout == "hollow-shield":
+        shield = [(0.16,.18),(.50,.12),(.84,.18),(.82,.68),(.70,.80),(.50,.88),(.30,.80),(.18,.68)]
+        draw.polygon(points(shield), fill=None, outline=cream, width=max(4, w//90))
+    elif layout == "ring-crest":
+        pad = int(w * .13)
+        top_y = int(h * .14)
+        ring_d = min(w - pad * 2, int(h * .72))
+        x0 = (w - ring_d) // 2
+        y0 = (h - ring_d) // 2
+        draw.ellipse((x0, y0, x0 + ring_d, y0 + ring_d), outline=cream, width=max(4, w//95))
+        inset = max(14, w // 48)
+        draw.ellipse((x0 + inset, y0 + inset, x0 + ring_d - inset, y0 + ring_d - inset), outline=amber, width=max(2, w//160))
+    elif layout == "workwear-bars":
+        draw.line(points([(.18,.20),(.82,.20)]), fill=amber, width=max(4, w//110))
+        draw.line(points([(.24,.225),(.76,.225)]), fill=cream, width=max(2, w//180))
+        draw.line(points([(.24,.775),(.76,.775)]), fill=cream, width=max(2, w//180))
+        draw.line(points([(.18,.80),(.82,.80)]), fill=amber, width=max(4, w//110))
+    else:
+        # open-emblem: clean floating graphic + subtle flanked rules, zero box
+        draw.line(points([(.16,.54),(.28,.54)]), fill=amber, width=max(3, w//130))
+        draw.line(points([(.72,.54),(.84,.54)]), fill=amber, width=max(3, w//130))
+
+    # Top brand / PFG mark
+    if mode == "pfg" and logo_path and Path(logo_path).is_file():
+        logo = Image.open(logo_path).convert("RGBA")
+        logo.thumbnail((int(w*.34), int(h*.095)), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(logo, ((w - logo.width)//2, int(h*.265) - logo.height//2))
+    else:
+        top_brand = "ANDY'S DEV STUDIO" if mode != "cargo" else "THE CARGO BAY"
+        draw.text((w/2, h*.265), top_brand, font=font(w//28), fill=amber, anchor="mm")
+
+    # Emblem (cleanly keyed transparent on fabric)
     if emblems:
-        emblem = load_emblem(rng.choice(emblems), (int(w*.38), int(h*.24)))
-        canvas.alpha_composite(emblem, ((w - emblem.width)//2, int(h*.46) - emblem.height//2))
+        emblem_box = (int(w*.38), int(h*.23)) if layout == "open-emblem" else (int(w*.32), int(h*.20))
+        emblem = load_emblem(rng.choice(emblems), emblem_box)
+        canvas.alpha_composite(emblem, ((w - emblem.width)//2, int(h*.44) - emblem.height//2))
         text_center = .645
-        line_step = .092
+        line_step = .088
         max_font = w // 10
     else:
-        text_center = .53
-        line_step = .118
+        text_center = .52
+        line_step = .112
         max_font = w // 8
 
     lines = slogan.split(" / ")
     for index, line in enumerate(lines):
         fitted = font(max_font)
-        while fitted.getlength(line)>w*.67:
-            fitted = font(fitted.size-2)
-        draw.text((w/2,h*(text_center+(index-(len(lines)-1)/2)*line_step)),line,font=fitted,fill=cream,anchor="mm")
-    draw.text((w/2,h*.82),"ANDY'S DEV STUDIO" if mode=="cargo" else "L I N E H A U L",font=font(w//30),fill=cream,anchor="mm")
-    distress=Image.new("1",size,1)
-    scratch=ImageDraw.Draw(distress)
-    for _ in range(max(900,w*2)):
-        x,y=rng.randrange(w),rng.randrange(h)
-        r=rng.randrange(1,max(2,w//325))
-        scratch.ellipse((x,y,x+r*2,y+r),fill=0)
-    canvas.putalpha(ImageChops.multiply(canvas.getchannel("A"),distress.convert("L")))
+        while fitted.getlength(line) > w * .68:
+            fitted = font(fitted.size - 2)
+        draw.text((w/2, h*(text_center + (index - (len(lines)-1)/2) * line_step)), line, font=fitted, fill=cream, anchor="mm")
+
+    draw.text((w/2, h*.795), footer_label, font=font(w//32), fill=amber if layout == "workwear-bars" else cream, anchor="mm")
+
+    # Subtle vintage screen-print distress (gentle, breathable)
+    distress = Image.new("1", size, 1)
+    scratch = ImageDraw.Draw(distress)
+    for _ in range(max(700, w * 3 // 2)):
+        x, y = rng.randrange(w), rng.randrange(h)
+        r = rng.randrange(1, max(2, w // 360))
+        scratch.ellipse((x, y, x + r * 2, y + r), fill=0)
+    canvas.putalpha(ImageChops.multiply(canvas.getchannel("A"), distress.convert("L")))
     return canvas
 
 
