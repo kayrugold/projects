@@ -97,6 +97,16 @@ HOLIDAY = {
     "fathers-day": ["DAD'S / DISPATCH", "BUILT LIKE / DAD'S RIG"],
     "labor-day": ["BUILT BY / WORKING HANDS", "EARNED ON / THE ASPHALT"],
     "driver-appreciation": ["THANK A / DRIVER", "NO TRUCKS / NO FREIGHT", "RESPECT THE / RIG"],
+    "thanksgiving": ["THANKFUL FOR / OPEN ROADS", "HARVEST HAUL / HEAVY IRON", "GRATEFUL FOR / THE CREW"],
+    "easter": ["SPRING RUN / FRESH MILES", "RISING SUN / OPEN HIGHWAY"],
+    "valentines-day": ["LOVE THE / OPEN ROAD", "RIDE OR / DIE DISPATCH"],
+    "mothers-day": ["MOM'S / DISPATCH", "BUILT STRONG / LIKE MOM"],
+    "mlk-day": ["FORWARD / TOGETHER", "KEEP MOVING / FORWARD"],
+    "presidents-day": ["AMERICAN / FREIGHT LINE", "COAST TO / COAST IRON"],
+    "earth-day": ["OPEN SKIES / CLEAN MILES", "MOUNTAIN PASS / LINEHAUL"],
+    "cinco-de-mayo": ["FIESTA / ON THE HIGHWAY", "ROLLING / STRONG"],
+    "flag-day": ["STARS STRIPES / LINEHAUL", "FLY IT / HIGH"],
+    "juneteenth": ["FREEDOM / ON THE ROAD", "ROLLING / FREE"],
 }
 COPY_CLOSERS = [
     "Cut for early dispatches, dock checks, and long highway stretches.",

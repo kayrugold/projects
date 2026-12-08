@@ -16,4 +16,8 @@ body[data-major-theme="independence-day"] .tape{background:repeating-linear-grad
 body[data-major-theme="veterans-day"] .hero{background:radial-gradient(ellipse at 75% 40%,#7c85454a 0%,transparent 56%),linear-gradient(108deg,#141612 48%,transparent 95%),url(grit.svg)}
 body[data-major-theme="veterans-day"] .tape{background:repeating-linear-gradient(107deg,#5a6338 0 85px,#c5b268 86px 170px)}
 body[data-major-theme="memorial-day"] .hero{background:radial-gradient(ellipse at 75% 40%,#b8423845 0%,transparent 56%),linear-gradient(108deg,#161213 48%,transparent 95%),url(grit.svg)}
+body[data-major-theme="thanksgiving"] .hero{background:radial-gradient(ellipse at 76% 40%,#d977244d 0%,transparent 56%),radial-gradient(ellipse at 20% 80%,#7a35183d 0%,transparent 50%),linear-gradient(108deg,#16120e 48%,transparent 95%),url(grit.svg)}
+body[data-major-theme="thanksgiving"] .tape{background:repeating-linear-gradient(107deg,#c2591a 0 75px,#e3c48a 76px 125px,#6b2e16 126px 190px)}
+body[data-major-theme="easter"] .hero{background:radial-gradient(ellipse at 76% 38%,#9c7be845 0%,transparent 56%),radial-gradient(ellipse at 22% 78%,#5cc9a033 0%,transparent 50%),linear-gradient(108deg,#131218 48%,transparent 95%),url(grit.svg)}
+body[data-major-theme="easter"] .tape{background:repeating-linear-gradient(107deg,#9b7be0 0 70px,#e3d4ae 71px 115px,#59b892 116px 180px)}
 @keyframes snowfall{from{background-position:0 0}to{background-position:70px 260px}}
