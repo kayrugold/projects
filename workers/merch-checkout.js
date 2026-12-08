@@ -152,17 +152,27 @@ async function checkout(request, env) {
   const shippingRaw = env.MERCH_US_SHIPPING_CENTS ?? "499";
   const shipping = Number(shippingRaw);
   assert(Number.isSafeInteger(shipping) && shipping >= 0,503,"Shipping is unavailable.");
+  const variantPhotos = (product.images || []).filter(im => typeof im?.src === "string" && im.src.startsWith("https://") && (!im.variant_ids?.length || im.variant_ids.includes(variant.id)));
+  const checkoutPhoto = (variantPhotos.find(im => im.is_default) || variantPhotos[0] || (product.images || []).find(im => im?.src?.startsWith("https://")))?.src;
+  const checkoutDesc = cleanDesc(product.description).slice(0, 180);
   const params = {
     mode:"payment","payment_method_types[0]":"card",
     success_url:successUrl,
     cancel_url:cancelUrl,
+    allow_promotion_codes:"true",
     "shipping_address_collection[allowed_countries][0]":"US",
     "phone_number_collection[enabled]":"true",
-    "line_items[0][quantity]":"1","line_items[0][price_data][currency]":"usd",
+    "line_items[0][quantity]":"1",
+    "line_items[0][adjustable_quantity][enabled]":"true",
+    "line_items[0][adjustable_quantity][minimum]":"1",
+    "line_items[0][adjustable_quantity][maximum]":"10",
+    "line_items[0][price_data][currency]":"usd",
     "line_items[0][price_data][unit_amount]":String(variant.price),
     "line_items[0][price_data][product_data][name]":`${product.title} · ${variant.title}`.slice(0,120),
+    ...(checkoutDesc ? {"line_items[0][price_data][product_data][description]":checkoutDesc} : {}),
+    ...(checkoutPhoto ? {"line_items[0][price_data][product_data][images][0]":checkoutPhoto} : {}),
     "shipping_options[0][shipping_rate_data][type]":"fixed_amount",
-    "shipping_options[0][shipping_rate_data][display_name]":"Standard shipping",
+    "shipping_options[0][shipping_rate_data][display_name]":"Standard US Shipping",
     "shipping_options[0][shipping_rate_data][fixed_amount][amount]":String(shipping),
     "shipping_options[0][shipping_rate_data][fixed_amount][currency]":"usd",
     "metadata[merch_pipeline]":"linehaul-v1","metadata[product_id]":productId,
