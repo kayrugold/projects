@@ -199,7 +199,6 @@
     inset: 0;
     z-index: 60;
     background: rgba(4, 7, 6, 0.72);
-    backdrop-filter: blur(4px);
   }
   .studio-navigation.is-open {
     position: fixed;
@@ -207,7 +206,8 @@
     left: 0;
     bottom: 0;
     width: min(320px, 86vw);
-    z-index: 70;
+    z-index: 90;
+    isolation: isolate;
     background: #0a0e0c;
     border-right: 1px solid rgba(52, 211, 153, 0.35);
     box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);

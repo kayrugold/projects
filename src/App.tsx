@@ -914,7 +914,16 @@ export default function App() {
 
   const initialHash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
   const guildSubAnchors = ['privacy-policy', 'privacy', 'eula', 'terms', 'legal-scrolls', 'shipping-policy', 'shipping', 'return-policy-physical', 'return-policy-digital', 'return-policy', 'returns'];
-  const [bootSequence, setBootSequence] = useState(true);
+  const [bootSequence, setBootSequence] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      if (window.sessionStorage.getItem('ads_studio_booted') === '1') return false;
+      if (document.referrer && document.referrer.startsWith(window.location.origin)) return false;
+    } catch {
+      // Ignore storage access restrictions
+    }
+    return true;
+  });
 
   const isXyrtaniaGatewayHash = (hashStr: string) => {
     const clean = hashStr.replace(/^#/, '');
@@ -1349,6 +1358,7 @@ export default function App() {
     <>
       {bootSequence && <StudioBoot installable={isInstallable} onInstall={handleInstallClick} onEnter={()=>{
         // Keep audio activation inside the trusted click, including keyboard activation.
+        try { window.sessionStorage.setItem('ads_studio_booted', '1'); } catch {}
         audio.toggleMusic(true); audio.playClick();
         setIsMusicOn(true); setIsSfxOn(true); setBootSequence(false);
       }}/>}
