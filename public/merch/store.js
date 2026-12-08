@@ -63,14 +63,57 @@ async function season() {
   }
 }
 
+function openLightbox(src, title) {
+  let box = document.querySelector("#merch-lightbox");
+  if (!box) {
+    box = el("div", null, "lightbox");
+    box.id = "merch-lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    const bar = el("div", null, "lightbox-bar");
+    const label = el("span", "", "lightbox-title");
+    const actions = el("div", null, "lightbox-actions");
+    const zoomBtn = el("button", "Zoom 2×", "rocker");
+    zoomBtn.type = "button";
+    const closeBtn = el("button", "Close ✕", "rocker");
+    closeBtn.type = "button";
+    actions.append(zoomBtn, closeBtn);
+    bar.append(label, actions);
+    const stage = el("div", null, "lightbox-stage");
+    const fullImg = el("img");
+    stage.append(fullImg);
+    box.append(bar, stage);
+    const toggleZoom = () => {
+      const on = stage.classList.toggle("zoomed");
+      zoomBtn.textContent = on ? "Fit screen" : "Zoom 2×";
+    };
+    const close = () => { box.hidden = true; stage.classList.remove("zoomed"); zoomBtn.textContent = "Zoom 2×"; };
+    zoomBtn.addEventListener("click", toggleZoom);
+    fullImg.addEventListener("click", toggleZoom);
+    closeBtn.addEventListener("click", close);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
+    document.body.append(box);
+  }
+  box.querySelector(".lightbox-title").textContent = title;
+  const fullImg = box.querySelector(".lightbox-stage img");
+  fullImg.src = src;
+  fullImg.alt = title;
+  box.querySelector(".lightbox-stage").classList.remove("zoomed");
+  box.querySelector(".lightbox-actions button").textContent = "Zoom 2×";
+  box.hidden = false;
+}
+
 function renderCard(item) {
   const card = el("article",null,"card");
   card.id = item.id;
   const shot = el("div",null,"shot");
+  shot.title = "Click or tap to zoom";
   const img = el("img");
   img.loading = "lazy";
   img.alt = item.title;
-  shot.append(img);
+  shot.append(img, el("span", "Tap to zoom", "zoom-hint"));
+  shot.addEventListener("click", () => openLightbox(img.src, item.title));
   if (item.tags.includes("holiday")) shot.append(el("span","Holiday edition","stamp"));
   const body = el("div",null,"card-body");
   body.append(el("span",labels[item.category],"meta"),el("h3",item.title),el("p",item.description));

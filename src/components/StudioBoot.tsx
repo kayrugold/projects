@@ -5,7 +5,7 @@ import './boot.css';
 export function StudioBoot({onEnter,onInstall,installable}:{onEnter:()=>void;onInstall:()=>void;installable:boolean}) {
   const [progress,setProgress]=useState(20),[status,setStatus]=useState('Checking studio files…');
   const [installed,setInstalled]=useState(()=>window.matchMedia('(display-mode: standalone)').matches || !!(navigator as Navigator & {standalone?:boolean}).standalone);
-  const [analytics,setAnalytics]=useState(()=>{try{return localStorage.getItem('studio-analytics-consent')==='granted';}catch{return false;}});
+  const [analytics,setAnalytics]=useState(()=>{try{return localStorage.getItem('studio-analytics-consent')!=='denied';}catch{return true;}});
   const [guide,setGuide]=useState(false);
   useEffect(()=>{
     const display=window.matchMedia('(display-mode: standalone)');
