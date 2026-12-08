@@ -7,10 +7,20 @@ on:
     inputs:
       operation:
         type: choice
-        options: [drafts-and-sync, sync-only, approve, withdraw]
+        options: [drafts-and-sync, sync-only, approve, withdraw, generate-blueprint]
         default: drafts-and-sync
       product_id:
         description: Printify product ID for approve or withdraw
+        type: string
+      blueprint_id:
+        description: Printify blueprint ID for generate-blueprint
+        type: string
+      audience:
+        description: Audience (public or pfg) for generate-blueprint
+        type: string
+        default: public
+      custom_title:
+        description: Optional blank name for generate-blueprint
         type: string
 permissions:
   contents: write
@@ -29,6 +39,9 @@ jobs:
       PFG_LOGO_BASE64: ${{ secrets.PFG_LOGO_BASE64 }}
       OPERATION: ${{ inputs.operation }}
       PRODUCT_ID: ${{ inputs.product_id }}
+      BLUEPRINT_ID: ${{ inputs.blueprint_id }}
+      AUDIENCE: ${{ inputs.audience }}
+      CUSTOM_TITLE: ${{ inputs.custom_title }}
     steps:
       - uses: actions/checkout@v4
         with:

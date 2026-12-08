@@ -286,15 +286,20 @@ def main():
     parser.add_argument("--submit",action="store_true")
     parser.add_argument("--template")
     parser.add_argument("--blueprint",type=int)
+    parser.add_argument("--custom-title")
     parser.add_argument("--provider",type=int)
     parser.add_argument("--position",default="front")
     parser.add_argument("--colors",nargs="+",type=str.lower,default=["black","navy"])
     parser.add_argument("--workers-ai",action="store_true")
     args=parser.parse_args()
     event=current(args.date)
-    seed=f"{args.date}-{args.mode}-{args.category}"
+    gear=dict(GEAR[args.category])
+    if args.custom_title:
+        gear["name"]=args.custom_title.strip()
+        if any(w in gear["name"].lower() for w in ("beanie","cap","hat","visor")):
+            gear["embroidery"]=True
+    seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "")
     slogan=HOLIDAY[event["slug"]] if event else random.Random(seed).choice(EVERYDAY)
-    gear=GEAR[args.category]
     title=f"{slogan.replace(' / ',' ').title()} | {gear['name']}"
     tags=[args.mode,args.category,"merch:"+seed]
     if event:

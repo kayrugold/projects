@@ -22,6 +22,23 @@ def main():
     if operation in {"approve","withdraw"}:
         run("sync_catalog.py",["--"+operation,os.environ["PRODUCT_ID"]])
         return
+    if operation=="generate-blueprint":
+        bp=(os.environ.get("BLUEPRINT_ID") or "").strip()
+        mode=(os.environ.get("AUDIENCE") or "public").strip().lower()
+        if not bp.isdigit() or mode not in {"public","pfg"}:
+            raise ValueError("Provide numeric BLUEPRINT_ID and audience (public or pfg)")
+        with TemporaryDirectory() as tmp:
+            args=["--submit","--mode",mode,"--category","work-tees","--blueprint",bp]
+            custom_title=(os.environ.get("CUSTOM_TITLE") or "").strip()
+            if custom_title:
+                args.extend(["--custom-title",custom_title[:80]])
+            if mode=="pfg":
+                logo=Path(tmp)/"pfg_logo.png"
+                logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"],validate=True))
+                args.extend(["--logo",str(logo)])
+            run("generate_merch.py",args)
+        run("sync_catalog.py",[])
+        return
     if operation not in {"drafts-and-sync","sync-only"}:
         raise ValueError("Unknown operation")
     if operation=="drafts-and-sync":
