@@ -129,19 +129,37 @@
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+.studio-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.studio-topbar-menu {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
 .studio-topbar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   color: #34d399;
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+  letter-spacing: 0.015em;
   text-decoration: none;
   background: transparent;
   border: 0;
   padding: 0;
   cursor: pointer;
+  min-width: 0;
+}
+.studio-topbar-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.2;
 }
 .studio-topbar-brand:hover { color: #6ee7b7; }
 .studio-topbar-dot {
@@ -150,13 +168,20 @@
   border-radius: 999px;
   background: #10b981;
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+  flex-shrink: 0;
 }
 .studio-topbar-sub {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #71717a;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #a1a1aa;
+}
+@media (max-width: 1023px) {
+  .studio-topbar-sub { display: none; }
+  .studio-sidebar-status { display: none; }
+  .studio-shell { padding-top: 16px; gap: 0; }
+  .studio-sidebar { gap: 0; }
+  .studio-navigation.is-open { margin-bottom: 24px; }
 }
 .linehaul-header-cta {
   position: relative;
@@ -240,15 +265,13 @@
   text-transform: uppercase;
   gap: 0.25rem;
 }
-.linehaul-sidebar-cta {
-  margin-top: 0.85rem;
-  width: 100%;
-  justify-content: space-between;
-  padding: 0.6rem 0.8rem;
-}
 @media (max-width: 640px) {
-  .studio-topbar-sub { display: none; }
-  .linehaul-header-cta { padding: 0.45rem 0.75rem; gap: 0.5rem; }
-  .linehaul-header-cta-title { font-size: 0.76rem; }
+  .studio-topbar-inner { padding: 0.65rem 0.85rem; row-gap: 0.55rem; }
+  .studio-topbar-left { display: contents; }
+  .studio-topbar-brand { order: 1; flex: 1 0 100%; font-size: 0.95rem; }
+  .studio-topbar-menu { order: 2; padding: 0.45rem 0.7rem; font-size: 0.74rem; }
+  .linehaul-header-cta { order: 3; padding: 0.42rem 0.7rem; gap: 0.45rem; }
+  .linehaul-header-cta-kicker { font-size: 0.56rem; }
+  .linehaul-header-cta-title { font-size: 0.74rem; }
   .linehaul-header-cta-arrow span { display: none; }
 }

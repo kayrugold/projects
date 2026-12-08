@@ -1389,20 +1389,35 @@ export default function App() {
 
       <header className="studio-topbar" aria-label="Studio header">
         <div className="studio-topbar-inner">
-          <button
-            type="button"
-            onClick={() => {
-              if (isSfxOn) audio.playClick();
-              setSiteMode('studio');
-              setActiveProject(null);
-              handleTabChange('field-desk');
-            }}
-            className="studio-topbar-brand terminal-glow"
-          >
-            <span className="studio-topbar-dot" aria-hidden="true" />
-            <span>Andy&apos;s Dev Studio</span>
-            <span className="studio-topbar-sub">· Workshop &amp; Road Gear</span>
-          </button>
+          <div className="studio-topbar-left">
+            <button
+              type="button"
+              className="studio-button studio-mobile-toggle studio-topbar-menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="studio-navigation"
+              onClick={() => {
+                if (isSfxOn) audio.playClick();
+                setMobileMenuOpen(!mobileMenuOpen);
+              }}
+            >
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+              <span>{mobileMenuOpen ? 'Close menu' : 'Explore the studio'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (isSfxOn) audio.playClick();
+                setSiteMode('studio');
+                setActiveProject(null);
+                handleTabChange('field-desk');
+              }}
+              className="studio-topbar-brand terminal-glow"
+            >
+              <span className="studio-topbar-dot" aria-hidden="true" />
+              <h1 className="studio-topbar-title">Andy&apos;s Dev Studio</h1>
+              <span className="studio-topbar-sub">· &ldquo;Forged in code, tested on the road.&rdquo;</span>
+            </button>
+          </div>
           <a
             href="/trucking-shirts/"
             className="linehaul-header-cta"
@@ -1424,66 +1439,45 @@ export default function App() {
         </div>
       </header>
 
-      <div className="studio-shell max-w-6xl mx-auto px-4 pt-8 pb-12 md:pt-12 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+      <div className="studio-shell max-w-6xl mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
 
         {/* Sidebar / Navigation */}
-        <aside className="studio-sidebar lg:col-span-3 space-y-8">
-          <div className="space-y-2">
-            <h1 className="text-xl font-bold text-emerald-400 terminal-glow">Andy's Dev Studio</h1>
-            <div className="text-xs text-zinc-500 space-y-1">
-              <div className="flex items-center space-x-1.5 font-mono">
-                <span>Version:</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (isSfxOn) audio.playClick();
-                    setSiteMode('studio');
-                    setActiveProject(null);
-                    handleTabChange('version');
-                  }}
-                  className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer tracking-wider hover:underline"
-                  title="View System Version & Git Commits Manifest"
-                >
-                  {CURRENT_STUDIO_VERSION}
-                </button>
-              </div>
-              <div className="flex items-center space-x-2">
-                <span>System:</span>
-                <span className="text-emerald-500 flex items-center">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
-                  Online
-                </span>
-              </div>
-              {isInstallable && (
-                <button
-                  onClick={handleInstallClick}
-                  className="mt-4 w-full py-2 px-3 bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 rounded hover:bg-emerald-500/30 transition-colors flex items-center justify-center space-x-2 font-bold tracking-wider"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>INSTALL SYSTEM</span>
-                </button>
-              )}
+        <aside className="studio-sidebar lg:col-span-3 space-y-6">
+          <div className="studio-sidebar-status text-xs text-zinc-500 space-y-1.5">
+            <div className="flex items-center space-x-1.5 font-mono">
+              <span>Version:</span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (isSfxOn) audio.playClick();
+                  setSiteMode('studio');
+                  setActiveProject(null);
+                  handleTabChange('version');
+                }}
+                className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer tracking-wider hover:underline"
+                title="View System Version & Git Commits Manifest"
+              >
+                {CURRENT_STUDIO_VERSION}
+              </button>
             </div>
-            <p className="text-sm text-zinc-400 italic mt-4">"Forged in code, tested on the road."</p>
-            <a
-              href="/trucking-shirts/"
-              className="linehaul-header-cta linehaul-sidebar-cta"
-              onClick={() => { if (isSfxOn) audio.playClick(); }}
-            >
-              <span className="flex items-center gap-2.5 min-w-0">
-                <span className="linehaul-header-cta-icon" aria-hidden="true">
-                  <Truck className="w-4 h-4" />
-                </span>
-                <span className="linehaul-header-cta-copy min-w-0">
-                  <span className="linehaul-header-cta-kicker">Shop Apparel &amp; Gear</span>
-                  <span className="linehaul-header-cta-title truncate">Linehaul &amp; Trucking Gear</span>
-                </span>
+            <div className="flex items-center space-x-2">
+              <span>System:</span>
+              <span className="text-emerald-500 flex items-center">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
+                Online
               </span>
-              <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-            </a>
+            </div>
+            {isInstallable && (
+              <button
+                onClick={handleInstallClick}
+                className="mt-3 w-full py-2 px-3 bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 rounded hover:bg-emerald-500/30 transition-colors flex items-center justify-center space-x-2 font-bold tracking-wider"
+              >
+                <Download className="w-4 h-4" />
+                <span>INSTALL SYSTEM</span>
+              </button>
+            )}
           </div>
 
-          <div className="studio-sidebar-controls"><button className="studio-button studio-mobile-toggle" aria-expanded={mobileMenuOpen} aria-controls="studio-navigation" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}{mobileMenuOpen ? 'Close menu' : 'Explore the studio'}</button></div>
           <div id="studio-navigation" className={`studio-navigation ${mobileMenuOpen ? 'is-open' : ''}`}>
           {/* Search */}
           <div className="relative">
