@@ -17,8 +17,8 @@ export default defineConfig(({mode}) => {
       VitePWA({
         registerType: 'autoUpdate',
         workbox: {
-          navigateFallbackDenylist: [/^\/(?:trucking-shirts|pfg|merch-api)(?:\/|$)/],
-          globIgnores: ['pfg/**', 'trucking-shirts/**', 'data/catalog.json'],
+          navigateFallbackDenylist: [/^\/(?:trucking-shirts|pfg|merch-api)(?:\/|$)/, /\.(?:xml|txt|json)$/i],
+          globIgnores: ['pfg/**', 'trucking-shirts/**', 'data/catalog.json', 'sitemap.xml', 'robots.txt'],
         },
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
         manifest: {
