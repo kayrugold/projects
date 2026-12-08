@@ -2678,6 +2678,102 @@
           "sku": "32432409356532897788"
         }
       ]
+    },
+    {
+      "id": "69864624945463119307fe61",
+      "title": "Factor Hunter T\u2011Shirt \u2014 Forged for Efficiency Graphic Tee",
+      "description": "Lightweight, breathable, and built for movement \u2014 this crewneck tee carries the understated confidence of someone who measures efficiency by results. A clean crosshair-and-gear emblem sits over the chest with the tagline \u201cForged for Efficiency,\u201d giving the shirt a crisp, technical look without shouting. The soft Airlume combed ring-spun cotton feels lived-in from the first wear, while side seams and shoulder tape keep the silhouette sharp through frequent use. Wear it layered under a zip hoodie for weekend workshops, or solo during long coding sessions to remind yourself that every detail matters.  Product features - 100% Airlume combed ring-spun cotton (lightweight 4.2 oz) for breathable comfort - Side seams and shoulder tape maintain shape and structural support - Ribbed knit crew collar with seam for lasting elasticity - Tear-away label to reduce skin irritation; REACH certified - Print options include crisp DTF or vibrant DTG for detailed, durable graphics  Care instructions - Machine wash: cold (max 30C or 90F) - Non-chlorine: bleach as needed - Tumble dry: low heat - Iron, steam or dry: medium heat - Do not dryclean",
+      "tags": [
+        "Men's Clothing",
+        "T-shirts",
+        "Women's Clothing",
+        "DTG",
+        "Unisex",
+        "Regular fit",
+        "Crew neck",
+        "Cotton",
+        "Neck Labels",
+        "TikTok",
+        "Personalization Picks",
+        "Embroidery",
+        "Simple designs on large embroidery",
+        "cargo",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://d123s6f1z9g2wk.cloudfront.net/files/2026/02/20260206202105-1f103995-d012-6632-984f-46f7ab8af041.jpg",
+          "variant_ids": [
+            18541,
+            18542,
+            18540,
+            18543,
+            18539,
+            18544,
+            18545,
+            18546,
+            101776
+          ],
+          "default": true
+        }
+      ],
+      "variants": [
+        {
+          "id": 18541,
+          "price": 1999,
+          "title": "White / M",
+          "sku": "27957588273421123954"
+        },
+        {
+          "id": 18542,
+          "price": 1999,
+          "title": "White / L",
+          "sku": "11540531329129716943"
+        },
+        {
+          "id": 18540,
+          "price": 1999,
+          "title": "White / S",
+          "sku": "27967744351324920344"
+        },
+        {
+          "id": 18543,
+          "price": 1999,
+          "title": "White / XL",
+          "sku": "24195667419240906513"
+        },
+        {
+          "id": 18539,
+          "price": 1999,
+          "title": "White / XS",
+          "sku": "12492716278319891382"
+        },
+        {
+          "id": 18544,
+          "price": 2499,
+          "title": "White / 2XL",
+          "sku": "72290566239546471475"
+        },
+        {
+          "id": 18545,
+          "price": 2499,
+          "title": "White / 3XL",
+          "sku": "68998482487192579783"
+        },
+        {
+          "id": 18546,
+          "price": 2499,
+          "title": "White / 4XL",
+          "sku": "30344545849447517771"
+        },
+        {
+          "id": 101776,
+          "price": 2599,
+          "title": "White / 5XL",
+          "sku": "51550326152910460687"
+        }
+      ]
     }
   ]
 }
