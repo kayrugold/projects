@@ -20,4 +20,6 @@ body[data-major-theme="thanksgiving"] .hero{background:radial-gradient(ellipse a
 body[data-major-theme="thanksgiving"] .tape{background:repeating-linear-gradient(107deg,#c2591a 0 75px,#e3c48a 76px 125px,#6b2e16 126px 190px)}
 body[data-major-theme="easter"] .hero{background:radial-gradient(ellipse at 76% 38%,#9c7be845 0%,transparent 56%),radial-gradient(ellipse at 22% 78%,#5cc9a033 0%,transparent 50%),linear-gradient(108deg,#131218 48%,transparent 95%),url(grit.svg)}
 body[data-major-theme="easter"] .tape{background:repeating-linear-gradient(107deg,#9b7be0 0 70px,#e3d4ae 71px 115px,#59b892 116px 180px)}
+body[data-major-theme="summer-haul"] .hero{background:radial-gradient(ellipse at 76% 36%,#ff9d2e4d 0%,transparent 56%),radial-gradient(ellipse at 18% 82%,#2684b838 0%,transparent 50%),linear-gradient(108deg,#16130e 48%,transparent 95%),url(grit.svg)}
+body[data-major-theme="summer-haul"] .tape{background:repeating-linear-gradient(107deg,#f28c28 0 75px,#f5ead4 76px 120px,#247ba0 121px 185px)}
 @keyframes snowfall{from{background-position:0 0}to{background-position:70px 260px}}

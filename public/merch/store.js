@@ -50,6 +50,9 @@ const themeAliases = {
   mothers:"mothers-day", flag:"flag-day", juneteenth:"juneteenth",
   memorial:"memorial-day", veterans:"veterans-day",
   fathers:"fathers-day", labor:"labor-day", driver:"driver-appreciation",
+  graduation:"graduation", grad:"graduation",
+  summer:"summer-haul", "summer-haul":"summer-haul",
+  school:"back-to-school", "back-to-school":"back-to-school",
 };
 const themeStamps = {
   "winter-run":"❄ WINTER RUN · HOLIDAY DISPATCH",
@@ -72,6 +75,9 @@ const themeStamps = {
   "labor-day":"★ LABOR DAY · BUILT BY WORKING HANDS",
   "new-year":"★ NEW YEAR · FRESH MILES",
   "driver-appreciation":"★ DRIVER APPRECIATION WEEK",
+  "graduation":"🎓 GRADUATION · NEW ROAD AHEAD",
+  "summer-haul":"☀ SUMMER HAUL · SUN-BAKED ASPHALT",
+  "back-to-school":"✎ BACK TO SCHOOL · BACK TO THE GRIND",
 };
 
 async function season() {

@@ -52,13 +52,16 @@ def holidays(year):
         ("flag-day", "Flag Day", 10, date(year, 6, 14), 1, "#9bb8f5"),
         ("juneteenth", "Juneteenth", 10, date(year, 6, 19), 1, "#f2c14e"),
         ("fathers-day", "Father’s Day", 14, nth(year, 6, 6, 3), 1, "#cdb2ff"),
+        ("graduation", "Graduation Season", 14, date(year, 6, 1), 12, "#e8c468"),
+        ("summer-haul", "Summer Haul", 7, date(year, 7, 15), 25, "#ffb347"),
+        ("back-to-school", "Back to School", 10, date(year, 8, 22), 14, "#f4c430"),
         ("labor-day", "Labor Day", 14, nth(year, 9, 0, 1), 1, "#ffcd78"),
         ("driver-appreciation", "Driver Appreciation Week", 14, appreciation, 7, "#f7bb66"),
     ]
 
 
 def event_rows(year):
-    major_slugs = {"winter-run", "thanksgiving", "veterans-day", "night-shift", "independence-day", "memorial-day", "easter"}
+    major_slugs = {"winter-run", "thanksgiving", "veterans-day", "night-shift", "independence-day", "memorial-day", "easter", "summer-haul"}
     for slug, label, lead, day, duration, color in holidays(year):
         yield {"slug": slug, "label": label, "tier": "major" if slug in major_slugs else "minor",
                "start": (day - timedelta(days=lead)).isoformat(), "end": (day + timedelta(days=duration - 1)).isoformat(),

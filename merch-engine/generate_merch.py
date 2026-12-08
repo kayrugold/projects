@@ -120,6 +120,12 @@ COMEDY = [
     "PROFESSIONAL / LANE HOLDER",
     "ASK ME ABOUT / MY LOGBOOK",
     "I DO MY OWN / STUNTS IN REVERSE",
+    "MY CO-PILOT / HAS FOUR PAWS",
+    "TRUCK DOG / ON BOARD",
+    "FUELED BY / DARK ROAST",
+    "DIESEL & / BLACK COFFEE",
+    "GOOD DOGS / GREAT MILES",
+    "FIRST COFFEE / THEN FREIGHT",
 ]
 CARGO_EVERYDAY = [
     "FORGED IN CODE / TESTED ON THE ROAD",
@@ -181,6 +187,9 @@ HOLIDAY = {
     "cinco-de-mayo": ["FIESTA / ON THE HIGHWAY", "ROLLING / STRONG"],
     "flag-day": ["STARS STRIPES / LINEHAUL", "FLY IT / HIGH"],
     "juneteenth": ["FREEDOM / ON THE ROAD", "ROLLING / FREE"],
+    "graduation": ["EARNED THE / NEXT CHAPTER", "CLASS OF / HARD WORK", "NEW ROAD / AHEAD"],
+    "summer-haul": ["SUN BAKED / ASPHALT RUN", "WINDOWS DOWN / DIESEL UP", "SUMMER MILES / HEAVY IRON", "HEAT WAVE / LINEHAUL"],
+    "back-to-school": ["BACK TO / THE GRIND", "EARLY BELL / EARLY DISPATCH", "SHARP MIND / STEADY HANDS"],
 }
 COPY_CLOSERS = [
     "Cut for early dispatches, dock checks, and long highway stretches.",
@@ -439,7 +448,7 @@ def placement(api, gear, args):
 
     if not variants or not chosen_position:
         raise ValueError(f"No printable catalog variants found for blueprint {gear_id} provider {provider_id}")
-    scale = .85 if args.category in {"hats","tumblers"} else .9
+    scale = .95 if args.category in {"tumblers"} or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","mat")) else (.85 if args.category in {"hats","distressed-hats","beanies"} else .9)
     return gear_id,provider_id,variants,[{"variant_ids":[v["id"] for v in variants],
              "placeholders":[{"position":chosen_position,"images":[{"x":.5,"y":.5,"scale":scale,"angle":0}]}]}]
 
@@ -468,8 +477,16 @@ def main():
     gear=dict(GEAR[args.category])
     if args.custom_title:
         gear["name"]=args.custom_title.strip()
-        if any(w in gear["name"].lower() for w in ("beanie","cap","hat","visor")):
+        low=gear["name"].lower()
+        if any(w in low for w in ("beanie","cap","hat","visor")):
             gear["embroidery"]=True
+            gear["copy"]="Structured headwear with a bold stitched front emblem."
+        elif any(w in low for w in ("mug","tumbler","cup","bottle")):
+            gear["copy"]="Durable studio drinkware built for early mornings and long shifts."
+        elif any(w in low for w in ("mat","pad","poster","canvas")):
+            gear["copy"]="Heavy-duty workbench and desk gear built to handle daily use."
+        else:
+            gear["copy"]="Road-tested workwear and studio gear built for daily miles."
     seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "")
     rng_copy=random.Random(seed)
     roll=rng_copy.random()
@@ -497,8 +514,19 @@ def main():
         parser.error("Put the approved pfg_logo.png in assets/ or provide --logo")
     args.out.mkdir(parents=True,exist_ok=True)
     is_emb = bool(gear.get("embroidery"))
-    art_size = (830,830) if args.category=="stickers" else ((1800,1200) if is_emb else (4500,5400))
-    img=art(args.mode,art_size,slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=is_emb)
+    is_wrap = args.category == "tumblers" or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","bottle","mat","pad"))
+    if args.category == "stickers":
+        img = art(args.mode,(830,830),slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=False)
+    elif is_emb:
+        img = art(args.mode,(1800,1200),slogan,seed,args.logo,None,embroidery=True)
+    elif is_wrap:
+        # Render crisp dual-sided panoramic wraparound (2700x1150) so mugs/tumblers/mats NEVER clip top or bottom.
+        badge = art(args.mode,(1050,1050),slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=False)
+        img = Image.new("RGBA",(2700,1150),(0,0,0,0))
+        img.alpha_composite(badge,(175,50))
+        img.alpha_composite(badge,(1475,50))
+    else:
+        img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=False)
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
     previews=[]
