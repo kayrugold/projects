@@ -36,12 +36,33 @@ async function api(path, body) {
   return data;
 }
 
+const themeAliases = {
+  christmas:"winter-run", xmas:"winter-run", winter:"winter-run",
+  halloween:"night-shift", spooky:"night-shift",
+  july4:"independence-day", "4th":"independence-day", "july-4":"independence-day",
+  newyear:"new-year", nye:"new-year",
+  stpatricks:"st-patricks-day", "st-patricks":"st-patricks-day",
+  memorial:"memorial-day", veterans:"veterans-day",
+  fathers:"fathers-day", labor:"labor-day", driver:"driver-appreciation",
+};
+const themeStamps = {
+  "winter-run":"❄ WINTER RUN · HOLIDAY DISPATCH",
+  "night-shift":"🎃 NIGHT SHIFT · GRAVEYARD RUN",
+  "independence-day":"★ JULY FOURTH · AMERICAN LINEHAUL",
+  "memorial-day":"★ MEMORIAL DAY · MILES OF REMEMBRANCE",
+  "veterans-day":"★ VETERANS DAY · HONOR THE ROAD BEHIND",
+  "st-patricks-day":"☘ ST. PATRICK’S DAY · LUCK RIDES SHOTGUN",
+  "new-year":"★ NEW YEAR · FRESH MILES",
+  "driver-appreciation":"★ DRIVER APPRECIATION WEEK",
+};
+
 async function season() {
   const response = await fetch("/merch/seasons.json");
   if (!response.ok) return;
   const rows = await response.json();
   const date = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const override = query.get("theme");
+  const rawOverride = (query.get("theme") || "").trim().toLowerCase();
+  const override = themeAliases[rawOverride] || rawOverride;
   const active = override ? rows.filter(row => row.slug === override) : rows.filter(row => row.start<=date && row.end>=date);
   active.sort((a,b) => Number(a.day<date)-Number(b.day<date) || a.day.localeCompare(b.day));
   major = active.find(row => row.tier==="major");
@@ -55,10 +76,12 @@ async function season() {
     document.body.dataset.minorTheme = minor.slug;
     document.body.style.setProperty("--minor",minor.color);
     labels.seasonal = "Seasonal Pick";
+    if (!major && override) document.body.style.setProperty("--accent",minor.color);
   }
   if (major || minor) {
+    const slug = major?.slug || minor.slug;
     const stamp = document.querySelector("#season");
-    stamp.textContent = major?.label || minor.label;
+    stamp.textContent = themeStamps[slug] || major?.label || minor.label;
     stamp.hidden = false;
   }
 }
