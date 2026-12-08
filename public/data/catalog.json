@@ -1,4 +1,125 @@
 {
-  "public": [],
+  "public": [
+    {
+      "id": "6b182de22c0eeef74f00bc4b",
+      "title": "Cold Start Winter Run | Distressed Dad Hat",
+      "description": "COLD START. WINTER RUN. Washed distressed twill cap with clean embroidered linehaul crest. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "distressed-hats",
+        "merch:2026-12-08-public-distressed-hats",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "distressed-hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118240/109493/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=front",
+          "variant_ids": [
+            118240
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118240/109491/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=back",
+          "variant_ids": [
+            118240
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118240/110016/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118240
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118240/110017/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118240
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118238/109493/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=front",
+          "variant_ids": [
+            118238
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118238/109491/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=back",
+          "variant_ids": [
+            118238
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118238/110016/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118238
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118238/110017/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118238
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118237/109493/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=front",
+          "variant_ids": [
+            118237
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118237/109491/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=back",
+          "variant_ids": [
+            118237
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118237/110016/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118237
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b182de22c0eeef74f00bc4b/118237/110017/cold-start-winter-run-distressed-dad-hat.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118237
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118240,
+          "price": 2999,
+          "title": "Charcoal Grey / One size",
+          "sku": "44128798192201637134"
+        },
+        {
+          "id": 118237,
+          "price": 2999,
+          "title": "Dark Navy / One size",
+          "sku": "25082216684569886626"
+        },
+        {
+          "id": 118238,
+          "price": 2999,
+          "title": "Black / One size",
+          "sku": "23100886390555051038"
+        }
+      ]
+    }
+  ],
   "cargo": []
 }
