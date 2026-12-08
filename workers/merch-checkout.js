@@ -354,13 +354,12 @@ async function adminReviewPost(request, env) {
       } else {
         const {response,data:product} = await printify(env,`products/${pid}.json`);
         if (!response.ok || !product) throw new Error(`Product lookup failed (${response.status})`);
-        const group = audience(product);
-        if (!group) throw new Error("Product must have public, pfg, or cargo tag.");
+        const existingTags = Array.isArray(product.tags) ? product.tags : [];
+        const group = audience(product) || "cargo";
         const handle = group === "cargo"
           ? "https://andysdevstudio.pages.dev/#cargo-bay"
           : `https://andysdevstudio.pages.dev/${group === "pfg" ? "pfg" : "trucking-shirts"}/?item=${pid}`;
-        const existingTags = Array.isArray(product.tags) ? product.tags : [];
-        const nextTags = existingTags.includes("approved") ? existingTags : [...existingTags, "approved"];
+        const nextTags = [...new Set([...existingTags, group, "approved"])];
         if (product?.external?.id !== `linehaul:${pid}`) {
           if (!product.is_locked) {
             await printify(env,`products/${pid}/publish.json`,{
