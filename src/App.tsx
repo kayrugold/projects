@@ -6,7 +6,7 @@ import { ContextDiscussion, SiteChat } from './components/Community';
 import { ProductDemo } from './components/ProductDemo';
 import { CargoBayMerch } from './components/CargoBayMerch';
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Menu, X, Monitor } from 'lucide-react';
+import { ArrowRight, Menu, X, Monitor, Newspaper } from 'lucide-react';
 import { StudioHome, ForgeGallery, FeedbackWorkshop, ProjectOverview, projectForPage, RouteWeatherCard } from './components/StudioPages';
 import './studio.css';
 import { Terminal, Code2, BookOpen, Package, Download, Users, Shield, Github, MessageSquare, Facebook, Instagram, Youtube, RefreshCw, Radio, Target, Hash, Swords, Globe, Smartphone, ExternalLink, Calendar, Wrench, Activity, Bug, Copy, Send, Coffee, FileText, ShieldCheck, RefreshCcw, Image, Mail, ArrowLeft, Search, Truck, Maximize, Minimize, Volume2, VolumeX, Music, Music2, SkipForward, SkipBack, Play, Pause, Sparkles, GitCommit, Check, CheckCircle2 } from 'lucide-react';
@@ -1428,24 +1428,44 @@ export default function App() {
               <span className="studio-topbar-sub">· &ldquo;Forged in code, tested on the road.&rdquo;</span>
             </button>
           </div>
-          <a
-            href="/trucking-shirts/"
-            className="linehaul-header-cta"
-            onClick={() => { if (isSfxOn) audio.playClick(); }}
-            aria-label="Shop Linehaul & Trucking Gear"
-          >
-            <span className="linehaul-header-cta-icon" aria-hidden="true">
-              <Truck className="w-4 h-4" />
-            </span>
-            <span className="linehaul-header-cta-copy">
-              <span className="linehaul-header-cta-kicker">Official Merch Shop</span>
-              <span className="linehaul-header-cta-title">Linehaul &amp; Trucking Gear</span>
-            </span>
-            <span className="linehaul-header-cta-arrow">
-              <span>Shop</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </span>
-          </a>
+          <div className="studio-topbar-ctas">
+            <a
+              href="https://the-daily-absurd.pages.dev/"
+              className="linehaul-header-cta daily-absurd-header-cta"
+              onClick={() => { if (isSfxOn) audio.playClick(); }}
+              aria-label="Read The Daily Absurd satirical newspaper"
+            >
+              <span className="linehaul-header-cta-icon" aria-hidden="true">
+                <Newspaper className="w-4 h-4" />
+              </span>
+              <span className="linehaul-header-cta-copy">
+                <span className="linehaul-header-cta-kicker">Daily Satire · 5 AM</span>
+                <span className="linehaul-header-cta-title">The Daily Absurd</span>
+              </span>
+              <span className="linehaul-header-cta-arrow">
+                <span>Read</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </a>
+            <a
+              href="/trucking-shirts/"
+              className="linehaul-header-cta"
+              onClick={() => { if (isSfxOn) audio.playClick(); }}
+              aria-label="Shop Linehaul & Trucking Gear"
+            >
+              <span className="linehaul-header-cta-icon" aria-hidden="true">
+                <Truck className="w-4 h-4" />
+              </span>
+              <span className="linehaul-header-cta-copy">
+                <span className="linehaul-header-cta-kicker">Official Merch Shop</span>
+                <span className="linehaul-header-cta-title">Linehaul &amp; Trucking Gear</span>
+              </span>
+              <span className="linehaul-header-cta-arrow">
+                <span>Shop</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </a>
+          </div>
         </div>
       </header>
 
