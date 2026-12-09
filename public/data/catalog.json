@@ -1,6 +1,132 @@
 {
   "public": [
     {
+      "id": "6b19d6e6d70639fa7f0347fd",
+      "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
+      "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:2026-12-09-public-stickers",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45750/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45750/2176/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45750/20546/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45752/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45752/2177/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45752/20547/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45754/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45754/2178/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45754/20548/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45748/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45748/2175/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b19d6e6d70639fa7f0347fd/45748/20545/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "16953857542757997076"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "26308470522384506682"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "28766020714577656481"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "18397066816515537970"
+        }
+      ]
+    },
+    {
       "id": "6b19d6c598925f6efa088486",
       "title": "Powered By Truck Stop Coffee | Richardson 112 Trucker Cap",
       "description": "POWERED BY. TRUCK STOP COFFEE. Structured trucker cap with a mesh back and bold embroidered front emblem. Cut for early dispatches, dock checks, and long highway stretches. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
