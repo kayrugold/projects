@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 from season import ROOT, current
 from printify import Printify
-from linehaul_batch import artwork
+from linehaul_batch import artwork as render_linehaul_artwork
 
 GEAR = json.loads((Path(__file__).parent / "gear.json").read_text())
 EVERYDAY = [
@@ -665,7 +665,7 @@ def main():
     else:
         img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
     if args.linehaul_symbol:
-        img = artwork(img.size, slogan, args.linehaul_symbol, args.linehaul_layout, font, is_emb)
+        img = render_linehaul_artwork(img.size, slogan, args.linehaul_symbol, args.linehaul_layout, font, is_emb)
         style = "linehaul-" + args.linehaul_symbol + "-" + str(args.linehaul_layout)
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
