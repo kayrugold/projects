@@ -3,6 +3,8 @@ import base64
 import json
 import os
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -57,6 +59,20 @@ def main():
             config=[{"mode":"public","category":"work-tees"}]
             if (os.environ.get("PFG_LOGO_BASE64") or "").strip():
                 config.append({"mode":"pfg","category":"work-tees"})
+        # Preserve configured products, but add two rotating public categories.
+        day = datetime.now(ZoneInfo("America/Los_Angeles")).date().toordinal()
+        rotation = ("hoodies", "stickers", "long-sleeves", "work-tees")
+        existing = {(entry["mode"], entry["category"]) for entry in config}
+        added = 0
+        for offset in range(len(rotation)):
+            category = rotation[(day + offset) % len(rotation)]
+            if ("public", category) not in existing:
+                config.append({"mode": "public", "category": category})
+                existing.add(("public", category))
+                added += 1
+                if added == 2:
+                    break
+        failures = []
         with TemporaryDirectory() as tmp:
             for entry in config:
                 mode,category=entry["mode"],entry["category"]
@@ -75,7 +91,13 @@ def main():
                 try:
                     run("generate_merch.py",args)
                 except subprocess.CalledProcessError as exc:
-                    print(f"WARNING: Skipped {mode}/{category} due to generator error (exit {exc.returncode})", file=sys.stderr)
+                    failures.append(f"{mode}/{category}")
+                    print(f"::warning::Skipped {mode}/{category} due to generator error (exit {exc.returncode})", file=sys.stderr)
+        if failures:
+            print("::warning::Draft batch incomplete: " + ", ".join(failures), file=sys.stderr)
+        if len(failures) == len(config):
+            run("sync_catalog.py",[])
+            raise RuntimeError("Every draft generator failed")
     run("sync_catalog.py",[])
 
 
