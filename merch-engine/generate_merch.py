@@ -219,7 +219,109 @@ def load_emblem(path, max_size):
     return img
 
 
-def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False):
+
+PRINT_STYLES = ("type-stack", "yard-patch", "highway-scene")
+STICKER_STYLES = ("sticker-shield", "sticker-round", "sticker-ticket")
+
+
+def print_style(day, mode, category, gear_name, embroidery=False):
+    """Rotate the composition without changing the stable Printify draft key."""
+    if mode != "public" or embroidery:
+        return None
+    if category == "stickers":
+        return STICKER_STYLES[day.toordinal() % len(STICKER_STYLES)]
+    apparel = {"work-tees": 0, "hoodies": 1, "long-sleeves": 2,
+               "pocket-tees": 1}
+    if category not in apparel or not any(word in gear_name.lower()
+                                          for word in ("tee", "shirt", "hoodie", "sweatshirt")):
+        return None
+    return PRINT_STYLES[(day.toordinal() + apparel[category]) % len(PRINT_STYLES)]
+
+
+def diverse_print(size, slogan, style):
+    """Draw original, print-safe compositions without an AI provider."""
+    w, h = size
+    canvas = Image.new("RGBA", size)
+    draw = ImageDraw.Draw(canvas)
+    cream, copper, teal, blue, dark = "#f4e5c8", "#ef9767", "#64c7b9", "#8fb8e8", "#202a35"
+
+    def xy(x, y):
+        return round(x * w), round(y * h)
+
+    def poly(coords, fill):
+        draw.polygon([xy(*point) for point in coords], fill=fill)
+
+    def line(coords, fill, width=.012):
+        draw.line([xy(*point) for point in coords], fill=fill, width=max(1, round(w * width)))
+
+    def text_at(label, x, y, max_width, font_size, fill, anchor="mm"):
+        fitted = font(max(1, round(w * font_size)))
+        while fitted.size > 2 and fitted.getlength(label) > w * max_width:
+            fitted = font(max(2, int(fitted.size * .93)))
+        draw.text(xy(x, y), label, font=fitted, fill=fill, anchor=anchor)
+
+    words = [part.strip() for part in slogan.split(" / ") if part.strip()]
+    if len(words) == 1 and len(words[0]) > 13 and " " in words[0]:
+        tokens = words[0].split()
+        split = min(range(1, len(tokens)),
+                    key=lambda n: abs(len(" ".join(tokens[:n])) - len(" ".join(tokens[n:]))))
+        words = [" ".join(tokens[:split]), " ".join(tokens[split:])]
+
+    def stack(x, y, width, max_font, step, colors, anchor="mm"):
+        gap = min(step, .30 / max(1, len(words)-1))
+        for idx, label in enumerate(words):
+            text_at(label, x, y + (idx - (len(words)-1)/2) * gap,
+                    width, min(max_font, max(.022, gap * h / w * .92)),
+                    colors[idx % len(colors)], anchor)
+
+    if style == "type-stack":
+        text_at("LINEHAUL / FREIGHT CO.", .13, .29, .70, .033, cream, "lm")
+        line([(.13,.335),(.86,.335)], copper)
+        stack(.13, .49, .74, .17, .107, (cream, copper), "lm")
+        line([(.13,.651),(.86,.651)], copper)
+        text_at("LONG MILES. EARLY HOURS.", .13, .69, .70, .030, cream, "lm")
+    elif style == "yard-patch":
+        # Compact artwork within the existing print area, not a provider placement change.
+        draw.rounded_rectangle([xy(.26,.32),xy(.74,.58)],
+                               radius=round(w*.04), outline=teal, width=max(2,round(w*.012)))
+        line([(.30,.393),(.70,.393)], teal, .006)
+        text_at("LINEHAUL YARD CREW", .5, .362, .38, .031, teal)
+        stack(.5, .458, .38, .050, .047, (cream,))
+        text_at("DIESEL DIVISION", .5, .547, .38, .024, teal)
+    elif style == "highway-scene":
+        draw.ellipse([xy(.45,.25),xy(.55,.335)], fill=copper)
+        poly([(.12,.46),(.30,.31),(.42,.40),(.52,.345),(.67,.415),(.77,.325),(.88,.46)], blue)
+        poly([(.12,.46),(.46,.46),(.36,.60),(.12,.60)], teal)
+        poly([(.54,.46),(.88,.46),(.88,.60),(.64,.60)], teal)
+        line([(.50,.47),(.50,.493)], cream, .008)
+        line([(.50,.515),(.50,.555)], cream, .012)
+        line([(.50,.575),(.50,.605)], cream, .016)
+        stack(.5, .702, .73, .087, .070, (cream, blue))
+        text_at("LINEHAUL", .5, .806, .64, .034, copper)
+    else:
+        if style == "sticker-round":
+            draw.ellipse([xy(.09,.09),xy(.91,.91)], fill=dark, outline=teal, width=max(2,round(w*.025)))
+            accent = teal
+        elif style == "sticker-ticket":
+            draw.rounded_rectangle([xy(.085,.20),xy(.915,.80)], radius=round(w*.085),
+                                   fill=dark, outline=blue, width=max(2,round(w*.022)))
+            for y in (.35,.66):
+                line([(.18,y),(.82,y)], blue, .009)
+            accent = blue
+        else:
+            coords=[(.12,.27),(.26,.14),(.74,.14),(.88,.27),(.88,.67),(.50,.87),(.12,.67)]
+            poly(coords, dark)
+            line(coords+[coords[0]], copper, .020)
+            accent = copper
+        text_at("LINEHAUL", .5, .31, .55, .055, accent)
+        stack(.5, .505, .58, .105, .086, (cream, accent))
+        text_at("FREIGHT DIVISION", .5, .704, .55, .039, accent)
+    return canvas
+
+
+def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False, style=None):
+    if style and not embroidery:
+        return diverse_print(size, slogan, style)
     w, h = size
     rng = random.Random(seed)
     canvas = Image.new("RGBA", size)
@@ -543,18 +645,19 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     is_emb = bool(gear.get("embroidery"))
     is_wrap = args.category == "tumblers" or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","bottle","mat","pad"))
+    style = None if is_wrap else print_style(args.date, args.mode, args.category, gear["name"], is_emb)
     if args.category == "stickers":
-        img = art(args.mode,(830,830),slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=False)
+        img = art(args.mode,(830,830),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
     elif is_emb:
         img = art(args.mode,(1800,1200),slogan,seed,args.logo,None,embroidery=True)
     elif is_wrap:
         # Render crisp dual-sided panoramic wraparound (2700x1150) so mugs/tumblers/mats NEVER clip top or bottom.
-        badge = art(args.mode,(1050,1050),slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=False)
+        badge = art(args.mode,(1050,1050),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
         img = Image.new("RGBA",(2700,1150),(0,0,0,0))
         img.alpha_composite(badge,(175,50))
         img.alpha_composite(badge,(1475,50))
     else:
-        img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai else None,embroidery=False)
+        img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
     previews=[]
@@ -562,7 +665,7 @@ def main():
         preview=args.out/f"{seed}-{template.stem}.webp"
         lifestyle(img,template,preview)
         previews.append(str(preview))
-    result={"title":title,"tags":tags,"description":description,"art":str(png),"previews":previews}
+    result={"title":title,"tags":tags,"description":description,"art":str(png),"previews":previews,"design_style":style or "classic"}
     if args.submit:
         api=Printify()
         api.verify_api_shop()
