@@ -3,22 +3,30 @@ import base64
 import json
 import os
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
+import re
 from zoneinfo import ZoneInfo
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 from generate_merch import GEAR
-from season import ROOT, current
+from season import ROOT
 from printify import Printify
-from linehaul_batch import plan
+from linehaul_library import fetch_archive
+from linehaul_run import draft_batch
 
 ENGINE = ROOT / "merch-engine"
 
 
 def run(script, args):
     subprocess.run([sys.executable,str(ENGINE/script),*args],check=True)
+
+
+def batch_date():
+    pacific = ZoneInfo("America/Los_Angeles")
+    started = os.getenv("LINEHAUL_RUN_CREATED_AT")
+    return (datetime.fromisoformat(started).astimezone(pacific) if started else datetime.now(pacific)).date()
 
 
 def main():
@@ -54,38 +62,33 @@ def main():
     if operation not in {"drafts-and-sync","sync-only"}:
         raise ValueError("Unknown operation")
     if operation=="drafts-and-sync":
-        day = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+        day = batch_date()
         batch = os.getenv("GITHUB_RUN_ID", "local") if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "daily"
+        approved_fingerprint = None
+        if approved := os.getenv("LINEHAUL_REVIEWED_BATCH"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}/[a-zA-Z0-9-]{1,30}/[a-f0-9]{64}", approved):
+                raise ValueError("Reviewed batch needs date, seed and fingerprint from the preview report")
+            reviewed_day, batch, approved_fingerprint = approved.split("/")
+            day = date.fromisoformat(reviewed_day)
         api = Printify()
         api.verify_api_shop()
-        existing_products = list(api.products())
-        used = [p.get("title", "").split(" | ")[0].upper() for p in existing_products if "public" in (p.get("tags") or []) and not any(t.startswith(f"merch:{day}-public-") and f"-{batch}-" in t for t in (p.get("tags") or []))]
-        # Reuse provider, template and color configuration for public categories only.
         raw = os.getenv("MERCH_GEAR_CONFIG", "").strip()
-        config = {e["category"]: e for e in json.loads(raw or "[]") if e.get("mode") == "public"}
-        failures = []
-        concepts = plan(day, batch, current(day), used)
-        for i, concept in enumerate(concepts):
-            category = concept["category"]
-            entry = config.get(category, {})
-            args = ["--submit", "--mode", "public", "--category", category,
-                    "--date", str(day), "--custom-slogan", concept["phrase"],
-                    "--linehaul-symbol", concept["symbol"], "--linehaul-layout", str(concept["layout"]),
-                    "--design-slot", f"{batch}-{i:02d}"]
-            for key in ("template", "provider", "blueprint", "position"):
-                if key in entry:
-                    args.extend(["--"+key, str(entry[key])])
-            if entry.get("colors"):
-                args.extend(["--colors", *entry["colors"]])
-            try:
-                run("generate_merch.py", args)
-            except subprocess.CalledProcessError:
-                failures.append(f"{category}: {concept['phrase']}")
-                print(f"::warning::Draft failed: {failures[-1]}", file=sys.stderr)
-        print(f"Linehaul batch: {len(concepts)-len(failures)}/{len(concepts)} submissions or existing drafts returned")
-        if failures:
+        config = {row["category"]: row for row in json.loads(raw or "[]") if row.get("mode") == "public"}
+        weights = json.loads(os.getenv("LINEHAUL_MODE_WEIGHTS") or "null")
+        with TemporaryDirectory() as temporary:
+            library = os.getenv("LINEHAUL_ARTWORK_DIR")
+            if not library:
+                r2_object = os.getenv("LINEHAUL_ARTWORK_R2_OBJECT")
+                library = fetch_archive(os.getenv("LINEHAUL_ARTWORK_ARCHIVE_URL", ""),
+                                        os.getenv("LINEHAUL_ARTWORK_ARCHIVE_SHA256", ""),
+                                        Path(temporary), os.getenv("LINEHAUL_ARTWORK_ARCHIVE_TOKEN"),
+                                        (os.getenv("LINEHAUL_ARTWORK_R2_ACCOUNT", ""), r2_object)
+                                        if r2_object else None)
+            report, _ = draft_batch(day, batch, ROOT / "output" / "linehaul", library,
+                                    api, config, weights, make_drafts=True, approved_fingerprint=approved_fingerprint)
+        if report["failures"]:
             run("sync_catalog.py", [])
-            raise RuntimeError("Incomplete draft batch: " + "; ".join(failures))
+            raise RuntimeError("One or more Printify drafts failed. See the batch report and rerun the same job.")
     run("sync_catalog.py",[])
 
 

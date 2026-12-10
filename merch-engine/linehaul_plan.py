@@ -1,0 +1,174 @@
+"""Linehaul assortment and deterministic creative candidate selection."""
+
+from collections import Counter
+from datetime import date
+from difflib import SequenceMatcher
+import hashlib
+import random
+import re
+
+from linehaul_batch import EVERYDAY, WINTER, CHRISTMAS
+from season import current, event_rows
+
+TARGETS = {
+    "work-tees": 10, "pocket-tees": 2, "long-sleeves": 3, "hoodies": 3,
+    "hats": 3, "beanies": 2, "stickers": 2,
+}
+MODE_TARGETS = {"native": 8, "hybrid": 12, "premium": 5}
+PROFILES = {
+    "work-tees": {"canvas": (4400, 5100), "placement": "chest"},
+    "pocket-tees": {"canvas": (2200, 2500), "placement": "pocket-safe"},
+    "long-sleeves": {"canvas": (4100, 4800), "placement": "chest"},
+    "hoodies": {"canvas": (4400, 4100), "placement": "chest"},
+    "hats": {"canvas": (1800, 820), "placement": "embroidery"},
+    "beanies": {"canvas": (1600, 680), "placement": "embroidery"},
+    "stickers": {"canvas": (1900, 1900), "placement": "sticker"},
+}
+GARMENTS = {"black": "#15171a", "navy": "#232b43", "charcoal": "#37383c",
+            "white": "#f6f3ed", "natural": "#e8d5b8"}
+TOPICS = {
+    "truck": "trucking", "diesel": "diesel", "coffee": "coffee", "tools": "workwear",
+    "road": "highway", "snow": "winter", "tree": "christmas",
+}
+EXTRA = {
+    "everyday": [
+        ("reefer", "COLD CHAIN / NIGHT SHIFT"), ("reefer", "KEEP IT FROZEN / KEEP IT MOVING"),
+        ("doubles", "TWO TRAILERS / ONE PAYLOAD"), ("doubles", "DUBS IN TOW / WESTBOUND"),
+        ("cb", "CHANNEL 19 / ROAD CREW"), ("cb", "CLEAR ON THE LEFT / COME ON BACK"),
+        ("night", "MIDNIGHT / LINEHAUL"), ("night", "THIRD SHIFT / FIRST LIGHT"),
+        ("mountain", "GRADES AND GEARS / WESTBOUND"), ("mountain", "LOW GEAR / HIGH COUNTRY"),
+        ("workwear", "CLOCK IN / PULL OUT"), ("workwear", "MILES ON THE CLOCK"),
+        ("humor", "ASK ME ABOUT / MY DETENTION PAY"), ("humor", "BACK IN FIVE / AIRING UP"),
+    ],
+    "winter": [
+        ("mountain", "CHAIN LAW / HIGH COUNTRY"), ("reefer", "FROST OUTSIDE / FREIGHT INSIDE"),
+        ("doubles", "TWO BOXES / BELOW ZERO"), ("cb", "CHAIN CHECK / CHANNEL 19"),
+        ("workwear", "COLD SHIFT / ROAD CREW"), ("night", "BLACK ICE / BLUE HOUR"),
+    ],
+    "christmas": [
+        ("highway", "CHRISTMAS EVE / WESTBOUND"), ("reefer", "KEEP THE EGGNOG COLD"),
+        ("doubles", "TWO TRAILERS / FULL OF CHEER"), ("cb", "SANTA COPIES / CLEAR TO ROLL"),
+        ("mountain", "CHRISTMAS PASS / CHAIN CREW"), ("workwear", "HOLIDAY DOCK / NIGHT SHIFT"),
+    ],
+    "spring": [("trucking", "SPRING MILES / HEAVY IRON"), ("highway", "THAWED ROADS / OPEN LANES"),
+               ("workwear", "APRIL RAIN / STEEL TOES"), ("mountain", "SNOWMELT / UP THE GRADE")],
+    "summer": [("highway", "HOT ASPHALT / LONG MILES"), ("reefer", "COLD FREIGHT / SUMMER HEAT"),
+               ("night", "DESERT MILES / AFTER DARK"), ("workwear", "HEAT ON / HAMMER DOWN")],
+    "fall": [("highway", "OCTOBER MILES / LOW GEAR"), ("night", "EARLY DARK / LATE FREIGHT"),
+             ("coffee", "HOT THERMOS / COLD DAWN"), ("mountain", "AUTUMN GRADE / WESTBOUND")],
+}
+
+
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def normalize(value):
+    return " ".join(re.findall(r"[A-Z0-9]+", value.upper()))
+
+
+def related_phrase(first, second):
+    if first == second:
+        return True
+    return min(len(first), len(second)) >= 13 and SequenceMatcher(None, first, second).ratio() >= .90
+
+
+def seasonal(day):
+    season = ("winter" if day.month in (12, 1, 2) else "spring" if day.month <= 5
+              else "summer" if day.month <= 8 else "fall")
+    christmas = next(row for row in event_rows(day.year) if row["slug"] == "winter-run")
+    if date.fromisoformat(christmas["start"]) <= day <= date.fromisoformat(christmas["end"]):
+        return {"everyday": 9, "winter": 8, "christmas": 8}
+    event = current(day)
+    if event and event["slug"] not in {"winter-run", "summer-haul"}:
+        return {"everyday": 15, season: 6, event["slug"]: 4}
+    return {"everyday": 17, season: 8}
+
+
+def slogan_pool():
+    inherited = {"everyday": EVERYDAY, "winter": WINTER, "christmas": CHRISTMAS}
+    return {theme: [(TOPICS[topic], slogan) for topic, slogan in inherited.get(theme, [])] + additions
+            for theme, additions in EXTRA.items()}
+
+
+def mode_targets(weights):
+    if set(weights) != set(MODE_TARGETS) or any(type(n) not in {int, float} or not 0 <= n < float("inf") for n in weights.values()):
+        raise ValueError("Mode weights must be nonnegative numbers for native, hybrid and premium")
+    total = sum(weights.values())
+    if not total:
+        raise ValueError("At least one design mode needs a positive weight")
+    shares = {name: 25 * weight / total for name, weight in weights.items()}
+    counts = {name: int(share) for name, share in shares.items()}
+    for name in sorted(shares, key=lambda key: shares[key] - counts[key], reverse=True)[:25 - sum(counts.values())]:
+        counts[name] += 1
+    return counts
+
+
+def candidate_sets(day, batch, library):
+    rng = random.Random(f"{day}:{batch}")
+    pools = slogan_pool()
+    event = current(day)
+    if event and event["slug"] not in pools:
+        label = event["label"].upper().replace("’", "'")
+        pools[event["slug"]] = [("trucking", f"{label} / {phrase}") for phrase in
+                                ("ROAD CREW", "NIGHT FREIGHT", "LINEHAUL", "HEAVY HAUL")]
+    all_candidates = []
+    for theme, slogans in pools.items():
+        for topic, slogan in slogans:
+            all_candidates.append({"mode": "native", "theme": theme, "slogan": slogan, "topic": topic})
+    for art in library:
+        for theme in art["seasons"]:
+            if "premium" in art["modes"]:
+                all_candidates.append({"mode": "premium", "theme": theme, "slogan": "", "artwork": art})
+            if "hybrid" in art["modes"] and art["lettering"] == "":
+                matches = [(topic, slogan) for topic, slogan in pools.get(theme, []) if topic in art["topics"]]
+                for _, slogan in matches:
+                    all_candidates.append({"mode": "hybrid", "theme": theme, "slogan": slogan, "artwork": art})
+    for design in all_candidates:
+        design["palette"] = (design["theme"] if design["theme"] in {"winter", "christmas"}
+                             else rng.choice(("heritage", "reflective")))
+        design["font"] = rng.choice(("condensed", "industrial", "mono"))
+        if design["mode"] == "native":
+            options = ("industrial-stack", "highway-shield", "round-stamp", "road-stripes")
+        elif design["mode"] == "hybrid":
+            options = ("hybrid-stack", "hybrid-arch")
+        else:
+            options = ("original",)
+            design["font"] = "original"
+            design["palette"] = "original"
+        design["layout"] = rng.choice(options)
+    rng.shuffle(all_candidates)
+    return all_candidates
+
+
+def design_key(design):
+    if art := design.get("artwork"):
+        if design["mode"] == "premium":
+            return digest("art:" + art["id"])[:24]
+        return digest(f"hybrid:{art['id']}:{design['layout']}:{normalize(design['slogan'])}")[:24]
+    return digest("slogan:" + normalize(design["slogan"]))[:24]
+
+
+def compatibles(design, category):
+    profile = PROFILES[category]
+    if profile["placement"] == "embroidery":
+        return (design["mode"] == "native" and
+                all(len(line) <= 15 for line in design["slogan"].split(" / ")))
+    if art := design.get("artwork"):
+        return category in art["products"]
+    return True
+
+
+def ranked(candidates, category, modes, themes, counts, excluded):
+    return sorted(
+        (item for item in candidates if item["theme"] in themes and modes[item["mode"]] > 0
+         and design_key(item) not in excluded and compatibles(item, category)),
+        key=lambda item: (-(modes[item["mode"]] - counts["mode"][item["mode"]] > 0),
+                          -(themes[item["theme"]] - counts["theme"][item["theme"]] > 0),
+                          counts["layout"][item["layout"]],
+                          counts["palette"][item["palette"]]))
+
+
+def counts_for(designs):
+    return {field: Counter(item[field] for item in designs)
+            for field in ("mode", "theme", "layout", "palette", "category")}

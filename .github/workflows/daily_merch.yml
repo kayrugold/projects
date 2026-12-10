@@ -28,8 +28,12 @@ on:
       category:
         description: Optional category (work-tees, hoodies, beanies, etc.)
         type: string
+      reviewed_batch:
+        description: Optional approved preview date/seed/fingerprint for drafts-and-sync
+        type: string
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: linehaul-merch
   cancel-in-progress: false
@@ -41,6 +45,15 @@ jobs:
     env:
       PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
       PRINTIFY_SHOP_ID: ${{ vars.PRINTIFY_SHOP_ID }}
+      LINEHAUL_MODE_WEIGHTS: ${{ vars.LINEHAUL_MODE_WEIGHTS }}
+      LINEHAUL_REVIEWED_BATCH: ${{ inputs.reviewed_batch }}
+      LINEHAUL_ARTWORK_ARCHIVE_URL: ${{ secrets.LINEHAUL_ARTWORK_ARCHIVE_URL }}
+      LINEHAUL_ARTWORK_ARCHIVE_SHA256: ${{ vars.LINEHAUL_ARTWORK_ARCHIVE_SHA256 }}
+      LINEHAUL_ARTWORK_ARCHIVE_TOKEN: ${{ secrets.LINEHAUL_ARTWORK_ARCHIVE_TOKEN }}
+      LINEHAUL_ARTWORK_R2_ACCOUNT: ${{ vars.LINEHAUL_ARTWORK_R2_ACCOUNT }}
+      LINEHAUL_ARTWORK_R2_OBJECT: ${{ vars.LINEHAUL_ARTWORK_R2_OBJECT }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.LINEHAUL_R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.LINEHAUL_R2_SECRET_ACCESS_KEY }}
       MERCH_GEAR_CONFIG: ${{ vars.MERCH_GEAR_CONFIG }}
       PFG_LOGO_BASE64: ${{ secrets.PFG_LOGO_BASE64 }}
       OPERATION: ${{ inputs.operation }}
@@ -59,6 +72,13 @@ jobs:
           python-version: "3.12"
       - name: Install Python dependencies
         run: python -m pip install -r merch-engine/requirements.txt
+      - name: Recover the original run date
+        if: github.event_name == 'schedule' || inputs.operation == 'drafts-and-sync'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          printf 'LINEHAUL_RUN_CREATED_AT=%s\n' "$started" >> "$GITHUB_ENV"
       - name: Generate and sync
         run: python merch-engine/daily.py
       - name: Upload review assets

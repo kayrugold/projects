@@ -1,0 +1,208 @@
+"""Transparent Linehaul compositions using the site's OFL typefaces."""
+
+import math
+import random
+from functools import lru_cache
+
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFont
+
+from season import ROOT
+
+FONTS = {"industrial": "BlackOpsOne-Regular.ttf", "condensed": "Oswald.ttf", "mono": "JetBrainsMono.ttf"}
+PALETTES = {
+    "heritage": ("#f6e4bf", "#eeb066"),
+    "winter": ("#e8f7ff", "#91d1ee"),
+    "christmas": ("#fff1d9", "#f09472"),
+    "reflective": ("#fff4de", "#f6cd78"),
+}
+INK = "#20262d"
+
+
+@lru_cache(maxsize=128)
+def font(face, size):
+    return ImageFont.truetype(str(ROOT / "public/merch" / FONTS[face]), size)
+
+
+def fitted(draw, value, face, width, maximum):
+    lo, hi = 8, maximum
+    while lo < hi:
+        size = (lo + hi + 1) // 2
+        if draw.textlength(value, font=font(face, size)) <= width:
+            lo = size
+        else:
+            hi = size - 1
+    return font(face, lo)
+
+
+def visible_bounds(image):
+    return image.getchannel("A").getbbox()
+
+
+def validate_art(image):
+    if image.mode != "RGBA":
+        raise ValueError("Artwork must have an RGBA alpha channel")
+    alpha = image.getchannel("A")
+    box = alpha.getbbox()
+    if not box or alpha.getextrema()[0] != 0:
+        raise ValueError("Artwork needs visible ink and transparent pixels")
+    silhouette = alpha.crop(box).point(lambda value: 255 if value >= 230 else 0)
+    if silhouette.histogram()[255] >= silhouette.width * silhouette.height * .96:
+        raise ValueError("Artwork has an opaque rectangular silhouette")
+    return box
+
+
+def trimmed(image):
+    return image.crop(validate_art(image))
+
+
+def landing(image, maximum):
+    """Fit with padding using the source pixels available for production."""
+    copy = image.copy()
+    copy.thumbnail(maximum, Image.Resampling.LANCZOS)
+    return copy
+
+
+def title_lines(draw, words, width, y, step, face, color, limit=.81, max_size=.11):
+    for index, word in enumerate(words):
+        print_font = fitted(draw, word, face, width * limit, round(width * max_size))
+        draw.text((width / 2, y + index * step), word, font=print_font, fill=color, anchor="mm")
+
+
+def arc_text(image, text, face, color, center, radius, max_size):
+    draw = ImageDraw.Draw(image)
+    typeface = fitted(draw, text, face, radius * 1.3, max_size)
+    lengths = [typeface.getlength(glyph) for glyph in text]
+    offset = -sum(lengths) / 2
+    for glyph, length in zip(text, lengths):
+        angle = (offset + length / 2) / radius
+        offset += length
+        if glyph.isspace():
+            continue
+        tile_size = typeface.size * 3
+        tile = Image.new("RGBA", (tile_size, tile_size))
+        ImageDraw.Draw(tile).text((tile_size / 2, tile_size / 2), glyph, font=typeface, fill=color, anchor="mm")
+        tile = tile.rotate(-math.degrees(angle), Image.Resampling.BICUBIC, expand=True)
+        x = center[0] + math.sin(angle) * radius
+        y = center[1] - math.cos(angle) * radius
+        image.alpha_composite(tile, (round(x - tile.width / 2), round(y - tile.height / 2)))
+
+
+def distress(image, seed):
+    alpha = image.getchannel("A")
+    rng = random.Random(seed)
+    mask = Image.new("L", image.size, 255)
+    draw = ImageDraw.Draw(mask)
+    width, height = image.size
+    for _ in range(width):
+        x, y = rng.randrange(width), rng.randrange(height)
+        draw.line((x, y, x + rng.randint(3, 14), y + 2), fill=0, width=rng.randint(1, 4))
+    image.putalpha(ImageChops.multiply(alpha, mask))
+
+
+def native(design, profile):
+    width, height = profile["canvas"]
+    image = Image.new("RGBA", (width, height))
+    draw = ImageDraw.Draw(image)
+    light, accent = PALETTES[design["palette"]]
+    face = design["font"]
+    words = design["slogan"].split(" / ")
+    layout = design["layout"]
+    line = max(6, round(width * .014))
+    if profile["placement"] == "embroidery":
+        # Flat colors, large characters and strong strokes keep the stitching simple.
+        title_lines(draw, words, width, height * .37, height * .26, face, light, .82, .142)
+        draw.line((width * .24, height * .84, width * .76, height * .84), fill=accent, width=line * 2)
+    elif layout == "highway-shield":
+        points = [(width*x, height*y) for x, y in
+                  ((.12,.16),(.28,.12),(.50,.17),(.72,.12),(.88,.16),(.86,.67),(.72,.84),(.5,.91),(.28,.84),(.14,.67))]
+        draw.polygon(points, fill=INK, outline=light, width=line)
+        draw.line((width * .28, height * .70, width * .72, height * .70), fill=accent, width=line)
+        title_lines(draw, words, width, height * .38, height * .17, face, light, .65)
+    elif layout == "round-stamp":
+        diameter = min(width, height) * .84
+        x, y = (width - diameter) / 2, (height - diameter) / 2
+        draw.ellipse((x, y, x + diameter, y + diameter), fill=INK, outline=accent, width=line)
+        header, *body = words
+        arc_text(image, header, face, accent, (width / 2, y + diameter * .62), diameter * .44, round(width * .10))
+        if body:
+            title_lines(draw, body, width, height * .54, height * .13, face, light, .65)
+        else:
+            center = (width / 2, height * .54)
+            radius = width * .06
+            draw.polygon([(center[0], center[1] - radius), (center[0] + radius, center[1]),
+                          (center[0], center[1] + radius), (center[0] - radius, center[1])], fill=light)
+        draw.line((width * .34, height * .70, width * .66, height * .70), fill=accent, width=line)
+    else:
+        title_lines(draw, words, width, height * .39, height * .20, face, light, .85, .16)
+        y = height * .76
+        for index in range(3):
+            x = width * (.24 + .18 * index)
+            draw.polygon(((x,y),(x+width*.13,y),(x+width*.115,y+line),(x-width*.015,y+line)), fill=accent)
+        if layout == "industrial-stack":
+            distress(image, design["slogan"])
+    return trimmed(image)
+
+
+def render(design, profile, artwork=None):
+    if design["mode"] == "native":
+        image = native(design, profile)
+        return image, image.width
+    source = trimmed(artwork)
+    if design["mode"] == "premium":
+        return source, source.width
+    max_width, max_height = profile["canvas"]
+    light, accent = PALETTES[design["palette"]]
+    words = design["slogan"].split(" / ")
+    stacked = design["layout"] == "hybrid-stack"
+    # Ignore faint export speckles when positioning the illustration, while
+    # retaining a margin of original soft alpha around its visible edges.
+    alpha = source.getchannel("A")
+    visible = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    if visible:
+        padding = round(max(source.size) * .018)
+        left, top, right, bottom = visible
+        source = source.crop((max(0, left-padding), max(0, top-padding),
+                              min(source.width, right+padding), min(source.height, bottom+padding)))
+    illustration = landing(source, (round(max_width * .90), round(max_height * .72)))
+    width = min(max_width, max(illustration.width, round(illustration.height * .82)))
+    gap = max(4, round(width * .028))
+    layout_font = design["font"]
+    if stacked:
+        step = round(width * .116)
+        heading = Image.new("RGBA", (width, step * (len(words) + 1)))
+        heading_draw = ImageDraw.Draw(heading)
+        heading_draw.line((width * .30, gap, width * .70, gap), fill=accent, width=max(3, round(width * .008)))
+        title_lines(heading_draw, words, width, step, step, layout_font, light, .96, .135)
+    else:
+        heading = Image.new("RGBA", (width, round(width * .33)))
+        arc_text(heading, " ".join(words), layout_font, light,
+                 (width / 2, width * .70), width * .61, round(width * .13))
+    heading = trimmed(heading)
+    pieces = (illustration, heading) if stacked else (heading, illustration)
+    if design.get("artwork", {}).get("brand_credit") and "LINEHAUL" not in design["slogan"].upper():
+        credit = Image.new("RGBA", (width, round(width * .08)))
+        ImageDraw.Draw(credit).text((width / 2, credit.height / 2), "LINEHAUL OUTFITTERS",
+                                    fill=accent, font=font("mono", round(width * .034)), anchor="mm")
+        pieces = (*pieces, trimmed(credit))
+    image = Image.new("RGBA", (width, sum(piece.height for piece in pieces) + gap * (len(pieces)-1)))
+    top = 0
+    for piece in pieces:
+        image.alpha_composite(piece, ((width - piece.width) // 2, top))
+        top += piece.height + gap
+    image = trimmed(image)
+    # Relative illustration scale, measured in the final cropped composition.
+    return image, math.floor(image.width * source.width / illustration.width)
+
+
+def garment_contrast(image, garment):
+    """Median WCAG-style contrast across visible ink, sampled for product QC."""
+    sample = landing(image, (96, 96))
+    def luminance(rgb):
+        channels = [v / 255 for v in rgb]
+        return sum(w * (x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4)
+                   for w, x in zip((.2126, .7152, .0722), channels))
+    cloth = luminance(ImageColor.getrgb(garment))
+    values = sorted((max(cloth, lum) + .05) / (min(cloth, lum) + .05)
+                    for r, g, b, a in sample.getdata() if a >= 180
+                    for lum in [luminance((r, g, b))])
+    return values[len(values) // 2] if values else 1.0
