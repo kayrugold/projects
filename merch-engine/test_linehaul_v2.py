@@ -6,12 +6,13 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
 from linehaul_library import MANIFEST, load_library, read_manifest
 from linehaul_plan import PROFILES, TARGETS, candidate_sets, mode_targets, seasonal
 from linehaul_print import position_rank, print_area
+from linehaul_proof import garment_proof
 from linehaul_render import garment_contrast, render, validate_art
 from linehaul_run import draft_batch, example_catalog, review_fingerprint, submit, work_history
 
@@ -114,17 +115,36 @@ class BatchTests(unittest.TestCase):
 
     def test_placement_resolution_pocket_and_embroidery(self):
         self.assertEqual(position_rank("pocket-tees", {"position": "front"}, None), 0)
-        self.assertGreater(position_rank("pocket-tees", {"position": "back"}, None), 0)
+        self.assertEqual(position_rank("pocket-tees", {"position": "back"}, None), 0)
+        self.assertGreater(position_rank("pocket-tees", {"position": "pocket"}, None), 0)
+        self.assertEqual(position_rank("work-tees", {"position": "neck"}, "neck"), 0)
         self.assertEqual(position_rank("hats", {"position": "front", "decoration_method": "dtf"}, None), 0)
         catalog = example_catalog("work-tees")
-        ink = sample()
+        ink, _ = render(NATIVE, PROFILES["work-tees"])
         with self.assertRaisesRegex(ValueError, "resolution"):
             print_area("work-tees", NATIVE, ink, 80, catalog, {"black": 3, "navy": 3, "charcoal": 3, "white": 3, "natural": 3})
         result = print_area("work-tees", NATIVE, ink, 1500, catalog,
                              {"black": 3, "navy": 1, "charcoal": 1, "white": 1, "natural": 1})
         layer = result["print_areas"][0]["placeholders"][0]["images"][0]
-        self.assertLessEqual(layer["scale"] * 3600, 1500)
+        self.assertGreaterEqual(layer["scale"], .58)
+        self.assertLessEqual(layer["scale"] * 3600, 1500 * 300 / 200)
         self.assertEqual(len(result["variants"]), 1)
+
+    def test_solid_panel_fails_on_apparel(self):
+        ink = sample()
+        with self.assertRaisesRegex(ValueError, "solid color panel"):
+            print_area("work-tees", NATIVE, ink, ink.width, example_catalog("work-tees"), {})
+
+    def test_pocket_proof_places_ink_on_wearers_left_and_preserves_scale(self):
+        ink = Image.new("RGBA", (100, 45), "#fff000")
+        placeholder = {"position": "pocket", "width": 900, "height": 900}
+        proof = garment_proof(ink, "pocket-tees", "black", placeholder, {"x": .5, "y": .5, "scale": .82},
+                              (400, 300))
+        points = [(i % 400, i // 400) for i, color in enumerate(proof.getdata()) if color == (255, 240, 0)]
+        left = min(x for x, _ in points)
+        right = max(x for x, _ in points)
+        self.assertGreater(left, 200)
+        self.assertAlmostEqual(right-left+1, 400 * .085 * .82, delta=1)
 
     def test_duplicate_history_and_timeout_reconcile(self):
         with TemporaryDirectory() as temp:
@@ -156,8 +176,12 @@ class BatchTests(unittest.TestCase):
                            "recommended_products": ["Heavyweight T-Shirts", "Long-Sleeve Tees", "Hoodies",
                                                     "Pocket-Print Tees", "Stickers"]}
                 entries.append(artwork)
-                image = Image.new("RGBA", (1800, 1660))
-                ImageDraw.Draw(image).ellipse((32+index, 50, 1770, 1585), fill=(240, 190+index, 134))
+                size = (1800, 1660)
+                alpha = Image.new("L", size)
+                ImageDraw.Draw(alpha).ellipse((32+index, 50, 1770, 1585), fill=255)
+                gradient = Image.linear_gradient("L").resize(size)
+                image = ImageOps.colorize(gradient, (140, 125, 110), (250, 228, 180+index)).convert("RGBA")
+                image.putalpha(alpha)
                 image.save(root / "masters" / artwork["filename"])
             manifest(root, entries)
             report, results = draft_batch(DAY, "test", root / "run", root)

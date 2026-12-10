@@ -1,10 +1,11 @@
 """Transparent Linehaul compositions using the site's OFL typefaces."""
 
+from collections import Counter
 import math
 import random
 from functools import lru_cache
 
-from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageFont
 
 from season import ROOT
 
@@ -35,7 +36,7 @@ def fitted(draw, value, face, width, maximum):
 
 
 def visible_bounds(image):
-    return image.getchannel("A").getbbox()
+    return image.getchannel("A").point(lambda alpha: 255 if alpha >= 48 else 0).getbbox()
 
 
 def validate_art(image):
@@ -52,7 +53,24 @@ def validate_art(image):
 
 
 def trimmed(image):
-    return image.crop(validate_art(image))
+    original = validate_art(image)
+    box = visible_bounds(image)
+    if not box:
+        raise ValueError("Artwork is too faint to place on a garment")
+    left, top, right, bottom = box
+    fringe = max(2, round(max(right - left, bottom - top) * .01))
+    return image.crop((max(original[0], left - fringe), max(original[1], top - fringe),
+                       min(original[2], right + fringe), min(original[3], bottom + fringe)))
+
+
+def has_flat_panel(image, bounds):
+    """Flag large fields of nearly uniform, opaque ink behind the design."""
+    sample = image.crop(bounds)
+    sample.thumbnail((128, 128), Image.Resampling.BOX)
+    opaque = sample.getchannel("A").filter(ImageFilter.MinFilter(7))
+    tones = Counter((red // 24, green // 24, blue // 24)
+                    for (red, green, blue, _), alpha in zip(sample.getdata(), opaque.getdata()) if alpha >= 230)
+    return max(tones.values(), default=0) >= sample.width * sample.height * .35
 
 
 def landing(image, maximum):
@@ -108,20 +126,22 @@ def native(design, profile):
     words = design["slogan"].split(" / ")
     layout = design["layout"]
     line = max(6, round(width * .014))
-    if profile["placement"] == "embroidery":
+    if profile["placement"] in {"embroidery", "pocket-safe"}:
         # Flat colors, large characters and strong strokes keep the stitching simple.
-        title_lines(draw, words, width, height * .37, height * .26, face, light, .82, .142)
-        draw.line((width * .24, height * .84, width * .76, height * .84), fill=accent, width=line * 2)
+        title_lines(draw, words, width, height * (.51 if len(words) == 1 else .36), height * .31,
+                    "industrial", light, .90, min(.19, height * .38 / width))
+        draw.line((width * .24, height * .88, width * .76, height * .88), fill=accent, width=line * 2)
     elif layout == "highway-shield":
         points = [(width*x, height*y) for x, y in
                   ((.12,.16),(.28,.12),(.50,.17),(.72,.12),(.88,.16),(.86,.67),(.72,.84),(.5,.91),(.28,.84),(.14,.67))]
-        draw.polygon(points, fill=INK, outline=light, width=line)
+        draw.polygon(points, fill=INK if profile["placement"] == "sticker" else None, outline=light, width=line)
         draw.line((width * .28, height * .70, width * .72, height * .70), fill=accent, width=line)
         title_lines(draw, words, width, height * .38, height * .17, face, light, .65)
     elif layout == "round-stamp":
         diameter = min(width, height) * .84
         x, y = (width - diameter) / 2, (height - diameter) / 2
-        draw.ellipse((x, y, x + diameter, y + diameter), fill=INK, outline=accent, width=line)
+        draw.ellipse((x, y, x + diameter, y + diameter),
+                     fill=INK if profile["placement"] == "sticker" else None, outline=accent, width=line)
         header, *body = words
         arc_text(image, header, face, accent, (width / 2, y + diameter * .62), diameter * .44, round(width * .10))
         if body:
@@ -156,13 +176,6 @@ def render(design, profile, artwork=None):
     stacked = design["layout"] == "hybrid-stack"
     # Ignore faint export speckles when positioning the illustration, while
     # retaining a margin of original soft alpha around its visible edges.
-    alpha = source.getchannel("A")
-    visible = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
-    if visible:
-        padding = round(max(source.size) * .018)
-        left, top, right, bottom = visible
-        source = source.crop((max(0, left-padding), max(0, top-padding),
-                              min(source.width, right+padding), min(source.height, bottom+padding)))
     illustration = landing(source, (round(max_width * .90), round(max_height * .72)))
     width = min(max_width, max(illustration.width, round(illustration.height * .82)))
     gap = max(4, round(width * .028))
@@ -175,8 +188,8 @@ def render(design, profile, artwork=None):
         title_lines(heading_draw, words, width, step, step, layout_font, light, .96, .135)
     else:
         heading = Image.new("RGBA", (width, round(width * .33)))
-        arc_text(heading, " ".join(words), layout_font, light,
-                 (width / 2, width * .70), width * .61, round(width * .13))
+        arc_text(heading, " ".join(words), "condensed", light,
+                 (width / 2, width * .70), width * .61, round(width * .15))
     heading = trimmed(heading)
     pieces = (illustration, heading) if stacked else (heading, illustration)
     if design.get("artwork", {}).get("brand_credit") and "LINEHAUL" not in design["slogan"].upper():

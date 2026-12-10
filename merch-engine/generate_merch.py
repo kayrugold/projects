@@ -637,6 +637,18 @@ def main():
     else:
         pool=(PFG_EVERYDAY + EVERYDAY) if args.mode=="pfg" else EVERYDAY
         slogan=rng_copy.choice(pool)
+    from linehaul_plan import GARMENTS, PROFILES, compatibles, slogan_pool
+    public_profile = PROFILES.get(args.category) if args.mode == "public" else None
+    if public_profile:
+        slogan = " / ".join(line.strip() for line in slogan.split("/") if line.strip())
+        design = {"mode": "native", "layout": "industrial-stack", "palette": "heritage",
+                  "font": "industrial", "slogan": slogan}
+        if not slogan or not compatibles(design, args.category):
+            if args.custom_slogan:
+                parser.error("Use a short, bold slogan that fits the pocket or embroidery placement.")
+            compatible = [phrase for entries in slogan_pool().values() for _, phrase in entries
+                          if compatibles({**design, "slogan": phrase}, args.category)]
+            slogan = design["slogan"] = rng_copy.choice(compatible)
     title=f"{slogan.replace(' / ',' ').title()} | {gear['name']}"
     tags=[args.mode,args.category,"merch:"+seed]
     if is_holiday_item and args.mode != "cargo":
@@ -652,7 +664,11 @@ def main():
     is_emb = bool(gear.get("embroidery"))
     is_wrap = args.category == "tumblers" or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","bottle","mat","pad"))
     style = None if is_wrap else print_style(args.date, args.mode, args.category, gear["name"], is_emb)
-    if args.category == "stickers":
+    if public_profile:
+        from linehaul_render import garment_contrast, render
+        img, available_width = render(design, public_profile)
+        style = design["layout"]
+    elif args.category == "stickers":
         img = art(args.mode,(830,830),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
     elif is_emb:
         img = art(args.mode,(1800,1200),slogan,seed,args.logo,None,embroidery=True)
@@ -664,13 +680,13 @@ def main():
         img.alpha_composite(badge,(1475,50))
     else:
         img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
-    if args.linehaul_symbol:
+    if args.linehaul_symbol and not public_profile:
         img = render_linehaul_artwork(img.size, slogan, args.linehaul_symbol, args.linehaul_layout, font, is_emb)
         style = "linehaul-" + args.linehaul_symbol + "-" + str(args.linehaul_layout)
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
     previews=[]
-    for template in sorted((ROOT/"assets/mockups").glob(f"{args.category}-*.png")):
+    for template in (() if public_profile else sorted((ROOT/"assets/mockups").glob(f"{args.category}-*.png"))):
         preview=args.out/f"{seed}-{template.stem}.webp"
         lifestyle(img,template,preview)
         previews.append(str(preview))
@@ -680,13 +696,24 @@ def main():
         api.verify_api_shop()
         product=next((p for p in api.products() if "merch:"+seed in (p.get("tags") or [])),None)
         if product is None:
-            blueprint,provider,variants,areas=placement(api,gear,args)
-            artwork=api.upload(png)
-            for area in areas:
-                area["placeholders"][0]["images"][0]["id"]=artwork
+            if public_profile:
+                from linehaul_print import print_area, resolve, with_upload
+                options = {key: getattr(args, key) for key in ("template", "blueprint", "provider", "colors")}
+                if args.position != "front":
+                    options["position"] = args.position
+                catalog = resolve(api, args.category, options)
+                contrast = {color: garment_contrast(img, value) for color, value in GARMENTS.items()}
+                product_placement = print_area(args.category, design, img, available_width, catalog, contrast)
+                product_placement = with_upload(product_placement, api.upload(png))
+            else:
+                blueprint,provider,variants,areas=placement(api,gear,args)
+                artwork=api.upload(png)
+                for area in areas:
+                    area["placeholders"][0]["images"][0]["id"]=artwork
+                product_placement = {"blueprint_id": blueprint, "print_provider_id": provider,
+                                     "variants": variants, "print_areas": areas}
             product=api.shop_request("POST","products.json",json={"title":title,"description":description,
-                "tags":tags,"visible":False,"blueprint_id":blueprint,"print_provider_id":provider,
-                "variants":variants,"print_areas":areas})
+                "tags":tags,"visible":False,**product_placement})
         result.update(product_id=product["id"],printify_mockups=product.get("images") or [],
                       variants=[{key: variant[key] for key in ("id","title","price","cost") if key in variant}
                                 for variant in product.get("variants",[]) if variant.get("is_enabled")])

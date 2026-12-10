@@ -27,3 +27,12 @@ An authenticated HTTPS download also works using `LINEHAUL_ARTWORK_ARCHIVE_URL`,
 ## Product placement
 
 Catalog preflight checks the requested blueprint and provider, actual variant print areas, decoration method and garment contrast. Pocket tee artwork goes on a supported right-chest or back placement, and headwear requires a front embroidery position. Production scale uses both placeholder dimensions and the available source pixels. Exact sizes and positions are recorded for every enabled variant. [Printify API reference](https://developers.printify.com/)
+### Garment fit for apparel proofs
+
+Review the contact sheet at listing size. The illustrations show an estimated garment silhouette with the selected print area's position and scale. Check Printify's generated garment mockup before publishing. The artwork thumbnail alone cannot show placement.
+
+Full-size apparel must cover at least 58% of the chosen print area's width with visible ink. Full-size raster art must keep at least 200 effective source DPI on the provider's 300-DPI coordinate grid. A design that misses either requirement stays out of the batch. Opaque color panels are rejected on apparel and native badges use open outlines. Stickers can use a solid badge.
+
+Pocket tees use a named pocket or compact chest area. The generator favors actual pocket placement and uses short, bold lettering. The inspected pocket tee's pocket area is 900 × 900 pixels. Larger illustrations belong on full-size areas. Text-free art follows the same coverage, contrast, and panel checks.
+
+[Printify placement guide](https://printify.com/blog/t-shirt-design-placement-guide/) · [Print area and sizing guide](https://help.printify.com/hc/en-us/articles/4483601892497-What-dimensions-should-my-design-be) · [Print file and resolution guide](https://help.printify.com/hc/en-us/articles/4483617936657-What-type-of-print-files-does-Printify-require)

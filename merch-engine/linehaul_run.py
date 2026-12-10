@@ -14,12 +14,13 @@ from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw
 from requests import RequestException
 
-from generate_merch import GEAR, lifestyle
+from generate_merch import GEAR
 from linehaul_library import load_library
 from linehaul_plan import (GARMENTS, MODE_TARGETS, PROFILES, TARGETS, candidate_sets,
                            counts_for, design_key, digest, mode_targets, normalize, ranked, related_phrase, seasonal)
 from linehaul_print import print_area, resolve, with_upload
-from linehaul_render import font, garment_contrast, landing, render
+from linehaul_proof import garment_proof
+from linehaul_render import font, garment_contrast, render, visible_bounds
 from printify import Printify
 from season import ROOT, current
 
@@ -28,11 +29,11 @@ ARTWORK_REUSE_DAYS = 7
 
 def example_catalog(category):
     width, height = {
-        "work-tees": (3600, 4500), "pocket-tees": (3500, 4300),
+        "work-tees": (3600, 4500), "pocket-tees": (900, 900),
         "long-sleeves": (3400, 4200), "hoodies": (3300, 3600), "hats": (1200, 480),
         "beanies": (1100, 430), "stickers": (1200, 1200),
     }[category]
-    position = {"pocket-tees": "back", "hats": "front_embroidery",
+    position = {"pocket-tees": "pocket", "hats": "front_embroidery",
                 "beanies": "front_embroidery"}.get(category, "front")
     placeholder = {"position": position, "width": width, "height": height}
     return GEAR[category].get("blueprint"), None, [
@@ -85,7 +86,7 @@ def write_json(path, payload):
 
 def review_fingerprint(rows):
     fields = ("category", "mode", "theme", "artwork_id", "slogan", "layout", "font", "palette", "title")
-    identity = [[*(row[field] for field in fields),
+    identity = [[*(row[field] for field in fields), row.get("proof_geometry"),
                  next((tag for tag in row["tags"] if tag.startswith("lh-master:")), "")]
                 for row in rows]
     return digest(json.dumps(identity, ensure_ascii=False, separators=(",", ":")))
@@ -121,13 +122,6 @@ def record_submission(api, result, prior, failures):
         failures.append({"category": result["category"], "slot": slot, "reason": str(error)})
 
 
-def sample_preview(image, garment, size, scale):
-    card = Image.new("RGBA", size, GARMENTS[garment])
-    art = landing(image, (int(size[0] * min(.88, scale)), int(size[1] * .82)))
-    card.alpha_composite(art, ((size[0]-art.width)//2, (size[1]-art.height)//2))
-    return card
-
-
 def contact_sheet(results, out):
     if not results:
         return
@@ -136,9 +130,9 @@ def contact_sheet(results, out):
     draw = ImageDraw.Draw(sheet)
     for index, row in enumerate(results):
         left, top = tile_width * (index % 5), tile_height * (index // 5)
-        with Image.open(row["art"]) as ink:
-            sheet.paste(sample_preview(ink, row["garment"], (tile_width - 16, 247), row["preview_scale"]),
-                        (left+8, top+8))
+        with Image.open(row["proof"]) as proof:
+            proof.thumbnail((tile_width - 16, 247), Image.Resampling.LANCZOS)
+            sheet.paste(proof, (left + (tile_width-proof.width)//2, top+8))
         draw.text((left+10, top+264), f"{row['category']} · {row['mode']} · {row['garment']}",
                   fill="#293239", font=font("condensed", 18))
         draw.text((left+10, top+289), row["title"].split(" | ")[0][:45],
@@ -156,7 +150,8 @@ def contact_sheet(results, out):
 <style>body{background:#f2eee5;color:#27323a;margin:2rem auto;padding:0 1rem;max-width:1280px;font:16px system-ui}
 ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;list-style:none;padding:0}
 img{display:block;width:100%} p{margin:.6rem 0 .2rem}small{color:#4a5660}a{color:inherit}</style>
-<h1>Linehaul Outfitters review</h1><a href="contact-sheet.jpg">Contact sheet</a><ul>"""
+<h1>Linehaul Outfitters review</h1><p>Garment placement estimates from the selected Printify print areas.</p>
+<a href="contact-sheet.jpg">Contact sheet</a><ul>"""
     (out / "index.html").write_text(document + "\n".join(items) + "</ul></html>\n", encoding="utf-8")
 
 
@@ -180,6 +175,7 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
     results, skipped, failures = [], [], []
     order = ("hats", "beanies", "pocket-tees", "stickers", "long-sleeves", "hoodies", "work-tees")
     for category in order:
+        rejected = {}
         try:
             catalog = resolve(api, category, config.get(category, {})) if api else example_catalog(category)
         except (RequestException, RuntimeError, ValueError) as error:
@@ -195,6 +191,10 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                 if not options:
                     reason = f"Existing draft {saved['id']} is already assigned to this slot"
             for design in options:
+                style = (design_key(design), design["layout"], design["font"], design["palette"])
+                if style in rejected:
+                    reason = rejected[style]
+                    continue
                 asset = design.get("artwork")
                 phrase = design["slogan"]
                 normalized_phrase = normalize(phrase)
@@ -204,16 +204,17 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                     continue
                 if phrase and any(related_phrase(normalized_phrase, old) for old in slogans):
                     continue
-                if asset:
-                    with Image.open(asset["path"]) as master:
-                        ink, available_width = render(design, PROFILES[category], master)
-                else:
-                    ink, available_width = render(design, PROFILES[category])
-                contrast = {color: garment_contrast(ink, value) for color, value in GARMENTS.items()}
                 try:
+                    if asset:
+                        with Image.open(asset["path"]) as master:
+                            ink, available_width = render(design, PROFILES[category], master)
+                    else:
+                        ink, available_width = render(design, PROFILES[category])
+                    contrast = {color: garment_contrast(ink, value) for color, value in GARMENTS.items()}
                     placement = print_area(category, design, ink, available_width, catalog, contrast)
                 except ValueError as error:
                     reason = str(error)
+                    rejected[style] = reason
                     continue
                 art_hash = visual_key(ink)
                 if art_hash[:24] in excluded:
@@ -224,8 +225,11 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                 blank = sorted(available)[len(results) % len(available)]
                 representative = "black" if category == "stickers" else blank
                 preview_id = available[blank]
-                preview_scale = next(area["placeholders"][0]["images"][0]["scale"]
+                preview_layer = next(area["placeholders"][0]["images"][0]
                                      for area in placement["print_areas"] if preview_id in area["variant_ids"])
+                placeholder = next(row["placeholder"] for row in catalog[2] if row["id"] == preview_id)
+                bounds = visible_bounds(ink)
+                visible_ratio = preview_layer["scale"] * (bounds[2] - bounds[0]) / ink.width
                 label = phrase.replace(" / ", " ") or asset["lettering"].replace(" / ", " ") or asset["label"]
                 gear = GEAR[category]
                 key = design_key(design)
@@ -244,21 +248,18 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                     "category": category, "artwork_id": asset["id"] if asset else None,
                     "final_sha256": art_hash, "source_width_equivalent_px": available_width,
                     "title": f"{label} | {gear['name']}", "description": gear["copy"],
-                    "tags": tags, "placement": placement, "garment": representative, "preview_scale": preview_scale,
+                    "tags": tags, "placement": placement, "garment": representative,
+                    "proof_geometry": [placement["blueprint_id"], placement["print_provider_id"], placeholder["position"],
+                                       round(preview_layer["x"], 2), round(preview_layer["y"], 2), round(visible_ratio, 2)],
+                    "visible_width_percent": round(100 * visible_ratio),
                     "contrast": {color: round(value, 2) for color, value in contrast.items()},
                 }
                 png = out / f"{category}-{index:02d}.png"
-                ink.save(png, dpi=(300, 300))
+                ink.save(png, dpi=(300, 300), compress_level=2)
                 result["art"] = str(png)
                 proof = out / f"{category}-{index:02d}-proof.webp"
-                sample_preview(ink, representative, (1500, 1500), preview_scale).convert("RGB").save(proof, quality=90)
+                garment_proof(ink, category, representative, placeholder, preview_layer, (960, 720)).save(proof, quality=90)
                 result["proof"] = str(proof)
-                if category == "work-tees":
-                    mockup = ROOT / "assets/mockups/work-tees-steel.png"
-                    if mockup.is_file():
-                        preview = out / f"{category}-{index:02d}-on-shirt.webp"
-                        lifestyle(ink, mockup, preview)
-                        result["mockup"] = str(preview)
                 excluded.update([key, art_hash[:24], slogan_key, source_key])
                 if phrase:
                     slogans.add(normalized_phrase)

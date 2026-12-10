@@ -17,7 +17,7 @@ TARGETS = {
 MODE_TARGETS = {"native": 8, "hybrid": 12, "premium": 5}
 PROFILES = {
     "work-tees": {"canvas": (4400, 5100), "placement": "chest"},
-    "pocket-tees": {"canvas": (2200, 2500), "placement": "pocket-safe"},
+    "pocket-tees": {"canvas": (1500, 900), "placement": "pocket-safe"},
     "long-sleeves": {"canvas": (4100, 4800), "placement": "chest"},
     "hoodies": {"canvas": (4400, 4100), "placement": "chest"},
     "hats": {"canvas": (1800, 820), "placement": "embroidery"},
@@ -131,7 +131,8 @@ def candidate_sets(day, batch, library):
         if design["mode"] == "native":
             options = ("industrial-stack", "highway-shield", "round-stamp", "road-stripes")
         elif design["mode"] == "hybrid":
-            options = ("hybrid-stack", "hybrid-arch")
+            options = (("hybrid-stack", "hybrid-arch") if len(normalize(design["slogan"])) <= 20
+                       else ("hybrid-stack",))
         else:
             options = ("original",)
             design["font"] = "original"
@@ -152,8 +153,12 @@ def design_key(design):
 def compatibles(design, category):
     profile = PROFILES[category]
     if profile["placement"] == "embroidery":
+        limit = 12 if category == "beanies" else 15
         return (design["mode"] == "native" and
-                all(len(line) <= 15 for line in design["slogan"].split(" / ")))
+                all(len(line) <= limit for line in design["slogan"].split(" / ")))
+    if profile["placement"] == "pocket-safe":
+        words = design["slogan"].split(" / ")
+        return design["mode"] == "native" and len(words) <= 2 and all(len(line) <= 11 for line in words)
     if art := design.get("artwork"):
         return category in art["products"]
     return True
