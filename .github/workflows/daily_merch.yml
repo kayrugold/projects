@@ -1,7 +1,7 @@
 name: Daily merch drafts and catalog
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "13 5 * * *"
       timezone: "America/Los_Angeles"
   workflow_dispatch:
     inputs:
