@@ -65,6 +65,15 @@ class ArtworkTests(unittest.TestCase):
         self.assertLess(garment_contrast(ink, "#faf5ed"), 2)
         self.assertEqual(ink.getpixel((0, 0))[3], 0)
 
+    def test_long_chest_slogan_wraps_to_two_readable_lines(self):
+        profile = {**PROFILES["work-tees"], "canvas": (800, 900)}
+        design = {**NATIVE, "slogan": "KEEP THE EGGNOG COLD", "layout": "road-stripes"}
+        ink, _ = render(design, profile)
+        mask = Image.new("L", ink.size)
+        mask.putdata([255 if pixel == (246, 228, 191, 255) else 0 for pixel in ink.getdata()])
+        _, rows = mask.getprojection()
+        self.assertEqual(sum(value and not previous for value, previous in zip(rows, [0, *rows])), 2)
+
     def test_embroidery_uses_only_two_solid_colors(self):
         ink, _ = render(NATIVE, PROFILES["hats"])
         full_colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}

@@ -125,6 +125,12 @@ def native(design, profile):
     face = design["font"]
     words = design["slogan"].split(" / ")
     layout = design["layout"]
+    if profile["placement"] == "chest" and len(words) == 1 and len(words[0]) > 17:
+        tokens = words[0].split()
+        if len(tokens) > 1:
+            split = min(range(1, len(tokens)), key=lambda i: abs(len(" ".join(tokens[:i])) -
+                                                                 len(" ".join(tokens[i:]))))
+            words = [" ".join(tokens[:split]), " ".join(tokens[split:])]
     line = max(6, round(width * .014))
     if profile["placement"] in {"embroidery", "pocket-safe"}:
         # Flat colors, large characters and strong strokes keep the stitching simple.
