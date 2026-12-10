@@ -37,7 +37,7 @@ jobs:
   merch:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 60
     env:
       PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
       PRINTIFY_SHOP_ID: ${{ vars.PRINTIFY_SHOP_ID }}
@@ -70,6 +70,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Push public catalog changes
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail

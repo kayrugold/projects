@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 from season import ROOT, current
 from printify import Printify
+from linehaul_batch import artwork
 
 GEAR = json.loads((Path(__file__).parent / "gear.json").read_text())
 EVERYDAY = [
@@ -599,6 +600,9 @@ def main():
     parser.add_argument("--position",default="front")
     parser.add_argument("--colors",nargs="+",type=str.lower,default=["black","navy"])
     parser.add_argument("--workers-ai",action="store_true")
+    parser.add_argument("--linehaul-symbol")
+    parser.add_argument("--linehaul-layout",type=int,default=0)
+    parser.add_argument("--design-slot")
     args=parser.parse_args()
     event=current(args.date)
     gear=dict(GEAR[args.category])
@@ -616,6 +620,8 @@ def main():
             gear["copy"]="Road-tested workwear and studio gear built for daily miles."
     custom_slug = re.sub(r"[^a-z0-9]+", "-", (args.custom_slogan or "").lower()).strip("-")[:24]
     seed=f"{args.date}-{args.mode}-{args.category}" + (f"-bp{args.blueprint}" if args.blueprint and args.blueprint != GEAR[args.category].get("blueprint") else "") + (f"-{custom_slug}" if custom_slug else "")
+    if args.design_slot:
+        seed += "-" + re.sub(r"[^a-zA-Z0-9_-]", "", args.design_slot)
     rng_copy=random.Random(seed)
     roll=rng_copy.random()
     is_holiday_item=bool(event and roll < 0.40 and not args.custom_slogan)
@@ -639,7 +645,7 @@ def main():
     if args.workers_ai:
         description += " " + ai_copy(slogan)
     if args.mode=="public":
-        description += " Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price)."
+        description += " Original Linehaul Outfitters road gear."
     if args.mode=="pfg" and not args.logo.is_file():
         parser.error("Put the approved pfg_logo.png in assets/ or provide --logo")
     args.out.mkdir(parents=True,exist_ok=True)
@@ -658,6 +664,9 @@ def main():
         img.alpha_composite(badge,(1475,50))
     else:
         img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
+    if args.linehaul_symbol:
+        img = artwork(img.size, slogan, args.linehaul_symbol, args.linehaul_layout, font, is_emb)
+        style = "linehaul-" + args.linehaul_symbol + "-" + str(args.linehaul_layout)
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
     previews=[]
