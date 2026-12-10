@@ -83,6 +83,14 @@ def write_json(path, payload):
     staging.replace(path)
 
 
+def review_fingerprint(rows):
+    fields = ("category", "mode", "theme", "artwork_id", "slogan", "layout", "font", "palette", "title")
+    identity = [[*(row[field] for field in fields),
+                 next((tag for tag in row["tags"] if tag.startswith("lh-master:")), "")]
+                for row in rows]
+    return digest(json.dumps(identity, ensure_ascii=False, separators=(",", ":")))
+
+
 def submit(api, result, existing):
     tags = result["tags"]
     slot = tags[2]
@@ -103,6 +111,14 @@ def submit(api, result, existing):
             raise
         product = matching[0]
     return product["id"]
+
+
+def record_submission(api, result, prior, failures):
+    slot = result["tags"][2]
+    try:
+        result["product_id"] = submit(api, result, prior.get(slot))
+    except (RequestException, RuntimeError, KeyError) as error:
+        failures.append({"category": result["category"], "slot": slot, "reason": str(error)})
 
 
 def sample_preview(image, garment, size, scale):
@@ -144,7 +160,8 @@ img{display:block;width:100%} p{margin:.6rem 0 .2rem}small{color:#4a5660}a{color
     (out / "index.html").write_text(document + "\n".join(items) + "</ul></html>\n", encoding="utf-8")
 
 
-def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=None, make_drafts=False, history=()):
+def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=None, make_drafts=False, history=(),
+                approved_fingerprint=None):
     if not re.fullmatch(r"[a-zA-Z0-9-]{1,30}", batch):
         raise ValueError("Batch ID must contain up to 30 letters, numbers or hyphens")
     library, warnings = load_library(artwork)
@@ -245,21 +262,27 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                 excluded.update([key, art_hash[:24], slogan_key, source_key])
                 if phrase:
                     slogans.add(normalized_phrase)
-                if make_drafts:
-                    try:
-                        result["product_id"] = submit(api, result, prior.get(slot))
-                    except (RequestException, RuntimeError, KeyError) as error:
-                        failures.append({"category": category, "slot": slot, "reason": str(error)})
+                if make_drafts and not approved_fingerprint:
+                    record_submission(api, result, prior, failures)
                 results.append(result)
                 write_json(out / "drafts.json", results)
                 break
             else:
                 skipped.append({"category": category, "count": 1, "reason": reason})
+    fingerprint = review_fingerprint(results)
     contact_sheet(results, out)
+    if make_drafts and approved_fingerprint:
+        if fingerprint != approved_fingerprint:
+            failures.append({"reason": "The planned designs differ from the approved preview batch"})
+        else:
+            for result in results:
+                record_submission(api, result, prior, failures)
+                write_json(out / "drafts.json", results)
     report = {"date": str(day), "batch": batch, "catalog": "Printify" if api else "representative",
               "requested": {"category": TARGETS, "mode": modes, "theme": themes},
               "rendered": len(results), "submitted_or_existing": sum("product_id" in row for row in results),
-              "actual": counts_for(results), "library_warnings": warnings, "skipped": skipped, "failures": failures}
+              "actual": counts_for(results), "library_warnings": warnings, "skipped": skipped, "failures": failures,
+              "review_fingerprint": fingerprint}
     write_json(out / "report.json", report)
     print(json.dumps(report, indent=2))
     return report, results

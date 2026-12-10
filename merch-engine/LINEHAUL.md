@@ -14,6 +14,8 @@ python merch-engine/linehaul_run.py --artwork /path/to/unpacked-library --date 2
 
 Add `--live-catalog` with existing Printify credentials to check real variants, artwork sizing and history. Both review commands produce transparent PNGs, garment-color proofs, a contact sheet and JSON reports. The local runner performs no merchandise writes. Full production submission runs through `daily.py` and retains the GitHub Actions concurrency group and retrying catalog sync.
 
+To launch an owner-approved assortment via `drafts-and-sync`, set the workflow's `reviewed_batch` input to the preview report's date, batch and review fingerprint, separated by slashes. The runner compares the planned products against the reviewed set before it submits any drafts.
+
 ## Artwork storage
 
 Keep the private library archive outside the website checkout. The ZIP contains `linehaul_outfitters_artwork_manifest.json`, `masters/` with manifest filenames, and optional `artwork-review.json` and `print-ready/`. New IDs and suitable product metadata can be added without editing Python. Review lettering and backgrounds before adding art. Keep unaltered source PNGs in `masters/`. An explicitly reviewed derivative can be enabled through `use_print_ready`. The same resolution is required. Set `brand_credit` for an artwork ID in the review file to add a small Linehaul Outfitters credit in its hybrid compositions.

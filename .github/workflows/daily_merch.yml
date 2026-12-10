@@ -28,6 +28,9 @@ on:
       category:
         description: Optional category (work-tees, hoodies, beanies, etc.)
         type: string
+      reviewed_batch:
+        description: Optional approved preview date/seed/fingerprint for drafts-and-sync
+        type: string
 permissions:
   contents: write
   actions: read
@@ -43,6 +46,7 @@ jobs:
       PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
       PRINTIFY_SHOP_ID: ${{ vars.PRINTIFY_SHOP_ID }}
       LINEHAUL_MODE_WEIGHTS: ${{ vars.LINEHAUL_MODE_WEIGHTS }}
+      LINEHAUL_REVIEWED_BATCH: ${{ inputs.reviewed_batch }}
       LINEHAUL_ARTWORK_ARCHIVE_URL: ${{ secrets.LINEHAUL_ARTWORK_ARCHIVE_URL }}
       LINEHAUL_ARTWORK_ARCHIVE_SHA256: ${{ vars.LINEHAUL_ARTWORK_ARCHIVE_SHA256 }}
       LINEHAUL_ARTWORK_ARCHIVE_TOKEN: ${{ secrets.LINEHAUL_ARTWORK_ARCHIVE_TOKEN }}

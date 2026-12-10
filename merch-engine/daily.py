@@ -3,7 +3,8 @@ import base64
 import json
 import os
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
+import re
 from zoneinfo import ZoneInfo
 import subprocess
 import sys
@@ -63,6 +64,12 @@ def main():
     if operation=="drafts-and-sync":
         day = batch_date()
         batch = os.getenv("GITHUB_RUN_ID", "local") if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "daily"
+        approved_fingerprint = None
+        if approved := os.getenv("LINEHAUL_REVIEWED_BATCH"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}/[a-zA-Z0-9-]{1,30}/[a-f0-9]{64}", approved):
+                raise ValueError("Reviewed batch needs date, seed and fingerprint from the preview report")
+            reviewed_day, batch, approved_fingerprint = approved.split("/")
+            day = date.fromisoformat(reviewed_day)
         api = Printify()
         api.verify_api_shop()
         raw = os.getenv("MERCH_GEAR_CONFIG", "").strip()
@@ -78,7 +85,7 @@ def main():
                                         (os.getenv("LINEHAUL_ARTWORK_R2_ACCOUNT", ""), r2_object)
                                         if r2_object else None)
             report, _ = draft_batch(day, batch, ROOT / "output" / "linehaul", library,
-                                    api, config, weights, make_drafts=True)
+                                    api, config, weights, make_drafts=True, approved_fingerprint=approved_fingerprint)
         if report["failures"]:
             run("sync_catalog.py", [])
             raise RuntimeError("One or more Printify drafts failed. See the batch report and rerun the same job.")

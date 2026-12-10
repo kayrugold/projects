@@ -13,7 +13,7 @@ from linehaul_library import MANIFEST, load_library, read_manifest
 from linehaul_plan import PROFILES, TARGETS, candidate_sets, mode_targets, seasonal
 from linehaul_print import position_rank, print_area
 from linehaul_render import garment_contrast, render, validate_art
-from linehaul_run import draft_batch, example_catalog, submit, work_history
+from linehaul_run import draft_batch, example_catalog, review_fingerprint, submit, work_history
 
 DAY = date(2026, 12, 10)
 NATIVE = {"mode": "native", "slogan": "COLD CHAIN / NIGHT SHIFT", "palette": "heritage",
@@ -98,6 +98,14 @@ class ArtworkTests(unittest.TestCase):
 
 
 class BatchTests(unittest.TestCase):
+    def test_review_fingerprint_depends_on_design_and_source(self):
+        row = {**NATIVE, "category": "work-tees", "theme": "everyday", "artwork_id": "9",
+               "title": "Test Tee", "tags": ["lh-master:original"], "art": "local.png"}
+        identity = review_fingerprint([row])
+        self.assertEqual(identity, review_fingerprint([{**row, "art": "runner.png"}]))
+        self.assertNotEqual(identity, review_fingerprint([{**row, "slogan": "DIFFERENT"}]))
+        self.assertNotEqual(identity, review_fingerprint([{**row, "tags": ["lh-master:other"]}]))
+
     def test_seasonal_window_and_custom_proportions(self):
         self.assertEqual(seasonal(DAY), {"everyday": 9, "winter": 8, "christmas": 8})
         self.assertIn("christmas", seasonal(date(2026, 11, 28)))
