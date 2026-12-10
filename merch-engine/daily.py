@@ -10,7 +10,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 from generate_merch import GEAR
-from season import ROOT
+from season import ROOT, current
+from printify import Printify
+from linehaul_batch import plan
 
 ENGINE = ROOT / "merch-engine"
 
@@ -30,7 +32,7 @@ def main():
         cat=(os.environ.get("CATEGORY") or "work-tees").strip().lower()
         if cat not in GEAR:
             cat="work-tees"
-        if (bp and not bp.isdigit()) or mode not in {"public","pfg","cargo"}:
+        if (bp and not bp.isdigit()) or mode not in {"public","pfg"} or cat == "tumblers":
             raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public, pfg, or cargo)")
         with TemporaryDirectory() as tmp:
             args=["--submit","--mode",mode,"--category",cat]
@@ -52,52 +54,38 @@ def main():
     if operation not in {"drafts-and-sync","sync-only"}:
         raise ValueError("Unknown operation")
     if operation=="drafts-and-sync":
-        raw_config=(os.environ.get("MERCH_GEAR_CONFIG") or "").strip()
-        if raw_config:
-            config=json.loads(raw_config)
-        else:
-            config=[{"mode":"public","category":"work-tees"}]
-            if (os.environ.get("PFG_LOGO_BASE64") or "").strip():
-                config.append({"mode":"pfg","category":"work-tees"})
-        # Preserve configured products, but add two rotating public categories.
-        day = datetime.now(ZoneInfo("America/Los_Angeles")).date().toordinal()
-        rotation = ("hoodies", "stickers", "long-sleeves", "work-tees")
-        existing = {(entry["mode"], entry["category"]) for entry in config}
-        added = 0
-        for offset in range(len(rotation)):
-            category = rotation[(day + offset) % len(rotation)]
-            if ("public", category) not in existing:
-                config.append({"mode": "public", "category": category})
-                existing.add(("public", category))
-                added += 1
-                if added == 2:
-                    break
+        day = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+        batch = os.getenv("GITHUB_RUN_ID", "local") if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "daily"
+        api = Printify()
+        api.verify_api_shop()
+        existing_products = list(api.products())
+        used = [p.get("title", "").split(" | ")[0].upper() for p in existing_products if "public" in (p.get("tags") or []) and not any(t.startswith(f"merch:{day}-public-") and f"-{batch}-" in t for t in (p.get("tags") or []))]
+        # Reuse provider, template and color configuration for public categories only.
+        raw = os.getenv("MERCH_GEAR_CONFIG", "").strip()
+        config = {e["category"]: e for e in json.loads(raw or "[]") if e.get("mode") == "public"}
         failures = []
-        with TemporaryDirectory() as tmp:
-            for entry in config:
-                mode,category=entry["mode"],entry["category"]
-                if mode not in {"pfg","public","cargo"} or category not in GEAR:
-                    raise ValueError("Unknown audience or category")
-                args=["--submit","--mode",mode,"--category",category]
-                for key in ("template","provider","blueprint","position"):
-                    if key in entry:
-                        args.extend(["--"+key,str(entry[key])])
-                if entry.get("colors"):
-                    args.extend(["--colors",*entry["colors"]])
-                if mode=="pfg":
-                    logo=Path(tmp)/"pfg_logo.png"
-                    logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"],validate=True))
-                    args.extend(["--logo",str(logo)])
-                try:
-                    run("generate_merch.py",args)
-                except subprocess.CalledProcessError as exc:
-                    failures.append(f"{mode}/{category}")
-                    print(f"::warning::Skipped {mode}/{category} due to generator error (exit {exc.returncode})", file=sys.stderr)
+        concepts = plan(day, batch, current(day), used)
+        for i, concept in enumerate(concepts):
+            category = concept["category"]
+            entry = config.get(category, {})
+            args = ["--submit", "--mode", "public", "--category", category,
+                    "--date", str(day), "--custom-slogan", concept["phrase"],
+                    "--linehaul-symbol", concept["symbol"], "--linehaul-layout", str(concept["layout"]),
+                    "--design-slot", f"{batch}-{i:02d}"]
+            for key in ("template", "provider", "blueprint", "position"):
+                if key in entry:
+                    args.extend(["--"+key, str(entry[key])])
+            if entry.get("colors"):
+                args.extend(["--colors", *entry["colors"]])
+            try:
+                run("generate_merch.py", args)
+            except subprocess.CalledProcessError:
+                failures.append(f"{category}: {concept['phrase']}")
+                print(f"::warning::Draft failed: {failures[-1]}", file=sys.stderr)
+        print(f"Linehaul batch: {len(concepts)-len(failures)}/{len(concepts)} submissions or existing drafts returned")
         if failures:
-            print("::warning::Draft batch incomplete: " + ", ".join(failures), file=sys.stderr)
-        if len(failures) == len(config):
-            run("sync_catalog.py",[])
-            raise RuntimeError("Every draft generator failed")
+            run("sync_catalog.py", [])
+            raise RuntimeError("Incomplete draft batch: " + "; ".join(failures))
     run("sync_catalog.py",[])
 
 
