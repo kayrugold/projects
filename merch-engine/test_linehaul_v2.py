@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
 from linehaul_library import MANIFEST, load_library, read_manifest
-from linehaul_plan import PROFILES, TARGETS, candidate_sets, mode_targets, seasonal
+from linehaul_plan import PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, ranked, seasonal
 from linehaul_print import position_rank, print_area
 from linehaul_proof import garment_proof
 from linehaul_render import garment_contrast, render, validate_art
@@ -74,10 +74,33 @@ class ArtworkTests(unittest.TestCase):
         _, rows = mask.getprojection()
         self.assertEqual(sum(value and not previous for value, previous in zip(rows, [0, *rows])), 2)
 
-    def test_embroidery_uses_only_two_solid_colors(self):
-        ink, _ = render(NATIVE, PROFILES["hats"])
-        full_colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
-        self.assertEqual(len(full_colors), 2)
+    def test_small_placements_default_to_lettering_and_allow_embroidery_variants(self):
+        for category, layout, color_count in (
+            ("hats", "clean-lettering", 1),
+            ("hats", "compact-emblem", 2),
+            ("beanies", "compact-stripes", 2),
+            ("pocket-tees", "compact-stripes", 1),
+        ):
+            with self.subTest(category=category, layout=layout):
+                ink, _ = render({**NATIVE, "layout": layout}, PROFILES[category])
+                full_colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
+                self.assertEqual(len(full_colors), color_count)
+
+    def test_batch_reserves_accents_for_a_minority_of_small_placements(self):
+        candidates = candidate_sets(DAY, "test-assortment", [])
+        for category, expected in (
+            ("hats", ["clean-lettering", "clean-lettering", "compact-emblem"]),
+            ("beanies", ["clean-lettering", None]),
+            ("pocket-tees", ["clean-lettering", "clean-lettering"]),
+        ):
+            selected = []
+            for layout in expected:
+                result = ranked(candidates, category, {"native": 8}, seasonal(DAY), counts_for(selected), set())[0]
+                if layout is None:
+                    self.assertIn(result["layout"], {"compact-emblem", "compact-stripes"})
+                else:
+                    self.assertEqual(result["layout"], layout)
+                selected.append({**result, "category": category})
 
     def test_premium_keeps_pixels_and_hybrid_places_text_outside_art(self):
         source = sample()

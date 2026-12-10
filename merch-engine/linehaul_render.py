@@ -132,17 +132,31 @@ def native(design, profile):
                                                                  len(" ".join(tokens[i:]))))
             words = [" ".join(tokens[:split]), " ".join(tokens[split:])]
     line = max(6, round(width * .014))
-    if profile["placement"] in {"embroidery", "pocket-safe"}:
-        # Flat colors, large characters and strong strokes keep the stitching simple.
-        title_lines(draw, words, width, height * (.51 if len(words) == 1 else .36), height * .31,
-                    "industrial", light, .90, min(.19, height * .38 / width))
-        draw.line((width * .24, height * .88, width * .76, height * .88), fill=accent, width=line * 2)
+    if profile["placement"] == "pocket-safe":
+        title_lines(draw, words, width, height * (.5 if len(words) == 1 else .31), height * .37,
+                    "industrial", light, .94, height * .46 / width)
+    elif profile["placement"] == "embroidery":
+        # Short, bold lettering works on the small embroidery field.
+        ornament = layout in {"compact-emblem", "compact-stripes"}
+        title_lines(draw, words, width, height * (.44 if ornament else .5) - (len(words) - 1) * height * .17,
+                    height * .34, "industrial", light, .90, height * .40 / width)
+        if layout == "compact-emblem":
+            x, y = width * .50, height * .81
+            radius = height * .088
+            draw.polygon(((x, y - radius), (x + radius, y), (x, y + radius), (x - radius, y)), fill=accent)
+        elif layout == "compact-stripes":
+            y = height * .80
+            for x in (width * .38, width * .52):
+                draw.polygon(((x + line, y), (x + width * .10, y),
+                              (x + width * .10 - line, y + line * 2), (x, y + line * 2)), fill=accent)
     elif layout == "highway-shield":
         points = [(width*x, height*y) for x, y in
                   ((.12,.16),(.28,.12),(.50,.17),(.72,.12),(.88,.16),(.86,.67),(.72,.84),(.5,.91),(.28,.84),(.14,.67))]
         draw.polygon(points, fill=INK if profile["placement"] == "sticker" else None, outline=light, width=line)
-        draw.line((width * .28, height * .70, width * .72, height * .70), fill=accent, width=line)
-        title_lines(draw, words, width, height * .37, height * .19, face, light, .67, .145)
+        if profile["placement"] == "sticker":
+            draw.line((width * .28, height * .70, width * .72, height * .70), fill=accent, width=line)
+        top = .37 if profile["placement"] == "sticker" else .50 - (len(words) - 1) * .095
+        title_lines(draw, words, width, height * top, height * .19, face, light, .67, .145)
     elif layout == "round-stamp":
         diameter = min(width, height) * .84
         x, y = (width - diameter) / 2, (height - diameter) / 2
@@ -158,14 +172,16 @@ def native(design, profile):
             radius = width * .06
             draw.polygon([(center[0], center[1] - radius), (center[0] + radius, center[1]),
                           (center[0], center[1] + radius), (center[0] - radius, center[1])], fill=light)
-        draw.line((width * .34, height * .70, width * .66, height * .70), fill=accent, width=line)
+        if profile["placement"] == "sticker":
+            draw.line((width * .34, height * .70, width * .66, height * .70), fill=accent, width=line)
     else:
         foreground = INK if profile["placement"] == "sticker" else light
         title_lines(draw, words, width, height * .39, height * .20, face, foreground, .85, .16)
-        y = height * .76
-        for index in range(3):
-            x = width * (.24 + .18 * index)
-            draw.polygon(((x,y),(x+width*.13,y),(x+width*.115,y+line),(x-width*.015,y+line)), fill=accent)
+        if layout == "road-stripes" or profile["placement"] == "sticker":
+            y = height * .76
+            for index in range(3):
+                x = width * (.24 + .18 * index)
+                draw.polygon(((x,y),(x+width*.13,y),(x+width*.115,y+line),(x-width*.015,y+line)), fill=accent)
         if layout == "industrial-stack":
             distress(image, design["slogan"])
     return trimmed(image)

@@ -39,16 +39,20 @@ EXTRA = {
         ("mountain", "GRADES AND GEARS / WESTBOUND"), ("mountain", "LOW GEAR / HIGH COUNTRY"),
         ("workwear", "CLOCK IN / PULL OUT"), ("workwear", "MILES ON THE CLOCK"),
         ("humor", "ASK ME ABOUT / MY DETENTION PAY"), ("humor", "BACK IN FIVE / AIRING UP"),
+        ("diesel", "DIESEL / AT DAWN"), ("night", "LAST LOAD"), ("cb", "STAY ON 19"),
+        ("trucking", "YARD CREW"), ("workwear", "DOCK CREW"),
     ],
     "winter": [
         ("mountain", "CHAIN LAW / HIGH COUNTRY"), ("reefer", "FROST OUTSIDE / FREIGHT INSIDE"),
         ("doubles", "TWO BOXES / BELOW ZERO"), ("cb", "CHAIN CHECK / CHANNEL 19"),
         ("workwear", "COLD SHIFT / ROAD CREW"), ("night", "BLACK ICE / BLUE HOUR"),
+        ("reefer", "COLD HAUL"), ("mountain", "CHAIN CREW"), ("winter", "ICE MILES"),
     ],
     "christmas": [
         ("highway", "CHRISTMAS EVE / WESTBOUND"), ("reefer", "KEEP THE EGGNOG COLD"),
         ("doubles", "TWO TRAILERS / FULL OF CHEER"), ("cb", "SANTA COPIES / CLEAR TO ROLL"),
         ("mountain", "CHRISTMAS PASS / CHAIN CREW"), ("workwear", "HOLIDAY DOCK / NIGHT SHIFT"),
+        ("christmas", "YULE HAUL"), ("christmas", "SLEIGH OPS"),
     ],
     "spring": [("trucking", "SPRING MILES / HEAVY IRON"), ("highway", "THAWED ROADS / OPEN LANES"),
                ("workwear", "APRIL RAIN / STEEL TOES"), ("mountain", "SNOWMELT / UP THE GRADE")],
@@ -161,20 +165,31 @@ def compatibles(design, category):
                 all(len(line) <= limit for line in design["slogan"].split(" / ")))
     if profile["placement"] == "pocket-safe":
         words = design["slogan"].split(" / ")
-        return design["mode"] == "native" and len(words) <= 2 and all(len(line) <= 11 for line in words)
+        return (design["mode"] == "native" and len(words) <= 2 and
+                all(len(line) <= 10 for line in words) and sum(map(len, words)) <= 17)
     if art := design.get("artwork"):
         return category in art["products"]
     return True
 
 
 def ranked(candidates, category, modes, themes, counts, excluded):
-    return sorted(
+    options = sorted(
         (item for item in candidates if item["theme"] in themes and modes[item["mode"]] > 0
          and design_key(item) not in excluded and compatibles(item, category)),
         key=lambda item: (-(modes[item["mode"]] - counts["mode"][item["mode"]] > 0),
                           -(themes[item["theme"]] - counts["theme"][item["theme"]] > 0),
                           counts["layout"][item["layout"]],
                           counts["palette"][item["palette"]]))
+    if PROFILES[category]["placement"] not in {"embroidery", "pocket-safe"}:
+        return options
+    slot = counts["category"][category]
+    layout = "clean-lettering"
+    if category == "hats" and slot == 2:
+        layout = "compact-emblem"
+    elif category == "beanies" and slot == 1 and candidates:
+        # The shuffled candidate order gives repeatable variation for the same batch.
+        layout = ("compact-emblem", "compact-stripes")[int(digest(candidates[0]["slogan"])[0], 16) % 2]
+    return [dict(item, layout=layout) for item in options]
 
 
 def counts_for(designs):
