@@ -1397,159 +1397,51 @@ export default function App() {
         </div>
       )}
 
-      <header className="studio-topbar" aria-label="Studio header">
-        <div className="studio-topbar-inner">
-          <div className="studio-topbar-left">
-            <button
-              type="button"
-              className="studio-button studio-mobile-toggle studio-topbar-menu"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="studio-navigation"
-              onClick={() => {
-                if (isSfxOn) audio.playClick();
-                setMobileMenuOpen(!mobileMenuOpen);
-              }}
-            >
-              {mobileMenuOpen ? <X size={15} /> : <Menu size={15} />}
-              <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (isSfxOn) audio.playClick();
-                setSiteMode('studio');
-                setActiveProject(null);
-                handleTabChange('field-desk');
-              }}
-              className="studio-topbar-brand terminal-glow"
-            >
-              <span className="studio-topbar-dot" aria-hidden="true" />
-              <h1 className="studio-topbar-title">Andy&apos;s Dev Studio</h1>
-              <span className="studio-topbar-sub">· &ldquo;Forged in code, tested on the road.&rdquo;</span>
-            </button>
-          </div>
-          <div className="studio-topbar-ctas">
-            <a
-              href="https://the-daily-absurd.pages.dev/"
-              className="linehaul-header-cta daily-absurd-header-cta"
-              onClick={() => { if (isSfxOn) audio.playClick(); }}
-              aria-label="Read The Daily Absurd satirical newspaper"
-            >
-              <span className="linehaul-header-cta-icon" aria-hidden="true">
-                <Newspaper className="w-4 h-4" />
-              </span>
-              <span className="linehaul-header-cta-copy">
-                <span className="linehaul-header-cta-kicker">Daily Satire · 5 AM</span>
-                <span className="linehaul-header-cta-title">The Daily Absurd</span>
-              </span>
-              <span className="linehaul-header-cta-arrow">
-                <span>Read</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-            <a
-              href="/trucking-shirts/"
-              className="linehaul-header-cta"
-              onClick={() => { if (isSfxOn) audio.playClick(); }}
-              aria-label="Shop Linehaul & Trucking Gear"
-            >
-              <span className="linehaul-header-cta-icon" aria-hidden="true">
-                <Truck className="w-4 h-4" />
-              </span>
-              <span className="linehaul-header-cta-copy">
-                <span className="linehaul-header-cta-kicker">Official Merch Shop</span>
-                <span className="linehaul-header-cta-title">Linehaul &amp; Trucking Gear</span>
-              </span>
-              <span className="linehaul-header-cta-arrow">
-                <span>Shop</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {mobileMenuOpen && (
-        <div
-          className="studio-drawer-backdrop"
-          aria-hidden="true"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
-
-      <div className="studio-shell max-w-6xl mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="studio-shell max-w-6xl mx-auto px-4 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
 
         {/* Sidebar / Navigation */}
-        <aside className="studio-sidebar lg:col-span-3 space-y-6">
-          <div className="studio-sidebar-status text-xs text-zinc-500 space-y-1.5">
-            <div className="flex items-center space-x-1.5 font-mono">
-              <span>Version:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  if (isSfxOn) audio.playClick();
-                  setSiteMode('studio');
-                  setActiveProject(null);
-                  handleTabChange('version');
-                }}
-                className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer tracking-wider hover:underline"
-                title="View System Version & Git Commits Manifest"
-              >
-                {CURRENT_STUDIO_VERSION}
-              </button>
+        <aside className="studio-sidebar lg:col-span-3 space-y-8">
+          <div className="space-y-2">
+            <h1 className="text-xl font-bold text-emerald-400 terminal-glow">Andy's Dev Studio</h1>
+            <div className="text-xs text-zinc-500 space-y-1">
+              <div className="flex items-center space-x-1.5 font-mono">
+                <span>Version:</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isSfxOn) audio.playClick();
+                    setSiteMode('studio');
+                    setActiveProject(null);
+                    handleTabChange('version');
+                  }}
+                  className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer tracking-wider hover:underline"
+                  title="View System Version & Git Commits Manifest"
+                >
+                  {CURRENT_STUDIO_VERSION}
+                </button>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span>System:</span>
+                <span className="text-emerald-500 flex items-center">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
+                  Online
+                </span>
+              </div>
+              {isInstallable && (
+                <button
+                  onClick={handleInstallClick}
+                  className="mt-4 w-full py-2 px-3 bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 rounded hover:bg-emerald-500/30 transition-colors flex items-center justify-center space-x-2 font-bold tracking-wider"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>INSTALL SYSTEM</span>
+                </button>
+              )}
             </div>
-            <div className="flex items-center space-x-2">
-              <span>System:</span>
-              <span className="text-emerald-500 flex items-center">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
-                Online
-              </span>
-            </div>
-            {isInstallable && (
-              <button
-                onClick={handleInstallClick}
-                className="mt-3 w-full py-2 px-3 bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 rounded hover:bg-emerald-500/30 transition-colors flex items-center justify-center space-x-2 font-bold tracking-wider"
-              >
-                <Download className="w-4 h-4" />
-                <span>INSTALL SYSTEM</span>
-              </button>
-            )}
+            <p className="text-sm text-zinc-400 italic mt-4">"Forged in code, tested on the road."</p>
           </div>
 
-          <div
-            id="studio-navigation"
-            className={`studio-navigation ${mobileMenuOpen ? 'is-open' : ''}`}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape' && mobileMenuOpen) {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                return;
-              }
-              if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-              const target = e.target as HTMLElement | null;
-              if (target && target.tagName === 'INPUT') return;
-              const items = Array.from(e.currentTarget.querySelectorAll('nav button')) as HTMLButtonElement[];
-              if (!items.length) return;
-              e.preventDefault();
-              const idx = items.indexOf(document.activeElement as HTMLButtonElement);
-              const next = e.key === 'ArrowDown'
-                ? (idx < 0 ? 0 : (idx + 1) % items.length)
-                : (idx <= 0 ? items.length - 1 : idx - 1);
-              items[next].focus();
-              if (isSfxOn) audio.playClick();
-            }}
-          >
-            <div className="studio-drawer-header">
-              <span>~/STUDIO-NAV · ↑↓ ENTER</span>
-              <button
-                type="button"
-                className="studio-drawer-close"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation drawer"
-              >
-                <X size={15} />
-              </button>
-            </div>
+          <div className="studio-sidebar-controls"><button className="studio-button studio-mobile-toggle" aria-expanded={mobileMenuOpen} aria-controls="studio-navigation" onClick={() => { if (isSfxOn) audio.playClick(); setMobileMenuOpen(!mobileMenuOpen); }}>{mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}{mobileMenuOpen ? 'Close menu' : 'Explore the studio'}</button></div>
+          <div id="studio-navigation" className={`studio-navigation ${mobileMenuOpen ? 'is-open' : ''}`}>
           {/* Search */}
           <div className="relative">
             <div className="relative">
@@ -1599,7 +1491,9 @@ export default function App() {
             <NavItem icon={Shield} label="The Guild Hall" onClick={() => handleTabChange('guild-hall')} active={activeTab === 'guild-hall'} />
             <NavItem icon={Users} label="The Rookery" onClick={() => handleTabChange('rookery')} active={activeTab === 'rookery'} />
             <NavItem icon={GitCommit} label="The Manifest" onClick={() => handleTabChange('version')} active={activeTab === 'version'} />
-          </nav>
+            <a href="/trucking-shirts/" className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg border border-zinc-800 hover:border-emerald-500/30 hover:bg-zinc-900 text-zinc-400 hover:text-emerald-300 transition-all duration-300 group" onClick={() => { if (isSfxOn) audio.playClick(); }}><Truck className="w-5 h-5 text-zinc-500 group-hover:text-emerald-400" aria-hidden="true" /><span className="font-medium tracking-wide">Linehaul Outfitters<span className="studio-nav-subtitle">Workwear &amp; road gear</span></span></a>
+             <a href="https://the-daily-absurd.pages.dev/" className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg border border-zinc-800 hover:border-emerald-500/30 hover:bg-zinc-900 text-zinc-400 hover:text-emerald-300 transition-all duration-300 group" onClick={() => { if (isSfxOn) audio.playClick(); }}><Newspaper className="w-5 h-5 text-zinc-500 group-hover:text-emerald-400" aria-hidden="true" /><span className="font-medium tracking-wide">The Daily Absurd<span className="studio-nav-subtitle">Daily satire publication</span></span></a>
+           </nav>
 
           <button
             onClick={() => {
