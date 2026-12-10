@@ -129,7 +129,10 @@ def candidate_sets(day, batch, library):
                              else rng.choice(("heritage", "reflective")))
         design["font"] = rng.choice(("condensed", "industrial", "mono"))
         if design["mode"] == "native":
-            options = ("industrial-stack", "highway-shield", "round-stamp", "road-stripes")
+            design["font"] = rng.choice(("condensed", "industrial"))
+            options = ("industrial-stack", "road-stripes")
+            if " / " in design["slogan"]:
+                options = (*options, "highway-shield", "round-stamp")
         elif design["mode"] == "hybrid":
             options = (("hybrid-stack", "hybrid-arch") if len(normalize(design["slogan"])) <= 20
                        else ("hybrid-stack",))

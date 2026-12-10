@@ -86,9 +86,9 @@ def title_lines(draw, words, width, y, step, face, color, limit=.81, max_size=.1
         draw.text((width / 2, y + index * step), word, font=print_font, fill=color, anchor="mm")
 
 
-def arc_text(image, text, face, color, center, radius, max_size):
+def arc_text(image, text, face, color, center, radius, max_size, span=1.3):
     draw = ImageDraw.Draw(image)
-    typeface = fitted(draw, text, face, radius * 1.3, max_size)
+    typeface = fitted(draw, text, face, radius * span, max_size)
     lengths = [typeface.getlength(glyph) for glyph in text]
     offset = -sum(lengths) / 2
     for glyph, length in zip(text, lengths):
@@ -136,16 +136,17 @@ def native(design, profile):
                   ((.12,.16),(.28,.12),(.50,.17),(.72,.12),(.88,.16),(.86,.67),(.72,.84),(.5,.91),(.28,.84),(.14,.67))]
         draw.polygon(points, fill=INK if profile["placement"] == "sticker" else None, outline=light, width=line)
         draw.line((width * .28, height * .70, width * .72, height * .70), fill=accent, width=line)
-        title_lines(draw, words, width, height * .38, height * .17, face, light, .65)
+        title_lines(draw, words, width, height * .37, height * .19, face, light, .67, .145)
     elif layout == "round-stamp":
         diameter = min(width, height) * .84
         x, y = (width - diameter) / 2, (height - diameter) / 2
         draw.ellipse((x, y, x + diameter, y + diameter),
                      fill=INK if profile["placement"] == "sticker" else None, outline=accent, width=line)
         header, *body = words
-        arc_text(image, header, face, accent, (width / 2, y + diameter * .62), diameter * .44, round(width * .10))
+        arc_text(image, header, face, accent, (width / 2, y + diameter * .62),
+                 diameter * .44, round(width * .14), span=1.65)
         if body:
-            title_lines(draw, body, width, height * .54, height * .13, face, light, .65)
+            title_lines(draw, body, width, height * .56, height * .13, face, light, .67, .145)
         else:
             center = (width / 2, height * .54)
             radius = width * .06
@@ -153,7 +154,8 @@ def native(design, profile):
                           (center[0], center[1] + radius), (center[0] - radius, center[1])], fill=light)
         draw.line((width * .34, height * .70, width * .66, height * .70), fill=accent, width=line)
     else:
-        title_lines(draw, words, width, height * .39, height * .20, face, light, .85, .16)
+        foreground = INK if profile["placement"] == "sticker" else light
+        title_lines(draw, words, width, height * .39, height * .20, face, foreground, .85, .16)
         y = height * .76
         for index in range(3):
             x = width * (.24 + .18 * index)

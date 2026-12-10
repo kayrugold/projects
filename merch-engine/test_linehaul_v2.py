@@ -135,6 +135,13 @@ class BatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "solid color panel"):
             print_area("work-tees", NATIVE, ink, ink.width, example_catalog("work-tees"), {})
 
+    def test_native_sticker_is_readable_against_white(self):
+        ink, width = render(NATIVE, PROFILES["stickers"])
+        white_contrast = garment_contrast(ink, "#f6f3ed")
+        self.assertGreater(white_contrast, 4)
+        placement = print_area("stickers", NATIVE, ink, width, example_catalog("stickers"), {"white": white_contrast})
+        self.assertTrue(placement["variants"])
+
     def test_pocket_proof_places_ink_on_wearers_left_and_preserves_scale(self):
         ink = Image.new("RGBA", (100, 45), "#fff000")
         placeholder = {"position": "pocket", "width": 900, "height": 900}
