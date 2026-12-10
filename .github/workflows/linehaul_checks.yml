@@ -1,0 +1,21 @@
+name: Linehaul generator tests
+on:
+  pull_request:
+    paths:
+      - merch-engine/**
+      - public/merch/*.ttf
+      - .github/workflows/linehaul_checks.yml
+      - .github/workflows/daily_merch.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-and-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r merch-engine/requirements.txt
+      - run: python -m unittest discover -s merch-engine -p 'test_linehaul*.py' -v

@@ -2,6 +2,8 @@ import os
 from html import unescape
 import re
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 APPROVAL_PREFIX = "linehaul:"
 BASE = "https://api.printify.com/v1"
@@ -13,6 +15,9 @@ class Printify:
         if not self.shop.isdigit():
             raise ValueError("PRINTIFY_SHOP_ID must be numeric")
         self.session = requests.Session()
+        retries = Retry(total=3, backoff_factor=.5, allowed_methods={"GET"},
+                        status_forcelist=(429, 500, 502, 503, 504), raise_on_status=False)
+        self.session.mount("https://", HTTPAdapter(max_retries=retries))
         self.session.headers.update(Authorization="Bearer " + os.environ["PRINTIFY_TOKEN"])
 
     def request(self, method, path, **kwargs):

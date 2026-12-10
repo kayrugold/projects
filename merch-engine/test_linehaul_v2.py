@@ -1,0 +1,166 @@
+from copy import deepcopy
+from datetime import date
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock
+
+from PIL import Image, ImageDraw
+from requests import Timeout
+
+from linehaul_library import MANIFEST, load_library, read_manifest
+from linehaul_plan import PROFILES, TARGETS, candidate_sets, mode_targets, seasonal
+from linehaul_print import position_rank, print_area
+from linehaul_render import garment_contrast, render, validate_art
+from linehaul_run import draft_batch, example_catalog, submit, work_history
+
+DAY = date(2026, 12, 10)
+NATIVE = {"mode": "native", "slogan": "COLD CHAIN / NIGHT SHIFT", "palette": "heritage",
+          "font": "industrial", "layout": "industrial-stack"}
+HYBRID = {**NATIVE, "mode": "hybrid", "layout": "hybrid-stack"}
+
+
+def sample():
+    image = Image.new("RGBA", (1100, 1000))
+    ImageDraw.Draw(image).ellipse((50, 60, 1050, 950), fill="#f4cb88")
+    return image
+
+
+def entry(art_id=24):
+    return {"id": art_id, "filename": f"{art_id:02d}_test.png", "theme": "Winter Trucking",
+            "subject": "Semi truck in snow on a mountain", "asset_type": "Reusable Artwork-Only",
+            "has_permanent_lettering": False, "lettering_text": None,
+            "recommended_products": ["Heavyweight T-Shirts"], "suitable_garment_colors": ["Black"]}
+
+
+def manifest(root, entries):
+    path = root / MANIFEST
+    path.write_text(json.dumps({"brand": "Linehaul Outfitters", "assets": entries, "total_assets": len(entries)}))
+    return path
+
+
+class ArtworkTests(unittest.TestCase):
+    def test_validates_duplicates_paths_and_missing_artwork_24(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest(root, [entry()])
+            self.assertIn("Artwork 24: missing", load_library(root)[1][0])
+            bad = {**entry(), "filename": "../24_test.png"}
+            for values in ([entry(), entry()], [bad], [{**entry(), "lettering_text": "LINEHAUL"}]):
+                with self.assertRaises(ValueError):
+                    read_manifest(manifest(root, values))
+
+    def test_rejects_rectangular_panels(self):
+        artwork = Image.new("RGBA", (100, 100))
+        ImageDraw.Draw(artwork).rectangle((8, 8, 95, 92), fill="black")
+        with self.assertRaisesRegex(ValueError, "rectangular"):
+            validate_art(artwork)
+
+    def test_native_is_transparent_and_contrasts_against_dark_garment(self):
+        ink, width = render(NATIVE, PROFILES["work-tees"])
+        self.assertEqual(width, ink.width)
+        self.assertGreater(garment_contrast(ink, "#131920"), 5)
+        self.assertLess(garment_contrast(ink, "#faf5ed"), 2)
+        self.assertEqual(ink.getpixel((0, 0))[3], 0)
+
+    def test_embroidery_uses_only_two_solid_colors(self):
+        ink, _ = render(NATIVE, PROFILES["hats"])
+        full_colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
+        self.assertEqual(len(full_colors), 2)
+
+    def test_premium_keeps_pixels_and_hybrid_places_text_outside_art(self):
+        source = sample()
+        art, available = render({**HYBRID, "mode": "premium"}, PROFILES["work-tees"], source)
+        self.assertEqual(art.tobytes(), source.crop(source.getbbox()).tobytes())
+        self.assertEqual(available, art.width)
+        hybrid, available = render(HYBRID, PROFILES["work-tees"], source)
+        self.assertGreater(hybrid.height, art.height)
+        pixels = hybrid.getdata()
+        art_color = art.getpixel((art.width//2, art.height//2))
+        ends = [index//hybrid.width for index, pixel in enumerate(pixels) if pixel == art_color]
+        lettering = [index//hybrid.width for index, pixel in enumerate(pixels) if pixel == (246, 228, 191, 255)]
+        self.assertTrue(ends and lettering)
+        self.assertLess(max(ends), min(lettering))
+        self.assertLessEqual(available, hybrid.width)
+
+    def test_manifest_lettering_always_excludes_hybrid(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "masters").mkdir()
+            artwork = {**entry(1), "has_permanent_lettering": True, "lettering_text": "LINEHAUL"}
+            manifest(root, [artwork])
+            sample().save(root / "masters" / artwork["filename"])
+            library, warnings = load_library(root)
+            self.assertFalse(warnings)
+            candidates = candidate_sets(DAY, "test", library)
+            self.assertEqual([row["mode"] for row in candidates if "artwork" in row], ["premium"])
+
+
+class BatchTests(unittest.TestCase):
+    def test_seasonal_window_and_custom_proportions(self):
+        self.assertEqual(seasonal(DAY), {"everyday": 9, "winter": 8, "christmas": 8})
+        self.assertIn("christmas", seasonal(date(2026, 11, 28)))
+        self.assertNotIn("christmas", seasonal(date(2026, 12, 26)))
+        self.assertEqual(sum(mode_targets({"native": 30, "hybrid": 50, "premium": 20}).values()), 25)
+
+    def test_placement_resolution_pocket_and_embroidery(self):
+        self.assertEqual(position_rank("pocket-tees", {"position": "front"}, None), 0)
+        self.assertGreater(position_rank("pocket-tees", {"position": "back"}, None), 0)
+        self.assertEqual(position_rank("hats", {"position": "front", "decoration_method": "dtf"}, None), 0)
+        catalog = example_catalog("work-tees")
+        ink = sample()
+        with self.assertRaisesRegex(ValueError, "resolution"):
+            print_area("work-tees", NATIVE, ink, 80, catalog, {"black": 3, "navy": 3, "charcoal": 3, "white": 3, "natural": 3})
+        result = print_area("work-tees", NATIVE, ink, 1500, catalog,
+                             {"black": 3, "navy": 1, "charcoal": 1, "white": 1, "natural": 1})
+        layer = result["print_areas"][0]["placeholders"][0]["images"][0]
+        self.assertLessEqual(layer["scale"] * 3600, 1500)
+        self.assertEqual(len(result["variants"]), 1)
+
+    def test_duplicate_history_and_timeout_reconcile(self):
+        with TemporaryDirectory() as temp:
+            ink = Path(temp) / "image.png"
+            sample().save(ink)
+            tags = ["public", "work-tees", "merch:lh2-slot", "lh-key:unique", "lh-pixels:print", "lh-slogan:phrase"]
+            record = {"title": "Test", "description": "Workwear", "art": str(ink), "tags": tags,
+                      "placement": {"print_areas": [{"placeholders": [{"images": [{}]}]}]}}
+            existing = {"id": "product1", "tags": tags}
+            api = Mock()
+            api.upload.return_value = "image1"
+            api.shop_request.side_effect = Timeout()
+            api.products.return_value = [existing]
+            self.assertEqual(submit(api, record, None), "product1")
+            self.assertEqual(submit(api, record, existing), "product1")
+            self.assertEqual(api.shop_request.call_count, 1)
+            self.assertFalse(api.shop_request.call_args.kwargs["json"]["visible"])
+            self.assertEqual(work_history([existing], "another")[1], {"unique", "print", "phrase"})
+
+    def test_complete_dry_run_uses_all_three_modes_and_unique_art(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "masters").mkdir()
+            entries = []
+            for index in range(1, 22):
+                theme = ("Everyday Trucking", "Winter Trucking", "Christmas Trucking")[(index-1)//7]
+                artwork = {**entry(index), "theme": theme,
+                           "subject": "Classic semi truck driving a highway with snow and a Christmas wreath",
+                           "recommended_products": ["Heavyweight T-Shirts", "Long-Sleeve Tees", "Hoodies",
+                                                    "Pocket-Print Tees", "Stickers"]}
+                entries.append(artwork)
+                image = Image.new("RGBA", (1800, 1660))
+                ImageDraw.Draw(image).ellipse((32+index, 50, 1770, 1585), fill=(240, 190+index, 134))
+                image.save(root / "masters" / artwork["filename"])
+            manifest(root, entries)
+            report, results = draft_batch(DAY, "test", root / "run", root)
+            self.assertEqual(report["rendered"], 25)
+            self.assertEqual(report["actual"]["category"], TARGETS)
+            self.assertEqual(set(report["actual"]["mode"]), {"native", "hybrid", "premium"})
+            self.assertEqual(len({item["final_sha256"] for item in results}), 25)
+            ids = [item["artwork_id"] for item in results if item["artwork_id"]]
+            self.assertEqual(len(set(ids)), len(ids))
+            self.assertTrue((root / "run" / "contact-sheet.jpg").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
