@@ -130,6 +130,184 @@
       ]
     },
     {
+      "id": "6b1b41cb3b55352f9506ed05",
+      "title": "STAY ON 19 | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-10-assortment-variety-beanies-2",
+        "lh-key:0c2c9c5f21f2b476055f8129",
+        "lh-pixels:68b69c47f17bbc3449cd637c",
+        "lh-style:native/compact-stripes/industrial/reflective",
+        "lh-slogan:0c2c9c5f21f2b476055f8129",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116425/109382/stay-on-19-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116425/109401/stay-on-19-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116425/109988/stay-on-19-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116425/109990/stay-on-19-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116417/109382/stay-on-19-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116417/109401/stay-on-19-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116417/109988/stay-on-19-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41cb3b55352f9506ed05/116417/109990/stay-on-19-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "31809451239571635671"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "11972571818481242390"
+        }
+      ]
+    },
+    {
+      "id": "6b1b41ca97bd0e1dd80fc994",
+      "title": "YULE HAUL | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-10-assortment-variety-beanies-1",
+        "lh-key:14e98c43b9f09b77e55fc343",
+        "lh-pixels:d24d313401df88f496d79714",
+        "lh-style:native/clean-lettering/industrial/christmas",
+        "lh-slogan:14e98c43b9f09b77e55fc343",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116425/109382/yule-haul-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116425/109401/yule-haul-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116425/109988/yule-haul-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116425/109990/yule-haul-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116417/109382/yule-haul-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116417/109401/yule-haul-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116417/109988/yule-haul-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41ca97bd0e1dd80fc994/116417/109990/yule-haul-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "17650778286560300782"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "13843746125454824837"
+        }
+      ]
+    },
+    {
       "id": "6b1b41c9641b94df8402d145",
       "title": "SHOP CREW | Richardson 112 Trucker Cap",
       "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
@@ -234,6 +412,408 @@
           "price": 3299,
           "title": "One size / Black",
           "sku": "16093728429365982233"
+        }
+      ]
+    },
+    {
+      "id": "6b1b41c684df1a2ddc0ff011",
+      "title": "LINEHAUL FREIGHT CO. | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-assortment-variety-hats-1",
+        "lh-key:7001e72493ebcfa81272d54e",
+        "lh-pixels:80f02cbb836e3a4aee25e338",
+        "lh-style:native/cap-crest/industrial/heritage",
+        "lh-slogan:7001e72493ebcfa81272d54e",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41c684df1a2ddc0ff011/118722/110130/linehaul-freight-co-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41c684df1a2ddc0ff011/118722/109459/linehaul-freight-co-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41c684df1a2ddc0ff011/118722/110115/linehaul-freight-co-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41c684df1a2ddc0ff011/118722/110118/linehaul-freight-co-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "29040508555573980023"
+        }
+      ]
+    },
+    {
+      "id": "6b1b312b53a560b56e0d727b",
+      "title": "HOLIDAY DOCK NIGHT SHIFT | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-10-garment-fit-work-tees-8",
+        "lh-key:7b2e98962fa2ddd3ff77b321",
+        "lh-pixels:264cd5df0c85d78e4be7c690",
+        "lh-style:native/highway-shield/industrial/christmas",
+        "lh-slogan:7b2e98962fa2ddd3ff77b321",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/12124/102005/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/12124/102006/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/12124/102001/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/12124/127735/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11872/102005/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11872/102006/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11872/102001/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11872/127735/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11986/102005/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11986/102006/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11986/102001/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11986/127735/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b312b53a560b56e0d727b/11986/101998/holiday-dock-night-shift-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "10565384506520057691"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "17644214650565987601"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "44710894111625923518"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "30654686792357066576"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "21040378872144689586"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "14322709956963634288"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "94823059567794281218"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "27714376676032963184"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "10415137771687722413"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "21942078496717291455"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "21607541296901381510"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "29481589965962768520"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "75762628148308759736"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "33900714737175493365"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "56617006451966423140"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "23251358770654564058"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "22577149834320028915"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "33741717895124182543"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "77835990123566685273"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "22876114252338040756"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "25479587962969985784"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "19045586802619027305"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "23968722837607881499"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "29135471184519744063"
         }
       ]
     },
