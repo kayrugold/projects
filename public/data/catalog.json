@@ -894,6 +894,230 @@
       ]
     },
     {
+      "id": "6b1c055f1b2e422da1023835",
+      "title": "LINEHAUL MIDNIGHT DISPATCH | Long-Sleeve Work Tee",
+      "description": "Long sleeves for cool dispatch hours and layering between stops.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:lh2-2026-12-11-48800135303-long-sleeves-2",
+        "lh-key:b8124682c3d7499ff6fcb207",
+        "lh-pixels:936b9745d850c0b7710bbd4e",
+        "lh-style:premium/original/original/original",
+        "lh-art:5",
+        "lh-master:188e227e44c3748c94efcc88",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25459/98502/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25459/98503/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25459/100648/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25459/128101/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25450/98502/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25450/98503/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25450/100648/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25450/128101/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055f1b2e422da1023835/25450/110127/linehaul-midnight-dispatch-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "33539003700852492568"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "22569867114474472246"
+        }
+      ]
+    },
+    {
+      "id": "6b1c05586cc64f339c0a7a85",
+      "title": "STEEL TOES STEADY HANDS | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-11-48800135303-stickers-2",
+        "lh-key:26dc4f591ee041a2039c069a",
+        "lh-pixels:d960676edf448b939ebb7bdb",
+        "lh-style:native/round-stamp/condensed/heritage",
+        "lh-slogan:26dc4f591ee041a2039c069a",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45750/16655/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45750/2176/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45750/20546/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45752/16655/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45752/2177/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45752/20547/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45754/16655/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45754/2178/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45754/20548/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45748/16655/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45748/2175/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05586cc64f339c0a7a85/45748/20545/steel-toes-steady-hands-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "18140832641822664853"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "29969759928984797309"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "52911938807617439904"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "31407358130904901116"
+        }
+      ]
+    },
+    {
       "id": "6b1bea3ab6be48cd930e7d09",
       "title": "FROZEN ROADS HOT COFFEE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
