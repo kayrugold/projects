@@ -6531,6 +6531,278 @@
       ]
     },
     {
+      "id": "6b1c0552ab13a61e13060812",
+      "title": "SHIFT DONE | Heavyweight Pocket Tee",
+      "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
+      "tags": [
+        "public",
+        "pocket-tees",
+        "merch:lh2-2026-12-11-48800135303-pocket-tees-1",
+        "lh-key:cdc44d5baff4d30735382d0e",
+        "lh-pixels:19d219eadea78d805af0ef08",
+        "lh-style:native/clean-lettering/condensed/heritage",
+        "lh-slogan:cdc44d5baff4d30735382d0e",
+        "approved"
+      ],
+      "category": "pocket-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102631/99922/shift-done-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102631/99923/shift-done-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102631/99924/shift-done-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102631/99925/shift-done-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102571/99922/shift-done-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102571/99923/shift-done-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102571/99924/shift-done-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102571/99925/shift-done-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102589/99922/shift-done-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102589/99923/shift-done-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102589/99924/shift-done-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0552ab13a61e13060812/102589/99925/shift-done-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 102569,
+          "price": 2999,
+          "title": "Charcoal / S",
+          "sku": "12239421328851203930"
+        },
+        {
+          "id": 102570,
+          "price": 2999,
+          "title": "Charcoal / M",
+          "sku": "32384145927484066019"
+        },
+        {
+          "id": 102571,
+          "price": 2999,
+          "title": "Charcoal / L",
+          "sku": "28189521923281056165"
+        },
+        {
+          "id": 102572,
+          "price": 2999,
+          "title": "Charcoal / XL",
+          "sku": "26862988776940230707"
+        },
+        {
+          "id": 102573,
+          "price": 3399,
+          "title": "Charcoal / 2XL",
+          "sku": "98996058219948635111"
+        },
+        {
+          "id": 102574,
+          "price": 3399,
+          "title": "Charcoal / 3XL",
+          "sku": "15319197720783723763"
+        },
+        {
+          "id": 102587,
+          "price": 2999,
+          "title": "Navy / S",
+          "sku": "19788758461563046166"
+        },
+        {
+          "id": 102588,
+          "price": 2999,
+          "title": "Navy / M",
+          "sku": "10827880102975517199"
+        },
+        {
+          "id": 102589,
+          "price": 2999,
+          "title": "Navy / L",
+          "sku": "27214036783220880956"
+        },
+        {
+          "id": 102590,
+          "price": 2999,
+          "title": "Navy / XL",
+          "sku": "29470367716141296941"
+        },
+        {
+          "id": 102591,
+          "price": 3399,
+          "title": "Navy / 2XL",
+          "sku": "54948520745862456885"
+        },
+        {
+          "id": 102592,
+          "price": 3399,
+          "title": "Navy / 3XL",
+          "sku": "26283661210216367611"
+        },
+        {
+          "id": 102629,
+          "price": 2999,
+          "title": "Black / S",
+          "sku": "47270159977131333269"
+        },
+        {
+          "id": 102630,
+          "price": 2999,
+          "title": "Black / M",
+          "sku": "33896333599342893290"
+        },
+        {
+          "id": 102631,
+          "price": 2999,
+          "title": "Black / L",
+          "sku": "18120876389655454112"
+        },
+        {
+          "id": 102632,
+          "price": 2999,
+          "title": "Black / XL",
+          "sku": "51480548052984153932"
+        },
+        {
+          "id": 102633,
+          "price": 3399,
+          "title": "Black / 2XL",
+          "sku": "40090531932291079413"
+        },
+        {
+          "id": 102634,
+          "price": 3399,
+          "title": "Black / 3XL",
+          "sku": "10777217511356428783"
+        }
+      ]
+    },
+    {
       "id": "6b1c0550ab13a61e1306080f",
       "title": "TWO BOXES BELOW ZERO | Cuffed Knit Beanie",
       "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
@@ -6619,6 +6891,94 @@
       ]
     },
     {
+      "id": "6b1c054fab13a61e1306080c",
+      "title": "COLD CHAIN NIGHT SHIFT | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48800135303-beanies-1",
+        "lh-key:4ea379c86fea7bc590733b39",
+        "lh-pixels:e761ea313b7793934a9472e2",
+        "lh-style:native/clean-lettering/industrial/reflective",
+        "lh-slogan:4ea379c86fea7bc590733b39",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116425/109382/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116425/109401/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116425/109988/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116425/109990/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116417/109382/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116417/109401/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116417/109988/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054fab13a61e1306080c/116417/109990/cold-chain-night-shift-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "10834773986717420930"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "19042922936865406103"
+        }
+      ]
+    },
+    {
       "id": "6b1c054cab13a61e13060809",
       "title": "TWO TRAILERS ONE PAYLOAD | Richardson 112 Trucker Cap",
       "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
@@ -6669,6 +7029,60 @@
           "price": 3299,
           "title": "One size / Black",
           "sku": "26313072614732744053"
+        }
+      ]
+    },
+    {
+      "id": "6b1c054bf91c900a1b0e1e78",
+      "title": "COLD SHIFT ROAD CREW | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48800135303-hats-2",
+        "lh-key:7077ceaf35960a9092e0674c",
+        "lh-pixels:7e10a0775b1a09416fbfea79",
+        "lh-style:native/cap-lettering/industrial/winter",
+        "lh-slogan:7077ceaf35960a9092e0674c",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054bf91c900a1b0e1e78/118722/110130/cold-shift-road-crew-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054bf91c900a1b0e1e78/118722/109459/cold-shift-road-crew-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054bf91c900a1b0e1e78/118722/110115/cold-shift-road-crew-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054bf91c900a1b0e1e78/118722/110118/cold-shift-road-crew-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "92703369724002642197"
         }
       ]
     },
