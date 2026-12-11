@@ -584,7 +584,7 @@ def placement(api, gear, args):
 
     if not variants or not chosen_position:
         raise ValueError(f"No printable catalog variants found for blueprint {gear_id} provider {provider_id}")
-    scale = .95 if args.category in {"tumblers"} or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","mat")) else (.85 if args.category in {"hats","distressed-hats","beanies"} else .9)
+    scale = .95 if args.category in {"mugs", "tumblers"} or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","mat")) else (.85 if args.category in {"hats","distressed-hats","beanies"} else .9)
     return gear_id,provider_id,variants,[{"variant_ids":[v["id"] for v in variants],
              "placeholders":[{"position":chosen_position,"images":[{"x":.5,"y":.5,"scale":scale,"angle":0}]}]}]
 
@@ -672,7 +672,7 @@ def main():
         parser.error("Put the approved pfg_logo.png in assets/ or provide --logo")
     args.out.mkdir(parents=True,exist_ok=True)
     is_emb = bool(gear.get("embroidery"))
-    is_wrap = args.category == "tumblers" or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","bottle","mat","pad"))
+    is_wrap = args.category in {"mugs", "tumblers"} or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","bottle","mat","pad"))
     style = None if is_wrap else print_style(args.date, args.mode, args.category, gear["name"], is_emb)
     if public_profile:
         from linehaul_render import render
