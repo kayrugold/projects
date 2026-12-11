@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
-from daily import PFG_CATEGORIES, pfg_plan
+from daily import PFG_CATEGORIES, pfg_plan, main as daily_main
 from generate_merch import PFG_HOODIE_CANVAS, art as legacy_art
 from linehaul_library import MANIFEST, load_library, read_manifest
 from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, normalize, ranked, seasonal
@@ -157,6 +157,22 @@ class BatchTests(unittest.TestCase):
         placement = print_area("hoodies", {}, ink, ink.width, (77, 29, [variant]),
                                {"black": garment_contrast(ink, "#15171a")})
         self.assertTrue(placement["variants"])
+
+    def test_ordinary_daily_batch_includes_pfg_but_reviewed_batch_does_not(self):
+        for reviewed in ("", f"{DAY}/reviewed/" + "a" * 64):
+            with self.subTest(reviewed=bool(reviewed)), patch.dict("os.environ", {
+                "OPERATION": "drafts-and-sync", "LINEHAUL_ARTWORK_DIR": "/synthetic",
+                "LINEHAUL_REVIEWED_BATCH": reviewed, "MERCH_GEAR_CONFIG": "[]",
+                "LINEHAUL_MODE_WEIGHTS": "", "GITHUB_RUN_ID": "1234"
+            }, clear=True), patch("daily.Printify"), patch("daily.draft_batch", return_value=({"failures": []}, [])) as public_batch, patch("daily.pfg_batch") as crew_batch, patch("daily.run") as run:
+                daily_main()
+                public_batch.assert_called_once()
+                self.assertEqual(crew_batch.call_count, 0 if reviewed else 1)
+                run.assert_called_once_with("sync_catalog.py", [])
+
+    def test_exhausted_pfg_slogans_skip_without_failing_public_batch(self):
+        with patch("daily.PFG_EVERYDAY", []), patch("daily.custom_phrases", return_value={}):
+            self.assertEqual(list(pfg_plan([], DAY, "pfg-1234")), [])
 
     def test_pfg_batch_uses_distinct_slogans_and_resumes_completed_slots(self):
         slot = "pfg-1234"
