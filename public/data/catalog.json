@@ -1,6 +1,454 @@
 {
   "public": [
     {
+      "id": "6b1b9a0aa433100a310a73be",
+      "title": "LAST LOAD | Heavyweight Pocket Tee",
+      "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
+      "tags": [
+        "public",
+        "pocket-tees",
+        "merch:lh2-2026-12-10-daily-pocket-tees-1",
+        "lh-key:d92ec7a63bb17ec2830e4c10",
+        "lh-pixels:52bf34be905a3655eb6cc822",
+        "lh-style:native/clean-lettering/industrial/heritage",
+        "lh-slogan:d92ec7a63bb17ec2830e4c10",
+        "approved"
+      ],
+      "category": "pocket-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102631/99922/last-load-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102631/99923/last-load-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102631/99924/last-load-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102631/99925/last-load-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102571/99922/last-load-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102571/99923/last-load-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102571/99924/last-load-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102571/99925/last-load-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102589/99922/last-load-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102589/99923/last-load-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102589/99924/last-load-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0aa433100a310a73be/102589/99925/last-load-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 102569,
+          "price": 2999,
+          "title": "Charcoal / S",
+          "sku": "29376594129028930433"
+        },
+        {
+          "id": 102570,
+          "price": 2999,
+          "title": "Charcoal / M",
+          "sku": "86533046703522229754"
+        },
+        {
+          "id": 102571,
+          "price": 2999,
+          "title": "Charcoal / L",
+          "sku": "20265731916454317484"
+        },
+        {
+          "id": 102572,
+          "price": 2999,
+          "title": "Charcoal / XL",
+          "sku": "15410628593065383381"
+        },
+        {
+          "id": 102573,
+          "price": 3399,
+          "title": "Charcoal / 2XL",
+          "sku": "24216840550476108760"
+        },
+        {
+          "id": 102574,
+          "price": 3399,
+          "title": "Charcoal / 3XL",
+          "sku": "29118735629257302925"
+        },
+        {
+          "id": 102587,
+          "price": 2999,
+          "title": "Navy / S",
+          "sku": "19869883756262326257"
+        },
+        {
+          "id": 102588,
+          "price": 2999,
+          "title": "Navy / M",
+          "sku": "24246153141206767449"
+        },
+        {
+          "id": 102589,
+          "price": 2999,
+          "title": "Navy / L",
+          "sku": "28827039500622356447"
+        },
+        {
+          "id": 102590,
+          "price": 2999,
+          "title": "Navy / XL",
+          "sku": "30290722896249679811"
+        },
+        {
+          "id": 102591,
+          "price": 3399,
+          "title": "Navy / 2XL",
+          "sku": "17916979697570262643"
+        },
+        {
+          "id": 102592,
+          "price": 3399,
+          "title": "Navy / 3XL",
+          "sku": "28695747883344711383"
+        },
+        {
+          "id": 102629,
+          "price": 2999,
+          "title": "Black / S",
+          "sku": "33631553805754030437"
+        },
+        {
+          "id": 102630,
+          "price": 2999,
+          "title": "Black / M",
+          "sku": "33547563729854192992"
+        },
+        {
+          "id": 102631,
+          "price": 2999,
+          "title": "Black / L",
+          "sku": "21108180312965939481"
+        },
+        {
+          "id": 102632,
+          "price": 2999,
+          "title": "Black / XL",
+          "sku": "15969240504191959210"
+        },
+        {
+          "id": 102633,
+          "price": 3399,
+          "title": "Black / 2XL",
+          "sku": "10840798262565618546"
+        },
+        {
+          "id": 102634,
+          "price": 3399,
+          "title": "Black / 3XL",
+          "sku": "36227238322279014430"
+        }
+      ]
+    },
+    {
+      "id": "6b1b9a0886acabf5c50505f4",
+      "title": "GREASE STEEL AND GRIT | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-10-daily-beanies-2",
+        "lh-key:71d880ccf6afb290746d7e7d",
+        "lh-pixels:3c2f963959cc9172461e76e0",
+        "lh-style:native/compact-stripes/condensed/reflective",
+        "lh-slogan:71d880ccf6afb290746d7e7d",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116425/109382/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116425/109401/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116425/109988/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116425/109990/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116417/109382/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116417/109401/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116417/109988/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0886acabf5c50505f4/116417/109990/grease-steel-and-grit-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "23567389502212374725"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "29171351323696720830"
+        }
+      ]
+    },
+    {
+      "id": "6b1b9a0739769180bb0265d0",
+      "title": "CHAIN CREW | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-10-daily-beanies-1",
+        "lh-key:ec2bd266312118424b3fdb61",
+        "lh-pixels:c86b009e6eca27b89c47f987",
+        "lh-style:native/clean-lettering/industrial/winter",
+        "lh-slogan:ec2bd266312118424b3fdb61",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116425/109382/chain-crew-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116425/109401/chain-crew-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116425/109988/chain-crew-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116425/109990/chain-crew-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116417/109382/chain-crew-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116417/109401/chain-crew-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116417/109988/chain-crew-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a0739769180bb0265d0/116417/109990/chain-crew-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "11667729094461267931"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "28289382239267837806"
+        }
+      ]
+    },
+    {
       "id": "6b1b9a05c5df2f39b90c8333",
       "title": "NIGHT FREIGHT | Richardson 112 Trucker Cap",
       "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
