@@ -6129,6 +6129,550 @@
       ]
     },
     {
+      "id": "6b1c055620da23624c066b09",
+      "title": "TWO TRAILERS FULL OF CHEER | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-11-48800135303-stickers-1",
+        "lh-key:82ff4a390c70803646eb3577",
+        "lh-pixels:38633f990c025f8812dacb37",
+        "lh-style:native/highway-shield/condensed/christmas",
+        "lh-slogan:82ff4a390c70803646eb3577",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45750/16655/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45750/2176/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45750/20546/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45752/16655/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45752/2177/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45752/20547/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45754/16655/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45754/2178/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45754/20548/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45748/16655/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45748/2175/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c055620da23624c066b09/45748/20545/two-trailers-full-of-cheer-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "29016859532488660925"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "72924539581048571297"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "18897176069720875880"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "15863858832361239207"
+        }
+      ]
+    },
+    {
+      "id": "6b1c05541b2e422da1023824",
+      "title": "SLOW LANE | Heavyweight Pocket Tee",
+      "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
+      "tags": [
+        "public",
+        "pocket-tees",
+        "merch:lh2-2026-12-11-48800135303-pocket-tees-2",
+        "lh-key:0b07a4679f0d59bfc3ffbc75",
+        "lh-pixels:af5dca5cfa36db3dc2686f9f",
+        "lh-style:native/clean-lettering/condensed/reflective",
+        "lh-slogan:0b07a4679f0d59bfc3ffbc75",
+        "approved"
+      ],
+      "category": "pocket-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102631/99922/slow-lane-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102631/99923/slow-lane-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102631/99924/slow-lane-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102631/99925/slow-lane-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102571/99922/slow-lane-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102571/99923/slow-lane-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102571/99924/slow-lane-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102571/99925/slow-lane-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102589/99922/slow-lane-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102589/99923/slow-lane-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102589/99924/slow-lane-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05541b2e422da1023824/102589/99925/slow-lane-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 102569,
+          "price": 2999,
+          "title": "Charcoal / S",
+          "sku": "13662210148415747051"
+        },
+        {
+          "id": 102570,
+          "price": 2999,
+          "title": "Charcoal / M",
+          "sku": "63256613856698598743"
+        },
+        {
+          "id": 102571,
+          "price": 2999,
+          "title": "Charcoal / L",
+          "sku": "21904192351080711083"
+        },
+        {
+          "id": 102572,
+          "price": 2999,
+          "title": "Charcoal / XL",
+          "sku": "96569752695187089431"
+        },
+        {
+          "id": 102573,
+          "price": 3399,
+          "title": "Charcoal / 2XL",
+          "sku": "71190484164339895225"
+        },
+        {
+          "id": 102574,
+          "price": 3399,
+          "title": "Charcoal / 3XL",
+          "sku": "27667501238478900505"
+        },
+        {
+          "id": 102587,
+          "price": 2999,
+          "title": "Navy / S",
+          "sku": "27244032989343476709"
+        },
+        {
+          "id": 102588,
+          "price": 2999,
+          "title": "Navy / M",
+          "sku": "29038497480679512264"
+        },
+        {
+          "id": 102589,
+          "price": 2999,
+          "title": "Navy / L",
+          "sku": "90833271334976547899"
+        },
+        {
+          "id": 102590,
+          "price": 2999,
+          "title": "Navy / XL",
+          "sku": "19798313874608215617"
+        },
+        {
+          "id": 102591,
+          "price": 3399,
+          "title": "Navy / 2XL",
+          "sku": "12169929386579630195"
+        },
+        {
+          "id": 102592,
+          "price": 3399,
+          "title": "Navy / 3XL",
+          "sku": "38477303162242484936"
+        },
+        {
+          "id": 102629,
+          "price": 2999,
+          "title": "Black / S",
+          "sku": "28258949258293639139"
+        },
+        {
+          "id": 102630,
+          "price": 2999,
+          "title": "Black / M",
+          "sku": "24650902945936672311"
+        },
+        {
+          "id": 102631,
+          "price": 2999,
+          "title": "Black / L",
+          "sku": "17508479699965037450"
+        },
+        {
+          "id": 102632,
+          "price": 2999,
+          "title": "Black / XL",
+          "sku": "75783295150943406183"
+        },
+        {
+          "id": 102633,
+          "price": 3399,
+          "title": "Black / 2XL",
+          "sku": "65402990337106214972"
+        },
+        {
+          "id": 102634,
+          "price": 3399,
+          "title": "Black / 3XL",
+          "sku": "30363652308032318744"
+        }
+      ]
+    },
+    {
+      "id": "6b1c0550ab13a61e1306080f",
+      "title": "TWO BOXES BELOW ZERO | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48800135303-beanies-2",
+        "lh-key:f65922b33977a5652a834ab3",
+        "lh-pixels:e5d1e5d5f30a42eb68757376",
+        "lh-style:native/compact-stripes/industrial/winter",
+        "lh-slogan:f65922b33977a5652a834ab3",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116425/109382/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116425/109401/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116425/109988/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116425/109990/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116417/109382/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116417/109401/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116417/109988/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0550ab13a61e1306080f/116417/109990/two-boxes-below-zero-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "11047904495788558245"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "19508494825496091914"
+        }
+      ]
+    },
+    {
+      "id": "6b1c054cab13a61e13060809",
+      "title": "TWO TRAILERS ONE PAYLOAD | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48800135303-hats-3",
+        "lh-key:733ad75f9f3c9d9898a88c60",
+        "lh-pixels:d54b4e40ea8999aadccd7b50",
+        "lh-style:native/cap-tractor/industrial/heritage",
+        "lh-slogan:733ad75f9f3c9d9898a88c60",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054cab13a61e13060809/118722/110130/two-trailers-one-payload-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054cab13a61e13060809/118722/109459/two-trailers-one-payload-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054cab13a61e13060809/118722/110115/two-trailers-one-payload-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c054cab13a61e13060809/118722/110118/two-trailers-one-payload-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "26313072614732744053"
+        }
+      ]
+    },
+    {
       "id": "6b1c054a20da23624c066aff",
       "title": "SANTA COPIES CLEAR TO ROLL | Richardson 112 Trucker Cap",
       "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
@@ -16562,6 +17106,132 @@
           "price": 499,
           "title": "2\" \u00d7 2\" / White",
           "sku": "15869018107977148409"
+        }
+      ]
+    },
+    {
+      "id": "6b1a88f1ff4ae7fa7d00ea62",
+      "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
+      "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:2026-12-10-public-stickers",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45750/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45750/2176/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45750/20546/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45752/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45752/2177/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45752/20547/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45754/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45754/2178/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45754/20548/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45748/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45748/2175/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45748/20545/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "34020023264687221131"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "16330186997021134628"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "29379768686537228283"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "28580541978815502922"
         }
       ]
     },
