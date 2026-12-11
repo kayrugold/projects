@@ -2519,6 +2519,410 @@
       ]
     },
     {
+      "id": "6b1be9fbb6be48cd930e7cbb",
+      "title": "SLEIGH CREW EIGHTEEN WHEELS | Long-Sleeve Work Tee",
+      "description": "Long sleeves for cool dispatch hours and layering between stops.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:lh2-2026-12-11-48780926846-long-sleeves-2",
+        "lh-key:c2830a2fe9925478f2d8ec3e",
+        "lh-pixels:1912343ef4f89b03786e632b",
+        "lh-style:native/highway-shield/condensed/christmas",
+        "lh-slogan:c2830a2fe9925478f2d8ec3e",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25459/98502/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25459/98503/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25459/100648/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25459/128101/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25450/98502/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25450/98503/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25450/100648/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25450/128101/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9fbb6be48cd930e7cbb/25450/110127/sleigh-crew-eighteen-wheels-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "13036912161068588126"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "26105409869089285462"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "19210079272471901508"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "12030683652719878198"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "12695749158947799938"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "22783366791325614983"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "30696415432179836085"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "67482759409523573948"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "63579487473270311428"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "18536141303106761523"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "39950163763367736311"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "32038788222700694339"
+        }
+      ]
+    },
+    {
+      "id": "6b1be9f7b61d9c580a099262",
+      "title": "COLD STARTS LONG MILES | Long-Sleeve Work Tee",
+      "description": "Long sleeves for cool dispatch hours and layering between stops.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:lh2-2026-12-11-48780926846-long-sleeves-1",
+        "lh-key:a3276fc52312ba1935159684",
+        "lh-pixels:301672849ceca987c4407d56",
+        "lh-style:hybrid/hybrid-stack/condensed/winter",
+        "lh-art:20",
+        "lh-master:f972d7aa5f94e0c175178e4b",
+        "lh-slogan:0886c5c3847ce0be1d44a76d",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25459/98502/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25459/98503/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25459/100648/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25459/128101/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25450/98502/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25450/98503/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25450/100648/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25450/128101/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f7b61d9c580a099262/25450/110127/cold-starts-long-miles-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "18414307120691567523"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "25699481129944449383"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "32080507134383872269"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "24998584404737131678"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "44131357293176520633"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "12632469964577969996"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "74949775597089314602"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "76614458697995157939"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "28725594387139937443"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "14753474052234736356"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "16913454056526800647"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "17510403925593687434"
+        }
+      ]
+    },
+    {
       "id": "6b1b9a2f86acabf5c505060b",
       "title": "BUILT FOR THE LONG HAUL MILES DON'T LIE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
