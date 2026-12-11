@@ -7,5 +7,6 @@
   "distressed-hats": {"name":"Distressed Dad Hat","query":"distressed dad hat","price":2999,"embroidery":true,"copy":"Washed distressed twill cap with clean embroidered linehaul crest."},
   "beanies": {"name":"Cuffed Knit Beanie","query":"cuffed beanie","price":2799,"embroidery":true,"copy":"Warm ribbed knit beanie with bold stitched front emblem for cold starts."},
   "stickers": {"name":"Kiss-Cut Vinyl Sticker","query":"kiss-cut","blueprint":400,"price":499,"copy":"Kiss-cut vinyl for smooth, clean surfaces."},
+  "mugs": {"name":"Mug 11oz","query":"mug","blueprint":68,"price":1499,"copy":"Ceramic coffee mug for early starts and break-room coffee."},
   "tumblers": {"name":"Insulated Travel Tumbler","query":"tumbler","price":3499,"copy":"Insulated drinkware for long shifts."}
 }
