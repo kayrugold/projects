@@ -1,6 +1,6 @@
 # Linehaul batch generation
 
-The scheduled and manual **drafts-and-sync** workflow generates up to 25 public Linehaul concepts each run. Its default mix is 8 native, 12 hybrid and 5 premium compositions. Set the optional `LINEHAUL_MODE_WEIGHTS` repository variable to a JSON object with `native`, `hybrid` and `premium` weights to change the proportions. Artwork availability, season, variant contrast and print areas can change the actual mix. The batch report lists every skipped slot.
+The scheduled and manual **drafts-and-sync** workflow generates up to 25 public Linehaul concepts each run, plus up to four separate PFG crew drafts when no reviewed public batch fingerprint is provided. Its default mix is 8 native, 12 hybrid and 5 premium compositions. Set the optional `LINEHAUL_MODE_WEIGHTS` repository variable to a JSON object with `native`, `hybrid` and `premium` weights to change the proportions. Artwork availability, season, variant contrast and print areas can change the actual mix. The batch report lists every skipped slot.
 
 The batch uses Pacific dates and the website holiday calendar. A workflow rerun uses the same batch ID and Printify draft tags. A fresh manual dispatch gets its own batch ID. The generator uses Printify’s existing product records for design history, including hash and style tags on v2 drafts and title checks against older public products. Keep those tags for cross-run deduplication. Premium artwork can be drafted once, and an illustration can reappear in a substantially different composition after seven days. Titles and artwork submitted by this workflow enter the owner’s Royal Council review queue.
 
@@ -26,7 +26,7 @@ Add entries to the existing file so the other themes stay available. A text-only
 
 ### PFG batches
 
-Select `pfg-drafts` in **Daily merch drafts and catalog** to create a crew tee, hoodie, cap, and sticker using the configured PFG logo. PFG drafts enter the same Council queue with PFG audience tags. Add your own crew phrases to the `pfg` list in [linehaul_phrases.json](linehaul_phrases.json). Rerunning the same workflow resumes its existing draft slots. The scheduled Linehaul operation and the manual PFG batch have separate audiences.
+Select `pfg-drafts` in **Daily merch drafts and catalog** to create a crew tee, hoodie, cap, and sticker using the configured PFG logo. PFG drafts enter the same Council queue with PFG audience tags. Add your own crew phrases to the `pfg` list in [linehaul_phrases.json](linehaul_phrases.json). Rerunning the same workflow resumes its existing draft slots. Ordinary scheduled and manual `drafts-and-sync` runs now include the PFG batch, using the same workflow run ID for retry safety. `pfg-drafts` remains available for a crew-only batch. A fingerprint-reviewed public batch stays public-only. Unused compatible crew phrases are finite; exhausted categories are logged and skipped rather than failing the entire batch. Both audiences remain separate and require owner approval.
 
 If a failed PFG run already created some drafts and the workflow needs a code fix, dispatch `pfg-drafts` with the failed run's numeric ID in `resume_pfg_run`. The runner uses the original date and skips the slots already recorded in Printify.
 
