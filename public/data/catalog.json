@@ -1,6 +1,1390 @@
 {
   "public": [
     {
+      "id": "6b1c5b3d002a67be4b0bbf30",
+      "title": "COPY THAT | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48867660701-work-tees-2",
+        "lh-key:ed5c1375572e75e9dcc8d69d",
+        "lh-pixels:7e475f7fdb95e9f39d1a682c",
+        "lh-style:native/industrial-stack/condensed/heritage",
+        "lh-slogan:ed5c1375572e75e9dcc8d69d",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/12124/102005/copy-that-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/12124/102006/copy-that-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/12124/102001/copy-that-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/12124/127735/copy-that-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11872/102005/copy-that-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11872/102006/copy-that-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11872/102001/copy-that-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11872/127735/copy-that-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11986/102005/copy-that-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11986/102006/copy-that-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11986/102001/copy-that-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11986/127735/copy-that-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3d002a67be4b0bbf30/11986/101998/copy-that-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "31861547159583946310"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "32024147651764337949"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "11399203255102593914"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "22194855089885203520"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "12586257939360261588"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "12772619438545200639"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "16594035443576821758"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "14740892181242769048"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "19609741947721324891"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "24313589497936681893"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "30536019731108936591"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "21209423822651844230"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "51322534733865555410"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "95276188547157235594"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "20648183459495559061"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "16054748563316672697"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "10488899317408534699"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "28121395110708688342"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "25802571276003498572"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "22716174519125040238"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "22067760451177313171"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "23698604160020552386"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "13996837302752800582"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "28470647129379249942"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b3bff6eaa2d580dab95",
+      "title": "BLACK COFFEE HEAVY FREIGHT | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48867660701-work-tees-1",
+        "lh-key:01a89e23df6bb25705ac1d0b",
+        "lh-pixels:14a46e855d65386cc3c5378b",
+        "lh-style:native/road-stripes/industrial/heritage",
+        "lh-slogan:01a89e23df6bb25705ac1d0b",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/12124/102005/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/12124/102006/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/12124/102001/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/12124/127735/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11872/102005/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11872/102006/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11872/102001/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11872/127735/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11986/102005/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11986/102006/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11986/102001/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11986/127735/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3bff6eaa2d580dab95/11986/101998/black-coffee-heavy-freight-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "16791764413238469512"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "26723621390818124418"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "76589699398596435345"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "32283473683241955349"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "27142952757642151496"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "25180209391577806614"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "23396225620885886850"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "23321226584880042820"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "70445160541117895874"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "22653653238115339869"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "19434826488436157158"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "10835165861120889155"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "41699980968699320623"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "31986243184137852030"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "20734227640563129943"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "25143243070831937568"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "23409662987662527267"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "15656622068518071894"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "18842438950336444575"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "74020871342409082076"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "15463237463489931214"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "29164287274128073111"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "27522364891587300363"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "26694654215347527360"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b3731cc4abe920c3ae8",
+      "title": "IT LOOKED SHORTER ON THE MAP | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-11-48867660701-hoodies-3",
+        "lh-key:146e85c58a3b13df80f86736",
+        "lh-pixels:82f09a6b6da3d2571432ab8f",
+        "lh-style:native/industrial-stack/condensed/heritage",
+        "lh-slogan:146e85c58a3b13df80f86736",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32920/98424/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32920/98425/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32920/98426/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32920/98432/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/42213/98424/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/42213/98425/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/42213/98426/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/42213/98432/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32896/98424/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32896/98425/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32896/98426/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32896/98432/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3731cc4abe920c3ae8/32896/110151/it-looked-shorter-on-the-map-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "16553094146894138792"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "97228286261732800312"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "33734982108039480028"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "19911706746425780234"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "13473493935825724265"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "17640705329051920481"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "19294910835037573829"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "42738281366544899863"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "52737465165844614258"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "58016948340644016055"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "86308999209626093796"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "23045868676512243831"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "25640272966659486227"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "15153316611870761425"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "27704663888070529863"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "24938570968063272836"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "26140629820065148366"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "42570928061633967396"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "17864899154613498210"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "16414644972770801416"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "55625306657148717376"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "99941043107566333011"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "16330657165630621513"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "15478546232681118038"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b3011b87a4b8b01bee8",
+      "title": "GRADES AND GEARS WESTBOUND | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-11-48867660701-hoodies-1",
+        "lh-key:75409fed258bfa8791a55800",
+        "lh-pixels:0172aac8a9c1202a0b52ed7d",
+        "lh-style:native/industrial-stack/condensed/heritage",
+        "lh-slogan:75409fed258bfa8791a55800",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32920/98424/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32920/98425/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32920/98426/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32920/98432/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/42213/98424/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/42213/98425/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/42213/98426/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/42213/98432/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32896/98424/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32896/98425/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32896/98426/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32896/98432/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b3011b87a4b8b01bee8/32896/110151/grades-and-gears-westbound-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "46301894182629936276"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "28536452992844055153"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "37766758141445893299"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "20382962361194085498"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "60208490164897287417"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "33467917870992901307"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "95154247053159118253"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "26885918287898374570"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "95562879375457832518"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "84266237132849700516"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "31984586616290600042"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "33645460281287098679"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "23129339538431621160"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "74817471130314796562"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "20456478410494262878"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "16435947329009075772"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "91612668207388988507"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "25471436604357351288"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "12635392110256096196"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "40726151723820356108"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "25289570804206655532"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "11800391431032818735"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "29369560554446498967"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "21060920527804698443"
+        }
+      ]
+    },
+    {
       "id": "6b1c0574ab13a61e13060844",
       "title": "DIESEL AND DISCIPLINE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
