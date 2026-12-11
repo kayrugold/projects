@@ -9,8 +9,9 @@ from unittest.mock import Mock
 from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
+from daily import PFG_CATEGORIES, pfg_plan
 from linehaul_library import MANIFEST, load_library, read_manifest
-from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, ranked, seasonal
+from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, normalize, ranked, seasonal
 from linehaul_print import FRONT_MARGIN, FRONT_TOP_INSET, position_rank, print_area
 from linehaul_proof import garment_proof
 from linehaul_render import garment_contrast, render, validate_art
@@ -142,6 +143,18 @@ class ArtworkTests(unittest.TestCase):
 
 
 class BatchTests(unittest.TestCase):
+    def test_pfg_batch_uses_distinct_slogans_and_resumes_completed_slots(self):
+        slot = "pfg-1234"
+        first = list(pfg_plan([], DAY, slot))
+        self.assertEqual(tuple(category for category, _ in first), PFG_CATEGORIES)
+        self.assertEqual(len({normalize(slogan) for _, slogan in first}), len(PFG_CATEGORIES))
+        self.assertTrue(all(len(line) <= 12 for line in dict(first)["hats"].split(" / ")))
+        category, slogan = first[0]
+        existing = {"title": f'{slogan.replace(" / ", " ")} | PFG work tee',
+                    "tags": ["pfg", f"merch:{DAY}-pfg-{category}-draft-{slot}"]}
+        self.assertEqual(list(pfg_plan([existing], DAY, slot)), first[1:])
+        self.assertNotIn(normalize(slogan), {normalize(text) for _, text in pfg_plan([existing], DAY, "pfg-1235")})
+
     def test_review_fingerprint_depends_on_design_and_source(self):
         row = {**NATIVE, "category": "work-tees", "theme": "everyday", "artwork_id": "9",
                "title": "Test Tee", "tags": ["lh-master:original"], "art": "local.png"}
@@ -212,12 +225,21 @@ class BatchTests(unittest.TestCase):
         layer = payload["print_areas"][0]["placeholders"][0]["images"][0]
         self.assertEqual(layer, {**reference, "angle": 0})
 
-    def test_native_sticker_is_readable_against_white(self):
-        ink, width = render(NATIVE, PROFILES["stickers"])
-        white_contrast = garment_contrast(ink, "#f6f3ed")
-        self.assertGreater(white_contrast, 4)
-        placement = print_area("stickers", NATIVE, ink, width, example_catalog("stickers"), {"white": white_contrast})
-        self.assertTrue(placement["variants"])
+    def test_sticker_art_and_lettering_share_one_cut_shape(self):
+        illustration = Image.new("RGBA", (1300, 1050))
+        draw = ImageDraw.Draw(illustration)
+        draw.ellipse((15, 15, 455, 455), fill="#17252f")
+        draw.ellipse((720, 540, 1260, 1035), fill="#61b7c6")
+        for design, art in ((NATIVE, None), (HYBRID, illustration), ({**HYBRID, "mode": "premium"}, illustration)):
+            with self.subTest(mode=design["mode"]):
+                ink, width = render(design, PROFILES["stickers"], art)
+                alpha = ink.getchannel("A")
+                self.assertEqual(alpha.getextrema(), (0, 255))
+                seed = next((i % ink.width, i // ink.width) for i, value in enumerate(alpha.tobytes()) if value == 255)
+                ImageDraw.floodfill(alpha, seed, 128)
+                self.assertEqual(alpha.getextrema(), (0, 128))
+                placement = print_area("stickers", design, ink, width, example_catalog("stickers"), {})
+                self.assertTrue(placement["variants"])
 
     def test_pocket_proof_places_ink_on_wearers_left_and_preserves_scale(self):
         ink = Image.new("RGBA", (100, 45), "#fff000")

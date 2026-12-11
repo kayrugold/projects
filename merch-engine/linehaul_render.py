@@ -226,10 +226,12 @@ def native(design, profile):
         if profile["placement"] == "sticker":
             draw.line((width * .34, height * .70, width * .66, height * .70), fill=accent, width=line)
     else:
-        foreground = INK if profile["placement"] == "sticker" else light
-        title_lines(draw, words, width, height * .39, height * .20, face, foreground, .85, .16)
-        if layout == "road-stripes" or profile["placement"] == "sticker":
-            y = height * .76
+        sticker = profile["placement"] == "sticker"
+        foreground = INK if sticker else light
+        step = .145 if sticker else .20
+        title_lines(draw, words, width, height * .39, height * step, face, foreground, .85, .16)
+        if layout == "road-stripes" or sticker:
+            y = height * (.49 + step * (len(words) - 1) if sticker else .76)
             for index in range(3):
                 x = width * (.24 + .18 * index)
                 draw.polygon(((x,y),(x+width*.13,y),(x+width*.115,y+line),(x-width*.015,y+line)), fill=accent)
@@ -238,7 +240,59 @@ def native(design, profile):
     return trimmed(image)
 
 
+def cohesive_sticker(image):
+    """Give all artwork elements a shared opaque silhouette and transparent exterior."""
+    alpha = image.getchannel("A").point(lambda value: 255 if value >= 48 else 0)
+    width, height = image.size
+    pixels = alpha.tobytes()
+    extremes = []
+    for y in range(height):
+        row = pixels[y * width:(y + 1) * width]
+        first, last = row.find(b"\xff"), row.rfind(b"\xff")
+        if first >= 0:
+            extremes.extend(((first, y), (last, y)))
+    if not extremes:
+        raise ValueError("Sticker artwork contains no visible ink")
+
+    def chain(points):
+        edge = []
+        for point in points:
+            while len(edge) >= 2:
+                a, b = edge[-2:]
+                if (b[0] - a[0]) * (point[1] - a[1]) > (b[1] - a[1]) * (point[0] - a[0]):
+                    break
+                edge.pop()
+            edge.append(point)
+        return edge
+
+    points = sorted(set(extremes))
+    hull = chain(points)[:-1] + chain(reversed(points))[:-1] if len(points) > 1 else points
+    border = max(2, round(min(width, height) * .045))
+    mask = Image.new("L", (width + (border + 1) * 2, height + (border + 1) * 2))
+    hull = [(x + border + 1, y + border + 1) for x, y in hull]
+    draw = ImageDraw.Draw(mask)
+    if len(hull) >= 3:
+        draw.polygon(hull, fill=255)
+    if len(hull) >= 2:
+        draw.line(hull + hull[:1], fill=255, width=2 * border, joint="curve")
+    for x, y in hull:
+        draw.ellipse((x - border, y - border, x + border, y + border), fill=255)
+    backing = max(("#fff2d8", INK), key=lambda color: garment_contrast(image, color))
+    sticker = Image.new("RGBA", mask.size, backing)
+    sticker.alpha_composite(image, (border + 1, border + 1))
+    sticker.putalpha(mask)
+    return sticker.crop(mask.getbbox())
+
+
 def render(design, profile, artwork=None):
+    image, source_width = render_design(design, profile, artwork)
+    if profile["placement"] != "sticker":
+        return image, source_width
+    sticker = cohesive_sticker(image)
+    return sticker, math.floor(source_width * sticker.width / image.width)
+
+
+def render_design(design, profile, artwork=None):
     if design["mode"] == "native":
         image = native(design, profile)
         return image, image.width
