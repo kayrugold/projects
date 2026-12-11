@@ -2671,6 +2671,199 @@
       ]
     },
     {
+      "id": "6b1c5b12d06c27601e061ec6",
+      "title": "HEAVY IRON LONG MILES | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48867660701-hats-1",
+        "lh-key:448ad6d71486a346e2a2ef49",
+        "lh-pixels:c8f66747041b965f949513ab",
+        "lh-style:native/cap-crest/condensed/heritage",
+        "lh-slogan:448ad6d71486a346e2a2ef49",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b12d06c27601e061ec6/118722/110130/heavy-iron-long-miles-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b12d06c27601e061ec6/118722/109459/heavy-iron-long-miles-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b12d06c27601e061ec6/118722/110115/heavy-iron-long-miles-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b12d06c27601e061ec6/118722/110118/heavy-iron-long-miles-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "29131726641468689710"
+        }
+      ]
+    },
+    {
+      "id": "6b1c059113afdec1020fcaa5",
+      "title": "Work Boots Gloves Tire Chains | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48800135303-work-tees-10",
+        "lh-key:e99521f4812196b9452929bd",
+        "lh-pixels:e912a0c9706ea38ddc5ac5ae",
+        "lh-style:premium/original/original/original",
+        "lh-art:29",
+        "lh-master:777f972f111326e44972170a",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c059113afdec1020fcaa5/12124/102005/work-boots-gloves-tire-chains-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c059113afdec1020fcaa5/12124/102006/work-boots-gloves-tire-chains-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c059113afdec1020fcaa5/12124/102001/work-boots-gloves-tire-chains-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c059113afdec1020fcaa5/12124/127735/work-boots-gloves-tire-chains-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c059113afdec1020fcaa5/12124/101998/work-boots-gloves-tire-chains-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "18947037284611904242"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "27195133845931901150"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "13461262572199662449"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "90935733699273775825"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "94376192600877398502"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "12245979319553808338"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "19431776622926478900"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "32248078445357530602"
+        }
+      ]
+    },
+    {
       "id": "6b1c0574ab13a61e13060844",
       "title": "DIESEL AND DISCIPLINE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
@@ -5650,148 +5843,6 @@
           "price": 2499,
           "title": "Black / S",
           "sku": "10432159315758976127"
-        }
-      ]
-    },
-    {
-      "id": "6b1bea1bff35edf8c60fb649",
-      "title": "DELIVERING CHRISTMAS MILE BY MILE | Gildan 5000 Work Tee",
-      "description": "Heavy cotton work tee for yard checks and days in the cab.",
-      "tags": [
-        "public",
-        "work-tees",
-        "merch:lh2-2026-12-11-48780926846-work-tees-3",
-        "lh-key:e7f4a94eefa110c3d2618b82",
-        "lh-pixels:77bbb8029dbc3eb653a1d9ef",
-        "lh-style:hybrid/hybrid-stack/mono/christmas",
-        "lh-art:4",
-        "lh-master:08c2118117ba7188f43600c5",
-        "lh-slogan:aa30e2d5be4c902874fb2e05",
-        "holiday",
-        "winter-run",
-        "approved"
-      ],
-      "category": "work-tees",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102005/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=front-2",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102006/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=back-2",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102001/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=folded",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/127735/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=folded-2",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/101998/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=size-chart",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 12124,
-          "price": 2499,
-          "title": "Black / L",
-          "sku": "16921600026799609899"
-        },
-        {
-          "id": 12125,
-          "price": 2499,
-          "title": "Black / M",
-          "sku": "29949562931120285285"
-        },
-        {
-          "id": 12126,
-          "price": 2499,
-          "title": "Black / S",
-          "sku": "21265255950693695476"
-        },
-        {
-          "id": 12127,
-          "price": 2499,
-          "title": "Black / XL",
-          "sku": "33596940006502098467"
-        },
-        {
-          "id": 12128,
-          "price": 2899,
-          "title": "Black / 2XL",
-          "sku": "30237828988075064043"
-        },
-        {
-          "id": 12129,
-          "price": 2899,
-          "title": "Black / 3XL",
-          "sku": "14206383685728246209"
-        },
-        {
-          "id": 24039,
-          "price": 2899,
-          "title": "Black / 4XL",
-          "sku": "60021131002395832700"
-        },
-        {
-          "id": 24171,
-          "price": 2899,
-          "title": "Black / 5XL",
-          "sku": "10408697972256427622"
         }
       ]
     },
