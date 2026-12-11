@@ -4,19 +4,22 @@ import json
 import os
 from pathlib import Path
 from datetime import date, datetime
+import random
 import re
 from zoneinfo import ZoneInfo
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from generate_merch import GEAR
+from generate_merch import GEAR, PFG_EVERYDAY
 from season import ROOT
 from printify import Printify
 from linehaul_library import fetch_archive
+from linehaul_plan import custom_phrases, normalize
 from linehaul_run import draft_batch
 
 ENGINE = ROOT / "merch-engine"
+PFG_CATEGORIES = ("work-tees", "hoodies", "hats", "stickers")
 
 
 def run(script, args):
@@ -29,10 +32,50 @@ def batch_date():
     return (datetime.fromisoformat(started).astimezone(pacific) if started else datetime.now(pacific)).date()
 
 
+def pfg_plan(products, day, slot):
+    used = {normalize(row["title"].split(" | ", 1)[0]) for row in products}
+    slogans = [*PFG_EVERYDAY, *(text for _, text in custom_phrases().get("pfg", []))]
+    random.Random(f"{day}:{slot}").shuffle(slogans)
+    for category in PFG_CATEGORIES:
+        tag_prefix = f"merch:{day}-pfg-{category}-"
+        if any(tag.startswith(tag_prefix) and tag.endswith(f"-{slot}")
+               for row in products for tag in row.get("tags") or ()):
+            continue
+        available = (slogan for slogan in slogans if normalize(slogan) not in used)
+        if category == "hats":
+            available = (slogan for slogan in available if max(map(len, slogan.split(" / "))) <= 12)
+        slogan = next(available, None)
+        if slogan is None:
+            raise ValueError(f"No unused PFG slogan fits {category}")
+        used.add(normalize(slogan))
+        yield category, slogan
+
+
+def pfg_batch():
+    day = batch_date()
+    slot = f'pfg-{os.environ["GITHUB_RUN_ID"]}'
+    with TemporaryDirectory() as temporary:
+        logo = Path(temporary) / "pfg_logo.png"
+        logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"], validate=True))
+        api = Printify()
+        api.verify_api_shop()
+        products = [row for row in api.products() if "pfg" in (row.get("tags") or ())]
+        plan = list(pfg_plan(products, day, slot))
+        for category, slogan in plan:
+            run("generate_merch.py", ["--submit", "--mode", "pfg", "--category", category,
+                                     "--custom-slogan", slogan, "--date", str(day), "--design-slot", slot,
+                                     "--logo", str(logo), "--out", str(ROOT / "output" / "pfg")])
+        print(f"PFG batch submitted {len(plan)} new drafts.")
+
+
 def main():
     operation=os.getenv("OPERATION") or "drafts-and-sync"
     if operation in {"approve","withdraw"}:
         run("sync_catalog.py",["--"+operation,os.environ["PRODUCT_ID"]])
+        return
+    if operation == "pfg-drafts":
+        pfg_batch()
+        run("sync_catalog.py", [])
         return
     if operation=="generate-blueprint":
         bp=(os.environ.get("BLUEPRINT_ID") or "").strip()

@@ -68,10 +68,15 @@ def event_rows(year):
                "day": day.isoformat(), "color": color}
 
 
+def active_events(day):
+    today = day.isoformat()
+    return sorted((row for year in (day.year - 1, day.year, day.year + 1) for row in event_rows(year)
+                   if row["start"] <= today <= row["end"]),
+                  key=lambda row: (row["day"] < today, row["day"]))
+
+
 def current(day):
-    active = [row for year in (day.year, day.year + 1) for row in event_rows(year)
-              if row["start"] <= day.isoformat() <= row["end"]]
-    return min(active, key=lambda row: (row["day"] < day.isoformat(), row["day"]), default=None)
+    return next(iter(active_events(day)), None)
 
 
 def write_calendar():

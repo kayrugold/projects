@@ -6,6 +6,26 @@ const count = document.querySelector("#count");
 const grid = document.querySelector("#products");
 const gate = document.querySelector("#gate");
 const tabs = document.querySelector(".tabs");
+const collectionNav = document.querySelector("#collections");
+const discovery = document.querySelector("#storefront-discovery");
+const moreGear = document.querySelector("#more-gear");
+const categoryShelves = [
+  ["work-tees", "Work tees"],
+  ["hoodies", "Work hoodies"],
+  ["hats", "Trucker caps"],
+  ["stickers", "Stickers & decals"],
+  ["long-sleeves", "Long sleeves"],
+  ["pocket-tees", "Pocket tees"],
+];
+const collections = [
+  ["after-hours", "After Hours", item => /\b(night\s?shift|night|midnight|after dark|blue hour)\b/i.test(item.title.split(" | ")[0])],
+  ["cold-starts", "Cold Starts", item => item.tags.some(tag => tag === "winter-run" || tag === "winter") ||
+    /\b(cold|frost|winter|snow|north pole|christmas|santa|sleigh)\b/i.test(item.title.split(" | ")[0])],
+  ["heavy-iron", "Heavy Iron", item => /\b(iron|diesel|steel|truck|wrench(?:es)?|chain|gearbox|piston)\b/i.test(item.title.split(" | ")[0])],
+];
+const shelfSizes = discovery && new ResizeObserver(entries => {
+  for (const { target } of entries) target.dispatchEvent(new Event("shelfresize"));
+});
 const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 const labels = {
   all:"All Gear",holiday:"Holiday Specials","work-tees":"Work Tees","pocket-tees":"Pocket Tees",
@@ -15,6 +35,7 @@ let products = [];
 let selectedTab = "all";
 let major;
 let deals = null;
+let lightboxTrigger;
 
 function computeDeal(basePriceCents, item) {
   if (!deals || !Number.isSafeInteger(basePriceCents) || basePriceCents < (deals.minPriceForDiscountCents ?? 1200)) {
@@ -180,7 +201,12 @@ function openLightbox(src, title) {
       const on = stage.classList.toggle("zoomed");
       zoomBtn.textContent = on ? "Fit screen" : "Zoom 2×";
     };
-    const close = () => { box.hidden = true; stage.classList.remove("zoomed"); zoomBtn.textContent = "Zoom 2×"; };
+    const close = () => {
+      box.hidden = true;
+      stage.classList.remove("zoomed");
+      zoomBtn.textContent = "Zoom 2×";
+      lightboxTrigger?.focus();
+    };
     zoomBtn.addEventListener("click", toggleZoom);
     fullImg.addEventListener("click", toggleZoom);
     closeBtn.addEventListener("click", close);
@@ -194,14 +220,17 @@ function openLightbox(src, title) {
   fullImg.alt = title;
   box.querySelector(".lightbox-stage").classList.remove("zoomed");
   box.querySelector(".lightbox-actions button").textContent = "Zoom 2×";
+  lightboxTrigger = document.activeElement;
   box.hidden = false;
+  box.querySelector(".lightbox-actions button:last-child").focus();
 }
 
-function renderCard(item) {
+function renderCard(item, heading = "h3", featured = false) {
   const card = el("article",null,"card");
   card.id = item.id;
-  const shot = el("div",null,"shot");
-  shot.title = "Click or tap to zoom";
+  const shot = el("button",null,"shot");
+  shot.type = "button";
+  shot.setAttribute("aria-label", `Zoom ${item.title}`);
   const img = el("img");
   img.loading = "lazy";
   img.alt = item.title;
@@ -212,7 +241,10 @@ function renderCard(item) {
   dealStamp.hidden = true;
   shot.append(dealStamp);
   const body = el("div",null,"card-body");
-  body.append(el("span",labels[item.category],"meta"),el("h3",item.title),el("p",item.description));
+  const [name, blank] = featured ? item.title.split(" | ", 2) : [item.title];
+  body.append(el("span",labels[item.category],"meta"),el(heading,name,"product-title"));
+  if (blank) body.append(el("p",blank,"product-blank"));
+  body.append(el("p",item.description));
   const variantLabel = el("label","Color and size");
   const field = el("select");
   variantLabel.append(field);
@@ -285,15 +317,129 @@ function renderCard(item) {
   return card;
 }
 
+function selectCategory(category) {
+  selectedTab = category;
+  render();
+}
+
+function categoryShelf(category, title, products) {
+  const section = el("section", null, "category-shelf");
+  const heading = el("h3", title);
+  heading.id = `browse-${category}`;
+  section.setAttribute("aria-labelledby", heading.id);
+  const head = el("div", null, "discovery-heading");
+  const controls = el("div", null, "shelf-controls");
+  const track = el("div", null, "shelf-track");
+  track.id = `shelf-${category}`;
+  track.tabIndex = 0;
+  track.setAttribute("role", "group");
+  track.setAttribute("aria-labelledby", heading.id);
+  track.append(...products.map(item => renderCard(item, "h4")));
+
+  const viewAll = el("button", "View all", "shelf-all");
+  viewAll.type = "button";
+  viewAll.setAttribute("aria-label", `View all ${title.toLowerCase()}`);
+  viewAll.addEventListener("click", () => {
+    selectCategory(category);
+    tabs.querySelector(`[data-tab="${category}"]`)?.focus({preventScroll:true});
+    tabs.scrollIntoView({block:"start"});
+  });
+  const arrows = [-1, 1].map(direction => {
+    const arrow = el("button", direction < 0 ? "←" : "→", "rocker shelf-arrow");
+    arrow.type = "button";
+    arrow.setAttribute("aria-label", `${direction < 0 ? "Previous" : "Next"} ${title.toLowerCase()}`);
+    arrow.setAttribute("aria-controls", track.id);
+    arrow.addEventListener("click", () => move(direction));
+    return arrow;
+  });
+  function move(direction) {
+    const [first, next] = track.children;
+    track.scrollBy({left: direction * (next.offsetLeft - first.offsetLeft),
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  }
+  function updateArrows() {
+    arrows[0].disabled = track.scrollLeft < 2;
+    arrows[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+  track.addEventListener("scroll", updateArrows, {passive:true});
+  track.addEventListener("shelfresize", updateArrows);
+  track.addEventListener("keydown", event => {
+    if (event.target !== track || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  shelfSizes.observe(track);
+  controls.append(viewAll, ...arrows);
+  head.append(heading, controls);
+  section.append(head, track);
+  return section;
+}
+
+function renderDiscovery(list) {
+  shelfSizes?.disconnect();
+  if (!discovery) return list;
+  discovery.replaceChildren();
+  discovery.hidden = selectedTab !== "all" || list.length < 2;
+  moreGear.hidden = true;
+  if (discovery.hidden) return list;
+
+  const featured = ["work-tees", "hoodies"].map(category =>
+    list.find(item => item.category === category && item.images.length));
+  const picks = featured.filter(Boolean);
+  for (const item of list) {
+    if (picks.length === 2) break;
+    if (item.images.length && !picks.includes(item)) picks.push(item);
+  }
+  let remaining = list.filter(item => !picks.includes(item));
+  if (picks.length) {
+    const section = el("section", null, "featured-gear");
+    section.setAttribute("aria-labelledby", "featured-gear-title");
+    const title = el("h3", "Featured gear");
+    title.id = "featured-gear-title";
+    const cards = el("div", null, "featured-grid");
+    cards.append(...picks.map((item, index) => {
+      const card = renderCard(item, "h4", true);
+      const image = card.querySelector("img");
+      image.loading = "eager";
+      if (index === 0) image.fetchPriority = "high";
+      return card;
+    }));
+    section.append(title, cards);
+    discovery.append(section);
+  }
+  let shelfCount = 0;
+  for (const [category, title] of categoryShelves) {
+    const items = remaining.filter(item => item.category === category);
+    if (items.length < 3) continue;
+    discovery.append(categoryShelf(category, title, items));
+    remaining = remaining.filter(item => item.category !== category);
+    if (++shelfCount === 4) break;
+  }
+  moreGear.hidden = !remaining.length || !discovery.children.length;
+  return remaining;
+}
+
 function render() {
+  const collection = collections.find(([key]) => key === selectedTab);
   const list = products.filter(item => selectedTab==="all" || item.category===selectedTab
     || (selectedTab==="holiday" && item.tags.includes("holiday"))
-    || (selectedTab==="seasonal" && item.tags.includes(document.body.dataset.minorTheme)));
+    || (selectedTab==="seasonal" && item.tags.includes(document.body.dataset.minorTheme))
+    || collection?.[2](item));
   if (major) list.sort((a,b) => Number(b.tags.includes(major.slug))-Number(a.tags.includes(major.slug)));
-  for (const tab of tabs.children) tab.setAttribute("aria-pressed",String(tab.dataset.tab===selectedTab));
-  grid.replaceChildren(...list.map(renderCard));
+  for (const tab of document.querySelectorAll(".tabs [data-tab], .collection-nav [data-tab]")) {
+    tab.setAttribute("aria-pressed",String(tab.dataset.tab===selectedTab));
+  }
+  grid.replaceChildren(...renderDiscovery(list).map(item => renderCard(item)));
   count.textContent = list.length ? `${list.length} ${list.length===1 ? "item" : "items"}` : "";
   if (!list.length) grid.append(el("p",products.length ? "No products in this category yet." : "No gear is available to order yet.","fine"));
+}
+
+function filterButton(key, label) {
+  const button = el("button",label,"rocker");
+  button.type = "button";
+  button.dataset.tab = key;
+  button.addEventListener("click",() => selectCategory(key));
+  return button;
 }
 
 async function load() {
@@ -314,14 +460,14 @@ async function load() {
       }
     }
     gate.hidden = true;
-    tabs.replaceChildren(...Object.entries(labels).map(([key,label]) => {
-      const button = el("button",label,"rocker");
-      button.type = "button";
-      button.dataset.tab = key;
-      button.addEventListener("click",() => {selectedTab=key;render();});
-      return button;
-    }));
+    tabs.replaceChildren(...Object.entries(labels).map(([key,label]) => filterButton(key, label)));
     tabs.hidden = !products.length;
+    if (collectionNav) {
+      const filters = collections.filter(([, , matches]) => products.some(matches));
+      collectionNav.replaceChildren(el("span","Collections","meta"),
+        ...filters.map(([key, label]) => filterButton(key, label)));
+      collectionNav.hidden = !filters.length;
+    }
     render();
     const item = query.get("item");
     if (item) document.getElementById(item)?.scrollIntoView();

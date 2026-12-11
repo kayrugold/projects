@@ -89,6 +89,14 @@ PFG_EVERYDAY = [
     "EARLY SHIFT / HEAVY LIFT",
     "CHILLED FREIGHT / WARM CREW",
     "BACKING INTO / TIGHT DOCKS",
+    "BEFORE DAWN / WE DELIVER",
+    "DOCK LIGHTS / ON AT FIVE",
+    "COLD LOAD / TIGHT ROUTE",
+    "COUNT IT / LOAD IT",
+    "FOODSERVICE / ROAD CREW",
+    "LAST STOP / LIGHTS OUT",
+    "RAMP SET / ROUTE READY",
+    "BACK DOOR / ON THE DOT",
 ]
 COMEDY = [
     "I RUN ON / DIESEL & SARCASM",
@@ -365,7 +373,7 @@ def art(mode, size, slogan, seed, logo_path, backdrop=None, embroidery=False, st
     else:
         emblems = [e for e in all_emblems if not e.stem.startswith("cargo-")] or all_emblems
 
-    footer_label = "ANDY'S DEV STUDIO" if mode == "cargo" else "L I N E H A U L"
+    footer_label = {"cargo": "ANDY'S DEV STUDIO", "pfg": "P F G"}.get(mode, "L I N E H A U L")
 
     if layout == "sticker":
         badge = [(0.10,.22),(.22,.10),(.78,.10),(.90,.22),(.90,.78),(.78,.90),(.22,.90),(.10,.78)]
@@ -666,7 +674,7 @@ def main():
     is_wrap = args.category == "tumblers" or any(w in gear["name"].lower() for w in ("mug","tumbler","cup","bottle","mat","pad"))
     style = None if is_wrap else print_style(args.date, args.mode, args.category, gear["name"], is_emb)
     if public_profile:
-        from linehaul_render import garment_contrast, render
+        from linehaul_render import render
         img, available_width = render(design, public_profile)
         style = design["layout"]
     elif args.category == "stickers":
@@ -684,6 +692,14 @@ def main():
     if args.linehaul_symbol and not public_profile:
         img = render_linehaul_artwork(img.size, slogan, args.linehaul_symbol, args.linehaul_layout, font, is_emb)
         style = "linehaul-" + args.linehaul_symbol + "-" + str(args.linehaul_layout)
+    if args.category == "stickers" and not public_profile:
+        from linehaul_render import cohesive_sticker, trimmed
+        img = cohesive_sticker(trimmed(img))
+    pfg_fit = args.mode == "pfg" and args.category in {"work-tees", "hoodies", "stickers"}
+    if pfg_fit:
+        from linehaul_render import trimmed
+        img = trimmed(img)
+        available_width = img.width
     png=args.out/f"{seed}.png"
     img.save(png,dpi=(300,300))
     previews=[]
@@ -697,14 +713,16 @@ def main():
         api.verify_api_shop()
         product=next((p for p in api.products() if "merch:"+seed in (p.get("tags") or [])),None)
         if product is None:
-            if public_profile:
+            if public_profile or pfg_fit:
                 from linehaul_print import print_area, resolve, with_upload
+                from linehaul_render import garment_contrast
                 options = {key: getattr(args, key) for key in ("template", "blueprint", "provider", "colors")}
                 if args.position != "front":
                     options["position"] = args.position
                 catalog = resolve(api, args.category, options)
                 contrast = {color: garment_contrast(img, value) for color, value in GARMENTS.items()}
-                product_placement = print_area(args.category, design, img, available_width, catalog, contrast)
+                product_placement = print_area(args.category, design if public_profile else {}, img,
+                                               available_width, catalog, contrast)
                 product_placement = with_upload(product_placement, api.upload(png))
             else:
                 blueprint,provider,variants,areas=placement(api,gear,args)

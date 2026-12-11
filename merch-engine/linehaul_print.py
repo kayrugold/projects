@@ -105,10 +105,7 @@ def print_area(category, design, image, available_width, catalog, contrast):
     for candidate in configured:
         color = candidate["color"]
         recommended = design.get("artwork", {}).get("colors", GARMENTS)
-        if category == "stickers":
-            if contrast["white"] < 2.1:
-                continue
-        elif color not in recommended or color not in GARMENTS or contrast[color] < 2.1:
+        if category != "stickers" and (color not in recommended or color not in GARMENTS or contrast[color] < 2.1):
             continue
         ph = candidate["placeholder"]
         ref = candidate["reference"]

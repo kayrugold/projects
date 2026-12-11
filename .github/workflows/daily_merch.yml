@@ -7,7 +7,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [drafts-and-sync, sync-only, approve, withdraw, generate-blueprint]
+        options: [drafts-and-sync, pfg-drafts, sync-only, approve, withdraw, generate-blueprint]
         default: drafts-and-sync
       product_id:
         description: Printify product ID for approve or withdraw
@@ -73,7 +73,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -r merch-engine/requirements.txt
       - name: Recover the original run date
-        if: github.event_name == 'schedule' || inputs.operation == 'drafts-and-sync'
+        if: github.event_name == 'schedule' || inputs.operation == 'drafts-and-sync' || inputs.operation == 'pfg-drafts'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

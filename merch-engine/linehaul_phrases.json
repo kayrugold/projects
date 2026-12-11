@@ -1,0 +1,135 @@
+{
+  "everyday": [
+    ["humor", "IT LOOKED SHORTER / ON THE MAP"],
+    ["coffee", "ONE MORE MILE / ONE MORE COFFEE"],
+    ["workwear", "OFF DUTY / STILL IN BOOTS"],
+    ["cb", "COPY THAT"],
+    ["night", "LATE RUN"],
+    ["reefer", "KEEP COLD"],
+    ["highway", "SLOW LANE"],
+    ["workwear", "SHIFT DONE"]
+  ],
+  "pfg": [
+    ["workwear", "DOCK CHECK / GOOD TO GO"],
+    ["reefer", "COLD FREIGHT / WARM WELCOME"],
+    ["night", "LIGHTS ON / RAMP DOWN"]
+  ],
+  "new-year": [
+    ["highway", "NEW YEAR / SAME LONG ROAD"],
+    ["night", "FIRST MILE / AFTER MIDNIGHT"],
+    ["trucking", "NEW MILES / OLD IRON"],
+    ["workwear", "FIRST SHIFT"]
+  ],
+  "mlk-day": [
+    ["highway", "KEEP MOVING / TOWARD JUSTICE"],
+    ["workwear", "MILES WITH / PURPOSE"],
+    ["highway", "A ROAD / FOR EVERYONE"]
+  ],
+  "valentines-day": [
+    ["highway", "LOVE YOU / FROM THE ROAD"],
+    ["trucking", "HEART AT HOME / WHEELS WESTBOUND"],
+    ["coffee", "HOT COFFEE / WARM HEART"],
+    ["night", "LAST STOP / THEN HOME"]
+  ],
+  "presidents-day": [
+    ["highway", "COAST TO COAST / BUILT TO HAUL"],
+    ["trucking", "STATE LINE / AFTER STATE LINE"],
+    ["highway", "MILES ACROSS / AMERICA"]
+  ],
+  "st-patricks-day": [
+    ["diesel", "LUCKY BREAKS / GOOD BRAKES"],
+    ["highway", "GREEN LIGHTS / ALL THE WAY"],
+    ["trucking", "LUCKY LOAD / LONG ROAD"]
+  ],
+  "easter": [
+    ["trucking", "EASTER RUN / HOME BY SUNDAY"],
+    ["highway", "EGG RUN / NO BUMPS"],
+    ["night", "DAWN DISPATCH / SUNDAY MILES"],
+    ["reefer", "HANDLE WITH CARE / EASTER FREIGHT"]
+  ],
+  "earth-day": [
+    ["highway", "TAKE CARE / OF THE ROAD HOME"],
+    ["workwear", "LEAVE THE STOP / CLEANER"],
+    ["trucking", "ONE PLANET / MANY MILES"]
+  ],
+  "cinco-de-mayo": [
+    ["trucking", "CINCO DE MAYO / STILL ROLLING"],
+    ["highway", "MILLAS Y / BUEN CAMINO"],
+    ["workwear", "HECHO PARA / EL CAMINO"]
+  ],
+  "mothers-day": [
+    ["highway", "CALL MOM / AT THE NEXT STOP"],
+    ["trucking", "MOM TAUGHT ME / TO KEEP ROLLING"],
+    ["night", "LONG MILES / HOME TO MOM"]
+  ],
+  "memorial-day": [
+    ["highway", "MILES IN / REMEMBRANCE"],
+    ["workwear", "REMEMBER / THEIR SACRIFICE"],
+    ["trucking", "THE ROAD / WE REMEMBER"]
+  ],
+  "graduation": [
+    ["highway", "NEXT STOP / THE OPEN ROAD"],
+    ["trucking", "GRADUATED / STILL GEARED UP"],
+    ["workwear", "CAP OFF / SHIFT ON"]
+  ],
+  "flag-day": [
+    ["highway", "FIFTY STARS / FIFTY STATES"],
+    ["trucking", "STARS ABOVE / STATE LINES BELOW"],
+    ["workwear", "OLD GLORY / ON THE ROAD"]
+  ],
+  "juneteenth": [
+    ["highway", "FREEDOM / FOR EVERY MILE"],
+    ["workwear", "JUNETEENTH / REMEMBER THE DAY"],
+    ["highway", "THE ROAD / TO FREEDOM"]
+  ],
+  "fathers-day": [
+    ["workwear", "DAD TAUGHT ME / TO CHECK THE OIL"],
+    ["trucking", "DADS WHO / DRIVE THE NIGHT"],
+    ["highway", "RIDE HOME / WITH DAD"]
+  ],
+  "independence-day": [
+    ["highway", "JULY FOURTH / MILE AFTER MILE"],
+    ["trucking", "INDEPENDENCE RUN / COAST TO COAST"],
+    ["night", "FIREWORKS IN / THE REARVIEW"],
+    ["workwear", "HOMETOWN PARADE / LAST STOP"]
+  ],
+  "summer-haul": [
+    ["highway", "HOT PAVEMENT / LONG DAYLIGHT"],
+    ["reefer", "OUTSIDE HOT / INSIDE FROZEN"],
+    ["coffee", "ICED COFFEE / HEAVY FREIGHT"],
+    ["night", "BEAT THE HEAT / RUN AFTER DARK"]
+  ],
+  "back-to-school": [
+    ["trucking", "FIRST BELL / LAST DELIVERY"],
+    ["highway", "SCHOOL ZONE / EASY DOES IT"],
+    ["workwear", "SCHOOL SUPPLIES / BY SUNRISE"]
+  ],
+  "labor-day": [
+    ["workwear", "FOR THE CREW / THAT SHOWS UP"],
+    ["trucking", "LABOR DAY / STILL ON THE CLOCK"],
+    ["coffee", "COFFEE FOR / THE WORKING SHIFT"]
+  ],
+  "driver-appreciation": [
+    ["trucking", "THANK A DRIVER / YOUR LOAD MADE IT"],
+    ["night", "WE THANK / THE NIGHT RUN"],
+    ["workwear", "THE CREW / THAT KEEPS US MOVING"],
+    ["highway", "RESPECT THE / MILES"]
+  ],
+  "night-shift": [
+    ["night", "HAUNTED HIGHWAYS / AFTER MIDNIGHT"],
+    ["diesel", "NO SPIRITS / JUST DIESEL"],
+    ["trucking", "GHOST RUN / FULL TRAILER"],
+    ["highway", "TRICK OR TREAT / CB REPEAT"]
+  ],
+  "veterans-day": [
+    ["workwear", "SERVICE / WE REMEMBER"],
+    ["trucking", "THANK YOU / FOR YOUR SERVICE"],
+    ["highway", "THESE MILES / HONOR YOUR SERVICE"]
+  ],
+  "thanksgiving": [
+    ["trucking", "THANKFUL / TO MAKE IT HOME"],
+    ["reefer", "TURKEY LOAD / COLD CHAIN"],
+    ["night", "LAST RUN / BEFORE DINNER"],
+    ["workwear", "GRATEFUL FOR / THE ROAD CREW"]
+  ]
+}
