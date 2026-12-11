@@ -2113,6 +2113,564 @@
       ]
     },
     {
+      "id": "6b1c5b1ca4bd57eb7301b248",
+      "title": "LATE RUN | Heavyweight Pocket Tee",
+      "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
+      "tags": [
+        "public",
+        "pocket-tees",
+        "merch:lh2-2026-12-11-48867660701-pocket-tees-2",
+        "lh-key:a4f8990a89122f7384bf88d1",
+        "lh-pixels:bed6388ae9821023cd17c5aa",
+        "lh-style:native/clean-lettering/industrial/heritage",
+        "lh-slogan:a4f8990a89122f7384bf88d1",
+        "approved"
+      ],
+      "category": "pocket-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99922/late-run-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99923/late-run-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99924/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99925/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99922/late-run-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99923/late-run-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99924/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99925/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99922/late-run-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99923/late-run-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99924/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99925/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 102569,
+          "price": 2999,
+          "title": "Charcoal / S",
+          "sku": "16692357367633624738"
+        },
+        {
+          "id": 102570,
+          "price": 2999,
+          "title": "Charcoal / M",
+          "sku": "46526222745171805263"
+        },
+        {
+          "id": 102571,
+          "price": 2999,
+          "title": "Charcoal / L",
+          "sku": "27142680756670196243"
+        },
+        {
+          "id": 102572,
+          "price": 2999,
+          "title": "Charcoal / XL",
+          "sku": "31736027689967604357"
+        },
+        {
+          "id": 102573,
+          "price": 3399,
+          "title": "Charcoal / 2XL",
+          "sku": "22284021081796040501"
+        },
+        {
+          "id": 102574,
+          "price": 3399,
+          "title": "Charcoal / 3XL",
+          "sku": "48601356345379879359"
+        },
+        {
+          "id": 102587,
+          "price": 2999,
+          "title": "Navy / S",
+          "sku": "17561782006467022132"
+        },
+        {
+          "id": 102588,
+          "price": 2999,
+          "title": "Navy / M",
+          "sku": "17641034695624067344"
+        },
+        {
+          "id": 102589,
+          "price": 2999,
+          "title": "Navy / L",
+          "sku": "20422782939703213572"
+        },
+        {
+          "id": 102590,
+          "price": 2999,
+          "title": "Navy / XL",
+          "sku": "32687843889581087366"
+        },
+        {
+          "id": 102591,
+          "price": 3399,
+          "title": "Navy / 2XL",
+          "sku": "14042344480656567500"
+        },
+        {
+          "id": 102592,
+          "price": 3399,
+          "title": "Navy / 3XL",
+          "sku": "25851287645167693721"
+        },
+        {
+          "id": 102629,
+          "price": 2999,
+          "title": "Black / S",
+          "sku": "32116712533301735031"
+        },
+        {
+          "id": 102630,
+          "price": 2999,
+          "title": "Black / M",
+          "sku": "15863571547678920676"
+        },
+        {
+          "id": 102631,
+          "price": 2999,
+          "title": "Black / L",
+          "sku": "61156355004105348989"
+        },
+        {
+          "id": 102632,
+          "price": 2999,
+          "title": "Black / XL",
+          "sku": "26920849228686291435"
+        },
+        {
+          "id": 102633,
+          "price": 3399,
+          "title": "Black / 2XL",
+          "sku": "19834697740240423568"
+        },
+        {
+          "id": 102634,
+          "price": 3399,
+          "title": "Black / 3XL",
+          "sku": "27560995515147344505"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b18a4bd57eb7301b23a",
+      "title": "LOW GEAR HIGH COUNTRY | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48867660701-beanies-2",
+        "lh-key:a113ce3b89967656d92b53f9",
+        "lh-pixels:3686073ef5a702d2d11f23cc",
+        "lh-style:native/compact-stripes/condensed/heritage",
+        "lh-slogan:a113ce3b89967656d92b53f9",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "78494614869014350423"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "50036653175446567442"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b17002a67be4b0bbeed",
+      "title": "BACK IN FIVE AIRING UP | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48867660701-beanies-1",
+        "lh-key:9da766dcf4cc2448b791448c",
+        "lh-pixels:081529599ae381e34bf93640",
+        "lh-style:native/clean-lettering/industrial/heritage",
+        "lh-slogan:9da766dcf4cc2448b791448c",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116425/109382/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116425/109401/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116425/109988/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116425/109990/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116417/109382/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116417/109401/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116417/109988/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b17002a67be4b0bbeed/116417/109990/back-in-five-airing-up-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "72987060525421787037"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "10573305387413622531"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b15d06c27601e061ecb",
+      "title": "KEEP THE FREIGHT MOVING | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48867660701-hats-3",
+        "lh-key:d6ab7c4def561c8ca7c7bdbc",
+        "lh-pixels:430b272e1ac1cb4a8f99d97b",
+        "lh-style:native/cap-tractor/industrial/reflective",
+        "lh-slogan:d6ab7c4def561c8ca7c7bdbc",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b15d06c27601e061ecb/118722/110130/keep-the-freight-moving-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b15d06c27601e061ecb/118722/109459/keep-the-freight-moving-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b15d06c27601e061ecb/118722/110115/keep-the-freight-moving-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b15d06c27601e061ecb/118722/110118/keep-the-freight-moving-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "11213959444928818799"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b13d06c27601e061ec7",
+      "title": "CHRISTMAS EVE WESTBOUND | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48867660701-hats-2",
+        "lh-key:494fb8c4c4659976faea33a4",
+        "lh-pixels:d67dd817ac1486ef32b35456",
+        "lh-style:native/cap-lettering/industrial/christmas",
+        "lh-slogan:494fb8c4c4659976faea33a4",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b13d06c27601e061ec7/118722/110130/christmas-eve-westbound-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b13d06c27601e061ec7/118722/109459/christmas-eve-westbound-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b13d06c27601e061ec7/118722/110115/christmas-eve-westbound-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b13d06c27601e061ec7/118722/110118/christmas-eve-westbound-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "10271605080097241642"
+        }
+      ]
+    },
+    {
       "id": "6b1c0574ab13a61e13060844",
       "title": "DIESEL AND DISCIPLINE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
