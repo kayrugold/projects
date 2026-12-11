@@ -3328,6 +3328,346 @@
       ]
     },
     {
+      "id": "6b1be9eb618e66e327080ec3",
+      "title": "THIRD SHIFT FIRST LIGHT | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48780926846-beanies-2",
+        "lh-key:d904431cd2ce451e16afba4e",
+        "lh-pixels:66f3c05e47e2c40232aff77c",
+        "lh-style:native/compact-stripes/industrial/heritage",
+        "lh-slogan:d904431cd2ce451e16afba4e",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116425/109382/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116425/109401/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116425/109988/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116425/109990/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116417/109382/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116417/109401/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116417/109988/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9eb618e66e327080ec3/116417/109990/third-shift-first-light-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "23448396565978860998"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "27854845266605367041"
+        }
+      ]
+    },
+    {
+      "id": "6b1be9ea04712ac5230f64ca",
+      "title": "CHAIN UP ROLL OUT | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48780926846-beanies-1",
+        "lh-key:9295d0e5c6f6874b41b71948",
+        "lh-pixels:359fa165080de3b00f78bdd7",
+        "lh-style:native/clean-lettering/industrial/winter",
+        "lh-slogan:9295d0e5c6f6874b41b71948",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116425/109382/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116425/109401/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116425/109988/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116425/109990/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116417/109382/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116417/109401/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116417/109988/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ea04712ac5230f64ca/116417/109990/chain-up-roll-out-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "23461932854895454162"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "14813686898868889131"
+        }
+      ]
+    },
+    {
+      "id": "6b1be9e8a126cc042207b375",
+      "title": "CHRISTMAS MILES AND SMILES | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48780926846-hats-3",
+        "lh-key:4a9034de3841735e8c96a3cb",
+        "lh-pixels:db3a73dc622e0116882af2e4",
+        "lh-style:native/cap-tractor/condensed/christmas",
+        "lh-slogan:4a9034de3841735e8c96a3cb",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/110130/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/109459/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/110115/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/110118/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "31195522921676796765"
+        }
+      ]
+    },
+    {
+      "id": "6b1be9e7a126cc042207b374",
+      "title": "DROP AND HOOK ROLL ON | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48780926846-hats-2",
+        "lh-key:648d0915a6dee1fc254b6b17",
+        "lh-pixels:b8d682800192faeb12e7fbbc",
+        "lh-style:native/cap-lettering/industrial/reflective",
+        "lh-slogan:648d0915a6dee1fc254b6b17",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e7a126cc042207b374/118722/110130/drop-and-hook-roll-on-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e7a126cc042207b374/118722/109459/drop-and-hook-roll-on-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e7a126cc042207b374/118722/110115/drop-and-hook-roll-on-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e7a126cc042207b374/118722/110118/drop-and-hook-roll-on-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "75594618860605476697"
+        }
+      ]
+    },
+    {
+      "id": "6b1be9e55d8acc10c50481bd",
+      "title": "CLOCK IN PULL OUT | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48780926846-hats-1",
+        "lh-key:e6f36afeca126b13a6772180",
+        "lh-pixels:39812700d0e6c896612ea768",
+        "lh-style:native/cap-crest/industrial/heritage",
+        "lh-slogan:e6f36afeca126b13a6772180",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/110130/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/109459/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/110115/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/110118/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "32536281434491193200"
+        }
+      ]
+    },
+    {
       "id": "6b1b9a2f86acabf5c505060b",
       "title": "BUILT FOR THE LONG HAUL MILES DON'T LIE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
