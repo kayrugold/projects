@@ -1,6 +1,168 @@
 {
   "public": [
     {
+      "id": "6b1b9a05c5df2f39b90c8333",
+      "title": "NIGHT FREIGHT | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-daily-hats-3",
+        "lh-key:96af6d56959a644e4434464b",
+        "lh-pixels:2e350f27a82e5c37dde6fd3d",
+        "lh-style:native/cap-tractor/industrial/heritage",
+        "lh-slogan:96af6d56959a644e4434464b",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a05c5df2f39b90c8333/118722/110130/night-freight-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a05c5df2f39b90c8333/118722/109459/night-freight-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a05c5df2f39b90c8333/118722/110115/night-freight-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a05c5df2f39b90c8333/118722/110118/night-freight-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "45701795229781026232"
+        }
+      ]
+    },
+    {
+      "id": "6b1b9a04c5df2f39b90c8330",
+      "title": "MIDNIGHT LINEHAUL | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-daily-hats-2",
+        "lh-key:23904b9b2758b22a9f830b63",
+        "lh-pixels:5e967949d7120f0f3154969b",
+        "lh-style:native/cap-lettering/industrial/heritage",
+        "lh-slogan:23904b9b2758b22a9f830b63",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a04c5df2f39b90c8330/118722/110130/midnight-linehaul-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a04c5df2f39b90c8330/118722/109459/midnight-linehaul-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a04c5df2f39b90c8330/118722/110115/midnight-linehaul-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a04c5df2f39b90c8330/118722/110118/midnight-linehaul-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "23789389589578580321"
+        }
+      ]
+    },
+    {
+      "id": "6b1b9a03e518efc08507da21",
+      "title": "DOCK CREW | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-daily-hats-1",
+        "lh-key:f110a140bead1954e071918c",
+        "lh-pixels:9cff410cb736f083f8a0a677",
+        "lh-style:native/cap-crest/industrial/reflective",
+        "lh-slogan:f110a140bead1954e071918c",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a03e518efc08507da21/118722/110130/dock-crew-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a03e518efc08507da21/118722/109459/dock-crew-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a03e518efc08507da21/118722/110115/dock-crew-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b9a03e518efc08507da21/118722/110118/dock-crew-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "23218092387332189266"
+        }
+      ]
+    },
+    {
       "id": "6b1b41e7a0877283a80ea4ec",
       "title": "LINEHAUL IRON ON ICE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
