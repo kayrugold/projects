@@ -1512,6 +1512,292 @@
       ]
     },
     {
+      "id": "6b1abe541302c52dd70b0ff8",
+      "title": "WEST COAST NIGHT RUN | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-10-review-beanies-2",
+        "lh-key:7608f9811cc7d64732e80eea",
+        "lh-pixels:8166d55d158607aa6d5ef225",
+        "lh-style:native/round-stamp/industrial/heritage",
+        "lh-slogan:7608f9811cc7d64732e80eea",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116425/109382/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116425/109401/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116425/109988/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116425/109990/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116417/109382/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116417/109401/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116417/109988/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe541302c52dd70b0ff8/116417/109990/west-coast-night-run-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "11344774270222924751"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "28337689145784887100"
+        }
+      ]
+    },
+    {
+      "id": "6b1abe539b819e4fe20cb5e9",
+      "title": "YARD TO YARD MILE AFTER MILE | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-10-review-beanies-1",
+        "lh-key:b426fc076015e718098771af",
+        "lh-pixels:05b1eb16ccf2322bbdddda7c",
+        "lh-style:native/road-stripes/industrial/reflective",
+        "lh-slogan:b426fc076015e718098771af",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116425/109382/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116425/109401/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116425/109988/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116425/109990/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116417/109382/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116417/109401/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116417/109988/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe539b819e4fe20cb5e9/116417/109990/yard-to-yard-mile-after-mile-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "23565088876233572630"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "38539978811834905558"
+        }
+      ]
+    },
+    {
+      "id": "6b1abe51ff4ae7fa7d013128",
+      "title": "SHOP BUILT ROAD TESTED | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-review-hats-3",
+        "lh-key:4e323f516580d14b62758f6a",
+        "lh-pixels:565184bca35dfeb3d929403b",
+        "lh-style:native/industrial-stack/mono/heritage",
+        "lh-slogan:4e323f516580d14b62758f6a",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe51ff4ae7fa7d013128/118722/110130/shop-built-road-tested-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe51ff4ae7fa7d013128/118722/109459/shop-built-road-tested-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe51ff4ae7fa7d013128/118722/110115/shop-built-road-tested-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe51ff4ae7fa7d013128/118722/110118/shop-built-road-tested-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "33164488646800692948"
+        }
+      ]
+    },
+    {
+      "id": "6b1abe50a0877283a80df91b",
+      "title": "EVERGREEN EXPRESS | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-review-hats-2",
+        "lh-key:e2364d094e2208ccbdda41fd",
+        "lh-pixels:f6b2f81123061c151f156297",
+        "lh-style:native/highway-shield/industrial/christmas",
+        "lh-slogan:e2364d094e2208ccbdda41fd",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe50a0877283a80df91b/118722/110130/evergreen-express-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe50a0877283a80df91b/118722/109459/evergreen-express-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe50a0877283a80df91b/118722/110115/evergreen-express-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe50a0877283a80df91b/118722/110118/evergreen-express-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "12333070731213054070"
+        }
+      ]
+    },
+    {
       "id": "6b19d6e6d70639fa7f0347fd",
       "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
       "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
@@ -3220,6 +3506,246 @@
           "price": 4899,
           "title": "Black / 5XL",
           "sku": "25927169252780049938"
+        }
+      ]
+    },
+    {
+      "id": "6b180d8a29d929d0f703d363",
+      "title": "Cold Start Winter Run | Gildan 5000 Work Tee",
+      "description": "COLD START. WINTER RUN. Heavy cotton work tee for yard checks and days in the cab. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:2026-12-08-public-work-tees",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/102005/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/102006/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/102001/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/127735/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/102005/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/102006/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/102001/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/127735/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/101998/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "66901487893936437861"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "19795008576395698742"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "31844008232050188633"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "10469075793556484933"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "31234629995119876011"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "19578236840056668779"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "91979426474654966510"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "21782905128624772092"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "20725295984702024327"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "61780072176548036356"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "23754688309606469805"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "16745124709927043067"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "33637231860082698927"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "78568256721213909949"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "13355539266504593741"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "18357058959103437810"
         }
       ]
     }
