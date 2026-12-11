@@ -818,6 +818,700 @@
       ]
     },
     {
+      "id": "6b1b3127a0877283a80e8e98",
+      "title": "NORTH POLE FREIGHT DIVISION | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-10-garment-fit-hoodies-3",
+        "lh-key:d0e4ef2f6ebb255dda6bb680",
+        "lh-pixels:3dc4b5fc5d93cd0f2b0a97da",
+        "lh-style:native/industrial-stack/condensed/christmas",
+        "lh-slogan:d0e4ef2f6ebb255dda6bb680",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32920/98424/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32920/98425/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32920/98426/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32920/98432/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/42213/98424/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/42213/98425/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/42213/98426/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/42213/98432/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32896/98424/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32896/98425/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32896/98426/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32896/98432/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b3127a0877283a80e8e98/32896/110151/north-pole-freight-division-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "15720230122047523088"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "84649100746494510641"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "11357929215992650307"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "22117371247745760191"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "36287119500271273039"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "93044695965378851168"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "98836587601177352355"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "27491085919420097698"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "14932651776067810707"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "30342010104113219583"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "36121386297151802166"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "57562027363098903398"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "14814708503360305602"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "26899514702543529339"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "22800974819464525375"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "16721402077633477240"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "42084821203937058164"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "67076396409281652848"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "29935013024812551228"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "71418920467812719318"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "19505530544757290444"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "25164991589833577129"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "21787440768057401270"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "29004406584147539520"
+        }
+      ]
+    },
+    {
+      "id": "6b1abe6bd0a3a6c351053dc8",
+      "title": "LINEHAUL AFTER DARK | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-10-review-hoodies-1",
+        "lh-key:0b8c9512ee62589791069070",
+        "lh-pixels:dcda187f7c18d7b1a04343a2",
+        "lh-style:native/industrial-stack/industrial/reflective",
+        "lh-slogan:0b8c9512ee62589791069070",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32920/98424/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32920/98425/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32920/98426/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32920/98432/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/42213/98424/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/42213/98425/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/42213/98426/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/42213/98432/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32896/98424/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32896/98425/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32896/98426/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32896/98432/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe6bd0a3a6c351053dc8/32896/110151/linehaul-after-dark-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "31161078435835112957"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "15405911795738430893"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "25580643311559537994"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "25908720436902830845"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "11212493239745216785"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "27108166427935160265"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "70441146920857808572"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "14454908851448225679"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "12176658572011716635"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "17517180686025967288"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "18438488979746221087"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "26934128079105669622"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "33955965143483003862"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "20459937808230952507"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "10764869980977329193"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "33379881585200199124"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "74296333651462957717"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "67009642353653324398"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "29463711340516775973"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "68107924039686023449"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "89360808878706700272"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "60106941967496773684"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "13815417995866562846"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "21023764330281602947"
+        }
+      ]
+    },
+    {
       "id": "6b19d6e6d70639fa7f0347fd",
       "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
       "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
@@ -2526,246 +3220,6 @@
           "price": 4899,
           "title": "Black / 5XL",
           "sku": "25927169252780049938"
-        }
-      ]
-    },
-    {
-      "id": "6b180d8a29d929d0f703d363",
-      "title": "Cold Start Winter Run | Gildan 5000 Work Tee",
-      "description": "COLD START. WINTER RUN. Heavy cotton work tee for yard checks and days in the cab. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
-      "tags": [
-        "public",
-        "work-tees",
-        "merch:2026-12-08-public-work-tees",
-        "holiday",
-        "winter-run",
-        "approved"
-      ],
-      "category": "work-tees",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/102005/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=front-2",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/102006/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=back-2",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/102001/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/12124/127735/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded-2",
-          "variant_ids": [
-            12124,
-            12125,
-            12126,
-            12127,
-            12128,
-            12129,
-            24039,
-            24171
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/102005/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=front-2",
-          "variant_ids": [
-            11986,
-            11987,
-            11988,
-            11989,
-            11990,
-            11991,
-            23993,
-            24126
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/102006/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=back-2",
-          "variant_ids": [
-            11986,
-            11987,
-            11988,
-            11989,
-            11990,
-            11991,
-            23993,
-            24126
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/102001/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded",
-          "variant_ids": [
-            11986,
-            11987,
-            11988,
-            11989,
-            11990,
-            11991,
-            23993,
-            24126
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/127735/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=folded-2",
-          "variant_ids": [
-            11986,
-            11987,
-            11988,
-            11989,
-            11990,
-            11991,
-            23993,
-            24126
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b180d8a29d929d0f703d363/11986/101998/cold-start-winter-run-gildan-5000-work-tee.jpg?camera_label=size-chart",
-          "variant_ids": [
-            11986,
-            11987,
-            11988,
-            11989,
-            11990,
-            11991,
-            23993,
-            24126
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 11986,
-          "price": 2499,
-          "title": "Navy / L",
-          "sku": "66901487893936437861"
-        },
-        {
-          "id": 11987,
-          "price": 2499,
-          "title": "Navy / M",
-          "sku": "19795008576395698742"
-        },
-        {
-          "id": 11988,
-          "price": 2499,
-          "title": "Navy / S",
-          "sku": "31844008232050188633"
-        },
-        {
-          "id": 11989,
-          "price": 2499,
-          "title": "Navy / XL",
-          "sku": "10469075793556484933"
-        },
-        {
-          "id": 11990,
-          "price": 2899,
-          "title": "Navy / 2XL",
-          "sku": "31234629995119876011"
-        },
-        {
-          "id": 11991,
-          "price": 2899,
-          "title": "Navy / 3XL",
-          "sku": "19578236840056668779"
-        },
-        {
-          "id": 12124,
-          "price": 2499,
-          "title": "Black / L",
-          "sku": "91979426474654966510"
-        },
-        {
-          "id": 12125,
-          "price": 2499,
-          "title": "Black / M",
-          "sku": "21782905128624772092"
-        },
-        {
-          "id": 12126,
-          "price": 2499,
-          "title": "Black / S",
-          "sku": "20725295984702024327"
-        },
-        {
-          "id": 12127,
-          "price": 2499,
-          "title": "Black / XL",
-          "sku": "61780072176548036356"
-        },
-        {
-          "id": 12128,
-          "price": 2899,
-          "title": "Black / 2XL",
-          "sku": "23754688309606469805"
-        },
-        {
-          "id": 12129,
-          "price": 2899,
-          "title": "Black / 3XL",
-          "sku": "16745124709927043067"
-        },
-        {
-          "id": 23993,
-          "price": 2899,
-          "title": "Navy / 4XL",
-          "sku": "33637231860082698927"
-        },
-        {
-          "id": 24039,
-          "price": 2899,
-          "title": "Black / 4XL",
-          "sku": "78568256721213909949"
-        },
-        {
-          "id": 24126,
-          "price": 2899,
-          "title": "Navy / 5XL",
-          "sku": "13355539266504593741"
-        },
-        {
-          "id": 24171,
-          "price": 2899,
-          "title": "Black / 5XL",
-          "sku": "18357058959103437810"
         }
       ]
     }
