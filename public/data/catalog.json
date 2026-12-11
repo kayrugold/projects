@@ -1798,6 +1798,184 @@
       ]
     },
     {
+      "id": "6b1abe4f9b819e4fe20cb5e4",
+      "title": "BLACK ICE BLUE HOUR | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-10-review-hats-1",
+        "lh-key:9f88048cabf243022a4e00a5",
+        "lh-pixels:5fa9edcf8979f0d49f311fef",
+        "lh-style:native/round-stamp/industrial/winter",
+        "lh-slogan:9f88048cabf243022a4e00a5",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/110130/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/109459/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/110115/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/110118/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "22158417944544754574"
+        }
+      ]
+    },
+    {
+      "id": "6b1a8eb563aee2c0db09102c",
+      "title": "First Coffee Then Freight | Kiss-Cut Vinyl Sticker",
+      "description": "FIRST COFFEE. THEN FREIGHT. Kiss-cut vinyl for smooth, clean surfaces. No-nonsense road gear made for the yard, the cab, and the miles between. Original Linehaul Outfitters road gear.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:2026-12-10-public-stickers-first-coffee-then-freigh-48536656846-12",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45750/16655/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45750/2176/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45750/20546/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45752/16655/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45752/2177/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45752/20547/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45754/16655/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45754/2178/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45754/20548/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45748/16655/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45748/2175/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a8eb563aee2c0db09102c/45748/20545/first-coffee-then-freight-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "32715203685913415637"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "18600271794897395177"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "25014122581763591218"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "15869018107977148409"
+        }
+      ]
+    },
+    {
       "id": "6b19d6e6d70639fa7f0347fd",
       "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
       "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
