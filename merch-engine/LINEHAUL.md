@@ -28,6 +28,8 @@ Add entries to the existing file so the other themes stay available. A text-only
 
 Select `pfg-drafts` in **Daily merch drafts and catalog** to create a crew tee, hoodie, cap, and sticker using the configured PFG logo. PFG drafts enter the same Council queue with PFG audience tags. Add your own crew phrases to the `pfg` list in [linehaul_phrases.json](linehaul_phrases.json). Rerunning the same workflow resumes its existing draft slots. The scheduled Linehaul operation and the manual PFG batch have separate audiences.
 
+If a failed PFG run already created some drafts and the workflow needs a code fix, dispatch `pfg-drafts` with the failed run's numeric ID in `resume_pfg_run`. The runner uses the original date and skips the slots already recorded in Printify.
+
 ## Review locally
 
 ```sh
