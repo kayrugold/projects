@@ -80,10 +80,10 @@ def landing(image, maximum):
     return copy
 
 
-def title_lines(draw, words, width, y, step, face, color, limit=.81, max_size=.11, center=.5):
+def title_lines(draw, words, width, y, step, face, color, limit=.81, max_size=.11):
     for index, word in enumerate(words):
         print_font = fitted(draw, word, face, width * limit, round(width * max_size))
-        draw.text((width * center, y + index * step), word, font=print_font, fill=color, anchor="mm")
+        draw.text((width / 2, y + index * step), word, font=print_font, fill=color, anchor="mm")
 
 
 def arc_text(image, text, face, color, center, radius, max_size, span=1.3):
@@ -117,25 +117,53 @@ def distress(image, seed):
     image.putalpha(ImageChops.multiply(alpha, mask))
 
 
-def cap_emblem(draw, layout, width, height, color):
-    x, y = width * .19, height * .5
-    r = height * .21
-    stroke = round(height * .049)
-    if layout == "cap-road":
-        draw.polygon(((x - r, y + r), (x - r * .38, y - r),
-                      (x - r * .08, y - r), (x - r * .40, y + r)), fill=color)
-        draw.polygon(((x + r, y + r), (x + r * .38, y - r),
-                      (x + r * .08, y - r), (x + r * .40, y + r)), fill=color)
-        draw.line((x, y + r, x, y + r * .40), fill=color, width=stroke)
-    elif layout == "cap-mountain":
-        draw.line(((x - r, y + r * .58), (x - r * .22, y - r * .77),
-                   (x + r * .18, y - r * .06), (x + r * .45, y - r * .39),
-                   (x + r, y + r * .58)), fill=color, width=stroke, joint="curve")
+def cap_art(draw, layout, words, light, accent):
+    # The cap profile uses a 1600 × 560 artboard with open shapes for stitching.
+    def label(text, x, y, limit, maximum, color, face="industrial"):
+        draw.text((x, y), text, font=fitted(draw, text, face, limit, maximum), fill=color, anchor="mm")
+
+    if layout == "cap-lettering":
+        title_lines(draw, words, 1600, 280 - (len(words) - 1) * 106, 212, "industrial", light, .91, .17)
+    elif layout == "cap-crest":
+        if words == ["LINEHAUL", "FREIGHT CO."]:
+            light, accent = "#fff0d0", "#eba94a"
+        draw.polygon([(183, 102), (615, 102), (800, 46), (985, 102), (1417, 102),
+                      (1370, 349), (800, 525), (230, 349)], outline=accent, width=22)
+        label(words[0], 800, 232 if len(words) > 1 else 282, 1065, 208, light)
+        if len(words) > 1:
+            label(words[1], 800, 394, 620, 95, accent, "condensed")
+    elif layout == "cap-shop":
+        draw.arc((550, 25, 1050, 525), 42, 138, fill=accent, width=23)
+        draw.arc((550, 25, 1050, 525), 222, 318, fill=accent, width=23)
+        draw.line((684, 392, 918, 157), fill=accent, width=42)
+        draw.line((916, 392, 682, 157), fill=accent, width=42)
+        for polygon in (
+            [(886, 181), (888, 127), (932, 104), (909, 149), (931, 171), (974, 146), (952, 191)],
+            [(714, 181), (712, 127), (668, 104), (691, 149), (669, 171), (626, 146), (648, 191)],
+        ):
+            draw.polygon(polygon, fill=accent)
+        label(words[0], 351, 270, 325, 149, light, "condensed")
+        label(words[-1], 1249, 270, 325, 149, light, "condensed")
     else:
-        for axis in range(3):
-            angle = math.pi * axis / 3
-            dx, dy = r * math.cos(angle), r * math.sin(angle)
-            draw.line((x - dx, y - dy, x + dx, y + dy), fill=color, width=stroke)
+        draw.polygon([(688, 59), (912, 59), (963, 142), (1012, 142), (1032, 272),
+                      (1083, 272), (1083, 401), (517, 401), (517, 272), (568, 272),
+                      (588, 142), (637, 142)], outline=light, width=28)
+        draw.polygon([(683, 125), (779, 125), (779, 206), (642, 206)], fill=accent)
+        draw.polygon([(821, 125), (917, 125), (958, 206), (821, 206)], fill=accent)
+        draw.rounded_rectangle((714, 246, 886, 401), radius=23, outline=light, width=21)
+        for x in (760, 800, 840):
+            draw.line((x, 280, x, 369), fill=light, width=19)
+        draw.rounded_rectangle((556, 296, 665, 340), radius=10, fill=accent)
+        draw.rounded_rectangle((935, 296, 1044, 340), radius=10, fill=accent)
+        for points in (
+            [(213, 254), (473, 254), (499, 286), (249, 286)],
+            [(1101, 286), (1127, 254), (1387, 254), (1351, 286)],
+            [(282, 320), (473, 320), (499, 352), (318, 352)],
+            [(1101, 352), (1127, 320), (1318, 320), (1282, 352)],
+        ):
+            draw.polygon(points, fill=accent)
+        draw.line((394, 415, 1206, 415), fill=light, width=18)
+        label(" ".join(words), 800, 493, 1174, 100, light, "condensed")
 
 
 def native(design, profile):
@@ -157,9 +185,7 @@ def native(design, profile):
         title_lines(draw, words, width, height * (.5 if len(words) == 1 else .31), height * .37,
                     "industrial", light, .94, height * .46 / width)
     elif profile["placement"] == "embroidery" and layout.startswith("cap-"):
-        cap_emblem(draw, layout, width, height, accent)
-        title_lines(draw, words, width, height * (.50 - (len(words) - 1) * .17), height * .34,
-                    "industrial", light, .61, height * .43 / width, center=.63)
+        cap_art(draw, layout, words, light, accent)
     elif profile["placement"] == "embroidery":
         # Short, bold lettering works on the small embroidery field.
         ornament = layout in {"compact-emblem", "compact-stripes"}

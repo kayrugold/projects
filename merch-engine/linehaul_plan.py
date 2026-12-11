@@ -14,14 +14,18 @@ TARGETS = {
     "work-tees": 10, "pocket-tees": 2, "long-sleeves": 3, "hoodies": 3,
     "hats": 3, "beanies": 2, "stickers": 2,
 }
-HAT_LAYOUTS = ("cap-road", "cap-mountain", "cap-snowflake")
+CAP_CONCEPTS = (
+    ("cap-crest", "LINEHAUL / FREIGHT CO.", "workwear"),
+    ("cap-tractor", "NIGHT FREIGHT", "night"),
+    ("cap-shop", "SHOP / CREW", "workwear"),
+)
 MODE_TARGETS = {"native": 8, "hybrid": 12, "premium": 5}
 PROFILES = {
     "work-tees": {"canvas": (4400, 5100), "placement": "chest"},
     "pocket-tees": {"canvas": (1500, 900), "placement": "pocket-safe"},
     "long-sleeves": {"canvas": (4100, 4800), "placement": "chest"},
     "hoodies": {"canvas": (4400, 4100), "placement": "chest"},
-    "hats": {"canvas": (1800, 820), "placement": "embroidery"},
+    "hats": {"canvas": (1600, 560), "placement": "embroidery"},
     "beanies": {"canvas": (1600, 680), "placement": "embroidery"},
     "stickers": {"canvas": (1900, 1900), "placement": "sticker"},
 }
@@ -147,6 +151,11 @@ def candidate_sets(day, batch, library):
             design["palette"] = "original"
         design["layout"] = rng.choice(options)
     rng.shuffle(all_candidates)
+    all_candidates.extend(
+        {"mode": "native", "theme": "everyday", "topic": topic, "slogan": slogan, "palette": "heritage",
+         "font": "industrial", "layout": layout, "cap_only": True}
+        for layout, slogan, topic in CAP_CONCEPTS
+    )
     return all_candidates
 
 
@@ -159,11 +168,14 @@ def design_key(design):
 
 
 def compatibles(design, category):
+    if design.get("cap_only"):
+        return category == "hats"
     profile = PROFILES[category]
     if profile["placement"] == "embroidery":
         limit = 12 if category == "beanies" else 15
+        words = design["slogan"].split(" / ")
         return (design["mode"] == "native" and
-                all(len(line) <= limit for line in design["slogan"].split(" / ")))
+                (category != "hats" or len(words) <= 2) and all(len(line) <= limit for line in words))
     if profile["placement"] == "pocket-safe":
         words = design["slogan"].split(" / ")
         return (design["mode"] == "native" and len(words) <= 2 and
@@ -186,7 +198,17 @@ def ranked(candidates, category, modes, themes, counts, excluded):
     slot = counts["category"][category]
     layout = "clean-lettering"
     if category == "hats":
-        layout = HAT_LAYOUTS[slot % len(HAT_LAYOUTS)]
+        plain = [item for item in options if not item.get("cap_only")]
+        graphic = [item for item in options if item.get("cap_only") and item["layout"] != "cap-crest"]
+        crests = [item for item in options if item["layout"] == "cap-crest"]
+        if slot == 0:
+            return crests + [dict(item, layout="cap-crest") for item in plain]
+        if slot == 1:
+            return [dict(item, layout="cap-lettering") for item in plain]
+        # Stable for retries while giving both graphic families a chance across batches.
+        if candidates and int(digest(candidates[0]["slogan"])[0], 16) % 2:
+            graphic.reverse()
+        return graphic + [dict(item, layout="cap-tractor") for item in plain]
     elif category == "beanies" and slot == 1 and candidates:
         # The shuffled candidate order gives repeatable variation for the same batch.
         layout = ("compact-emblem", "compact-stripes")[int(digest(candidates[0]["slogan"])[0], 16) % 2]

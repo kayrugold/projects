@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
 from linehaul_library import MANIFEST, load_library, read_manifest
-from linehaul_plan import HAT_LAYOUTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, ranked, seasonal
+from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, ranked, seasonal
 from linehaul_print import position_rank, print_area
 from linehaul_proof import garment_proof
 from linehaul_render import garment_contrast, render, validate_art
@@ -88,21 +88,18 @@ class ArtworkTests(unittest.TestCase):
 
     def test_hat_emblems_are_distinct_two_color_compositions(self):
         artwork = []
-        for layout in HAT_LAYOUTS:
-            ink, _ = render({**NATIVE, "layout": layout}, PROFILES["hats"])
-            accent = Image.new("L", ink.size)
-            accent.putdata([255 if pixel == (238, 176, 102, 255) else 0 for pixel in ink.getdata()])
-            x0, y0, x1, y1 = accent.getbbox()
-            self.assertGreater(x1 - x0, 200)
-            self.assertGreater(y1 - y0, 200)
-            self.assertLess(x1, ink.width / 2)
-            artwork.append(accent.tobytes())
-        self.assertEqual(len(set(artwork)), len(HAT_LAYOUTS))
+        for layout, slogan, _ in CAP_CONCEPTS:
+            ink, width = render({**NATIVE, "layout": layout, "slogan": slogan}, PROFILES["hats"])
+            colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
+            self.assertEqual(len(colors), 2)
+            self.assertGreater(width, 1050)
+            artwork.append(ink.tobytes())
+        self.assertEqual(len(set(artwork)), len(CAP_CONCEPTS))
 
     def test_batch_reserves_accents_for_a_minority_of_small_placements(self):
         candidates = candidate_sets(DAY, "test-assortment", [])
         for category, expected in (
-            ("hats", HAT_LAYOUTS),
+            ("hats", ["cap-crest", "cap-lettering", None]),
             ("beanies", ["clean-lettering", None]),
             ("pocket-tees", ["clean-lettering", "clean-lettering"]),
         ):
@@ -110,7 +107,8 @@ class ArtworkTests(unittest.TestCase):
             for layout in expected:
                 result = ranked(candidates, category, {"native": 8}, seasonal(DAY), counts_for(selected), set())[0]
                 if layout is None:
-                    self.assertIn(result["layout"], {"compact-emblem", "compact-stripes"})
+                    accents = {"cap-tractor", "cap-shop"} if category == "hats" else {"compact-emblem", "compact-stripes"}
+                    self.assertIn(result["layout"], accents)
                 else:
                     self.assertEqual(result["layout"], layout)
                 selected.append({**result, "category": category})

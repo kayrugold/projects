@@ -637,11 +637,11 @@ def main():
     else:
         pool=(PFG_EVERYDAY + EVERYDAY) if args.mode=="pfg" else EVERYDAY
         slogan=rng_copy.choice(pool)
-    from linehaul_plan import GARMENTS, HAT_LAYOUTS, PROFILES, compatibles, slogan_pool
+    from linehaul_plan import GARMENTS, PROFILES, compatibles, slogan_pool
     public_profile = PROFILES.get(args.category) if args.mode == "public" else None
     if public_profile:
         slogan = " / ".join(line.strip() for line in slogan.split("/") if line.strip())
-        layout = random.Random(seed).choice(HAT_LAYOUTS) if args.category == "hats" else "industrial-stack"
+        layout = "cap-lettering" if args.category == "hats" else "industrial-stack"
         design = {"mode": "native", "layout": layout, "palette": "heritage",
                   "font": "industrial", "slogan": slogan}
         if not slogan or not compatibles(design, args.category):
