@@ -2923,6 +2923,411 @@
       ]
     },
     {
+      "id": "6b1be9f0b61d9c580a099259",
+      "title": "Santa Hat Diesel Piston | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-11-48780926846-stickers-1",
+        "lh-key:5c304b200adf55142b986ac0",
+        "lh-pixels:0ecf7dfcce026f57c7b7f538",
+        "lh-style:premium/original/original/original",
+        "lh-art:15",
+        "lh-master:63ea8652a69a2a9a863f2f60",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45750/16655/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45750/2176/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45750/20546/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45752/16655/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45752/2177/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45752/20547/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45754/16655/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45754/2178/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45754/20548/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45748/16655/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45748/2175/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9f0b61d9c580a099259/45748/20545/santa-hat-diesel-piston-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "28902673801500742516"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "31358591253065731209"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "81059265417963197657"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "11650530556715176524"
+        }
+      ]
+    },
+    {
+      "id": "6b1be9ed5d8acc10c50481c6",
+      "title": "SLEIGH OPS | Heavyweight Pocket Tee",
+      "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
+      "tags": [
+        "public",
+        "pocket-tees",
+        "merch:lh2-2026-12-11-48780926846-pocket-tees-1",
+        "lh-key:bb5d7e8df3f2e44f12eed70e",
+        "lh-pixels:3a676a7fac3f6f937bba1b9e",
+        "lh-style:native/clean-lettering/industrial/christmas",
+        "lh-slogan:bb5d7e8df3f2e44f12eed70e",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "pocket-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102631/99922/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102631/99923/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102631/99924/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102631/99925/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102629,
+            102630,
+            102631,
+            102632,
+            102633,
+            102634
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102571/99922/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102571/99923/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102571/99924/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102571/99925/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102569,
+            102570,
+            102571,
+            102572,
+            102573,
+            102574
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102589/99922/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102589/99923/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102589/99924/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1be9ed5d8acc10c50481c6/102589/99925/sleigh-ops-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            102587,
+            102588,
+            102589,
+            102590,
+            102591,
+            102592
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 102569,
+          "price": 2999,
+          "title": "Charcoal / S",
+          "sku": "20508990548205682163"
+        },
+        {
+          "id": 102570,
+          "price": 2999,
+          "title": "Charcoal / M",
+          "sku": "17396937645822556762"
+        },
+        {
+          "id": 102571,
+          "price": 2999,
+          "title": "Charcoal / L",
+          "sku": "25733081527049771961"
+        },
+        {
+          "id": 102572,
+          "price": 2999,
+          "title": "Charcoal / XL",
+          "sku": "80069676517077913353"
+        },
+        {
+          "id": 102573,
+          "price": 3399,
+          "title": "Charcoal / 2XL",
+          "sku": "57936431090055366638"
+        },
+        {
+          "id": 102574,
+          "price": 3399,
+          "title": "Charcoal / 3XL",
+          "sku": "99687746268534661969"
+        },
+        {
+          "id": 102587,
+          "price": 2999,
+          "title": "Navy / S",
+          "sku": "31321676246004266229"
+        },
+        {
+          "id": 102588,
+          "price": 2999,
+          "title": "Navy / M",
+          "sku": "23199703554872697090"
+        },
+        {
+          "id": 102589,
+          "price": 2999,
+          "title": "Navy / L",
+          "sku": "10044127457579782659"
+        },
+        {
+          "id": 102590,
+          "price": 2999,
+          "title": "Navy / XL",
+          "sku": "17975952983051096284"
+        },
+        {
+          "id": 102591,
+          "price": 3399,
+          "title": "Navy / 2XL",
+          "sku": "27212134027840598407"
+        },
+        {
+          "id": 102592,
+          "price": 3399,
+          "title": "Navy / 3XL",
+          "sku": "21702054569786012871"
+        },
+        {
+          "id": 102629,
+          "price": 2999,
+          "title": "Black / S",
+          "sku": "16828638714671932189"
+        },
+        {
+          "id": 102630,
+          "price": 2999,
+          "title": "Black / M",
+          "sku": "50406263243141880466"
+        },
+        {
+          "id": 102631,
+          "price": 2999,
+          "title": "Black / L",
+          "sku": "18739780669025651898"
+        },
+        {
+          "id": 102632,
+          "price": 2999,
+          "title": "Black / XL",
+          "sku": "22832623790180368225"
+        },
+        {
+          "id": 102633,
+          "price": 3399,
+          "title": "Black / 2XL",
+          "sku": "23481702753939059826"
+        },
+        {
+          "id": 102634,
+          "price": 3399,
+          "title": "Black / 3XL",
+          "sku": "13927006299785842380"
+        }
+      ]
+    },
+    {
       "id": "6b1b9a2f86acabf5c505060b",
       "title": "BUILT FOR THE LONG HAUL MILES DON'T LIE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
