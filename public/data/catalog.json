@@ -1,6 +1,513 @@
 {
   "public": [
     {
+      "id": "6b1b41e7a0877283a80ea4ec",
+      "title": "LINEHAUL IRON ON ICE | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-10-assortment-variety-work-tees-1",
+        "lh-key:5620362235deb22571f42ff7",
+        "lh-pixels:e651ccaa85c740fada01dbfc",
+        "lh-style:premium/original/original/original",
+        "lh-art:21",
+        "lh-master:952cee854d01339a5b14cb15",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/12124/102005/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/12124/102006/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/12124/102001/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/12124/127735/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11872/102005/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11872/102006/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11872/102001/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11872/127735/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11986/102005/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11986/102006/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11986/102001/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11986/127735/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e7a0877283a80ea4ec/11986/101998/linehaul-iron-on-ice-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "35739021809699519582"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "11540368144310045722"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "21150375067722432300"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "10147219232944966561"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "17749497364922119142"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "95700113834348979323"
+        }
+      ]
+    },
+    {
+      "id": "6b1b41e4995361c548031d0d",
+      "title": "ASK ME ABOUT MY DETENTION PAY | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-10-assortment-variety-hoodies-3",
+        "lh-key:c1bac5ad7ea169cdb4c49a9e",
+        "lh-pixels:d660954078f0986c8c941639",
+        "lh-style:native/highway-shield/industrial/reflective",
+        "lh-slogan:c1bac5ad7ea169cdb4c49a9e",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32920/98424/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32920/98425/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32920/98426/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32920/98432/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/42213/98424/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/42213/98425/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/42213/98426/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/42213/98432/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32896/98424/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32896/98425/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32896/98426/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32896/98432/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1b41e4995361c548031d0d/32896/110151/ask-me-about-my-detention-pay-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "17833547007397679973"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "40075917151202755992"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "12026825308291511040"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "24714991881786941362"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "24449407753444334719"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "92543767799260311339"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "17899016406938920928"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "24483830004647151411"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "28180105650113145553"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "29269880822342391884"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "12493737832205436061"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "31708164218772860385"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "11460315666416318268"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "78030692145203623209"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "26140834248724175814"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "21343118658327538573"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "22810103163040658560"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "29917994425440968536"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "21917699961789762421"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "58329396666225882988"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "22625000962562790453"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "32542501575991152877"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "26656050826623573026"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "23045125707261180076"
+        }
+      ]
+    },
+    {
       "id": "6b1b41e2641b94df8402d175",
       "title": "ICE MILES | Gildan 18500 Pullover Hoodie",
       "description": "Cotton-blend fleece pullover for cold starts.",
