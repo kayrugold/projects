@@ -1,6 +1,60 @@
 {
   "public": [
     {
+      "id": "6b1c5edabc7490b02907429d",
+      "title": "FROST OUTSIDE FREIGHT INSIDE | Richardson 112 Trucker Cap",
+      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:lh2-2026-12-11-48870532572-hats-2",
+        "lh-key:57f0cebb9f5e89d0fabbc7d6",
+        "lh-pixels:f263a7a574e39faf9876d483",
+        "lh-style:native/cap-lettering/condensed/winter",
+        "lh-slogan:57f0cebb9f5e89d0fabbc7d6",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edabc7490b02907429d/118722/110130/frost-outside-freight-inside-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edabc7490b02907429d/118722/109459/frost-outside-freight-inside-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edabc7490b02907429d/118722/110115/frost-outside-freight-inside-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edabc7490b02907429d/118722/110118/frost-outside-freight-inside-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "18016341854410501926"
+        }
+      ]
+    },
+    {
       "id": "6b1c5b3d002a67be4b0bbf30",
       "title": "COPY THAT | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
