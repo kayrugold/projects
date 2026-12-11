@@ -9,7 +9,7 @@ from unittest.mock import Mock
 from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
-from daily import PFG_CATEGORIES, pfg_plan
+from daily import PFG_CATEGORIES, pfg_plan, pfg_plan_25
 from generate_merch import PFG_HOODIE_CANVAS, art as legacy_art
 from linehaul_library import MANIFEST, load_library, read_manifest
 from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, normalize, ranked, seasonal
@@ -169,6 +169,22 @@ class BatchTests(unittest.TestCase):
                     "tags": ["pfg", f"merch:{DAY}-pfg-{category}-draft-{slot}"]}
         self.assertEqual(list(pfg_plan([existing], DAY, slot)), first[1:])
         self.assertNotIn(normalize(slogan), {normalize(text) for _, text in pfg_plan([existing], DAY, "pfg-1235")})
+
+    def test_pfg_25_batch_has_unique_resumable_slots(self):
+        slot = "pfg-1234"
+        plan = list(pfg_plan_25([], DAY, slot))
+        self.assertEqual(len(plan), 25)
+        self.assertEqual(len({normalize(slogan) for _, slogan, _ in plan}), 25)
+        self.assertEqual(len({key for _, _, key in plan}), 25)
+        self.assertEqual({category for category, _, _ in plan}, set(PFG_CATEGORIES))
+        self.assertTrue(all(len(line) <= 12 for category, slogan, _ in plan
+                            if category == "hats" for line in slogan.split(" / ")))
+        category, slogan, key = plan[0]
+        existing = {"title": f'{slogan.replace(" / ", " ")} | PFG product',
+                    "tags": ["pfg", f"merch:{DAY}-pfg-{category}-draft-{key}"]}
+        self.assertEqual(list(pfg_plan_25([existing], DAY, slot)), plan[1:])
+        next_plan = list(pfg_plan_25([existing], DAY, "pfg-1235"))
+        self.assertNotIn(normalize(slogan), {normalize(text) for _, text, _ in next_plan})
 
     def test_review_fingerprint_depends_on_design_and_source(self):
         row = {**NATIVE, "category": "work-tees", "theme": "everyday", "artwork_id": "9",
