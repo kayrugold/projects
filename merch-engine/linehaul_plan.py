@@ -4,11 +4,13 @@ from collections import Counter
 from datetime import date
 from difflib import SequenceMatcher
 import hashlib
+import json
+from pathlib import Path
 import random
 import re
 
 from linehaul_batch import EVERYDAY, WINTER, CHRISTMAS
-from season import current, event_rows
+from season import active_events, event_rows
 
 TARGETS = {
     "work-tees": 10, "pocket-tees": 2, "long-sleeves": 3, "hoodies": 3,
@@ -85,19 +87,56 @@ def related_phrase(first, second):
 def seasonal(day):
     season = ("winter" if day.month in (12, 1, 2) else "spring" if day.month <= 5
               else "summer" if day.month <= 8 else "fall")
-    christmas = next(row for row in event_rows(day.year) if row["slug"] == "winter-run")
-    if date.fromisoformat(christmas["start"]) <= day <= date.fromisoformat(christmas["end"]):
-        return {"everyday": 9, "winter": 8, "christmas": 8}
-    event = current(day)
-    if event and event["slug"] not in {"winter-run", "summer-haul"}:
-        return {"everyday": 15, season: 6, event["slug"]: 4}
-    return {"everyday": 17, season: 8}
+    events = active_events(day)
+    major = next((row["slug"] for row in events if row["tier"] == "major"), None)
+    minor = next((row["slug"] for row in events if row["tier"] == "minor"), None)
+    if major == "winter-run":
+        mix = {"everyday": 9, season: 8, "christmas": 8}
+    elif major:
+        mix = {"everyday": 15, season: 6, major: 4}
+    else:
+        mix = {"everyday": 17, season: 8}
+    if minor:
+        mix["everyday"] -= 2
+        mix[season] -= 1
+        mix[minor] = 3
+    return mix
 
 
-def slogan_pool():
+def custom_phrases():
+    path = Path(__file__).with_name("linehaul_phrases.json")
+    custom = json.loads(path.read_text(encoding="utf-8-sig"))
+    allowed = {*EXTRA, "pfg"} | ({row["slug"] for row in event_rows(date.today().year)} - {"winter-run"})
+    if not isinstance(custom, dict) or set(custom) - allowed:
+        raise ValueError("linehaul_phrases.json uses an unknown theme")
+    for theme, phrases in custom.items():
+        if not isinstance(phrases, list):
+            raise ValueError(f"Linehaul phrase theme {theme} must be a list")
+        for phrase in phrases:
+            if (not isinstance(phrase, list) or len(phrase) != 2
+                    or not all(isinstance(value, str) for value in phrase)
+                    or not re.fullmatch(r"[a-z][a-z0-9-]*", phrase[0])
+                    or not normalize(phrase[1]) or len(phrase[1]) > 90
+                    or len(phrase[1].split(" / ")) > 3):
+                raise ValueError(f"Invalid Linehaul phrase in {theme}: {phrase!r}")
+    return {theme: [(topic, slogan.strip().upper()) for topic, slogan in entries]
+            for theme, entries in custom.items()}
+
+
+def slogan_pool(holiday_themes=()):
     inherited = {"everyday": EVERYDAY, "winter": WINTER, "christmas": CHRISTMAS}
-    return {theme: [(TOPICS[topic], slogan) for topic, slogan in inherited.get(theme, [])] + additions
-            for theme, additions in EXTRA.items()}
+    pools = {theme: [(TOPICS[topic], slogan) for topic, slogan in inherited.get(theme, [])] + additions
+             for theme, additions in EXTRA.items()}
+    for theme, phrases in custom_phrases().items():
+        if theme in pools or theme in holiday_themes:
+            entries = pools.setdefault(theme, [])
+            seen = {normalize(text) for _, text in entries}
+            for topic, slogan in phrases:
+                key = normalize(slogan)
+                if key not in seen:
+                    entries.append((topic, slogan))
+                    seen.add(key)
+    return pools
 
 
 def mode_targets(weights):
@@ -115,12 +154,13 @@ def mode_targets(weights):
 
 def candidate_sets(day, batch, library):
     rng = random.Random(f"{day}:{batch}")
-    pools = slogan_pool()
-    event = current(day)
-    if event and event["slug"] not in pools:
-        label = event["label"].upper().replace("’", "'")
-        pools[event["slug"]] = [("trucking", f"{label} / {phrase}") for phrase in
-                                ("ROAD CREW", "NIGHT FREIGHT", "LINEHAUL", "HEAVY HAUL")]
+    themes = seasonal(day)
+    pools = slogan_pool(themes)
+    for event in active_events(day):
+        if event["slug"] in themes and event["slug"] not in pools:
+            label = event["label"].upper().replace("’", "'")
+            pools[event["slug"]] = [("trucking", f"{label} / {phrase}") for phrase in
+                                    ("ROAD CREW", "NIGHT FREIGHT", "LINEHAUL", "HEAVY HAUL")]
     all_candidates = []
     for theme, slogans in pools.items():
         for topic, slogan in slogans:

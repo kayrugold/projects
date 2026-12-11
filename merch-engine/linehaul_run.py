@@ -22,7 +22,7 @@ from linehaul_print import print_area, resolve, with_upload
 from linehaul_proof import garment_proof
 from linehaul_render import font, garment_contrast, render, visible_bounds
 from printify import Printify
-from season import ROOT, current
+from season import ROOT, active_events
 
 ARTWORK_REUSE_DAYS = 7
 
@@ -169,7 +169,7 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
     config = config or {}
     modes = mode_targets(weights if weights is not None else MODE_TARGETS)
     themes = seasonal(day)
-    event = current(day)
+    holiday_slugs = {event["slug"] for event in active_events(day)}
     candidates = candidate_sets(day, batch, library)
     out.mkdir(parents=True, exist_ok=True)
     results, skipped, failures = [], [], []
@@ -241,8 +241,8 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                     tags.append(f"lh-slogan:{slogan_key}")
                 if design["theme"] == "christmas":
                     tags.extend(("holiday", "winter-run"))
-                elif event and design["theme"] == event["slug"]:
-                    tags.extend(("holiday", event["slug"]))
+                elif design["theme"] in holiday_slugs:
+                    tags.extend(("holiday", design["theme"]))
                 result = {
                     **{field: value for field, value in design.items() if field != "artwork"},
                     "category": category, "artwork_id": asset["id"] if asset else None,

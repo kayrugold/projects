@@ -15,7 +15,7 @@ from generate_merch import GEAR, PFG_EVERYDAY
 from season import ROOT
 from printify import Printify
 from linehaul_library import fetch_archive
-from linehaul_plan import normalize
+from linehaul_plan import custom_phrases, normalize
 from linehaul_run import draft_batch
 
 ENGINE = ROOT / "merch-engine"
@@ -34,7 +34,7 @@ def batch_date():
 
 def pfg_plan(products, day, slot):
     used = {normalize(row["title"].split(" | ", 1)[0]) for row in products}
-    slogans = PFG_EVERYDAY.copy()
+    slogans = [*PFG_EVERYDAY, *(text for _, text in custom_phrases().get("pfg", []))]
     random.Random(f"{day}:{slot}").shuffle(slogans)
     for category in PFG_CATEGORIES:
         tag_prefix = f"merch:{day}-pfg-{category}-"

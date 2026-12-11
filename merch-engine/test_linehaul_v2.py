@@ -169,6 +169,20 @@ class BatchTests(unittest.TestCase):
         self.assertNotIn("christmas", seasonal(date(2026, 12, 26)))
         self.assertEqual(sum(mode_targets({"native": 30, "hybrid": 50, "premium": 20}).values()), 25)
 
+    def test_calendar_rotates_major_and_minor_themes_without_dropping_everyday(self):
+        for day, expected in (
+            (date(2027, 12, 22), {"everyday", "winter", "christmas", "new-year"}),
+            (date(2027, 12, 29), {"everyday", "winter", "new-year"}),
+            (date(2028, 2, 14), {"everyday", "winter", "valentines-day"}),
+            (date(2028, 10, 31), {"everyday", "fall", "night-shift"}),
+        ):
+            with self.subTest(day=day):
+                weights = seasonal(day)
+                self.assertEqual(set(weights), expected)
+                self.assertEqual(sum(weights.values()), 25)
+                candidates = candidate_sets(day, "future-season", [])
+                self.assertLessEqual(expected, {row["theme"] for row in candidates})
+
     def test_placement_resolution_pocket_and_embroidery(self):
         self.assertEqual(position_rank("pocket-tees", {"position": "front"}, None), 0)
         self.assertEqual(position_rank("pocket-tees", {"position": "back"}, None), 0)
