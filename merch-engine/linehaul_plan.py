@@ -14,13 +14,18 @@ TARGETS = {
     "work-tees": 10, "pocket-tees": 2, "long-sleeves": 3, "hoodies": 3,
     "hats": 3, "beanies": 2, "stickers": 2,
 }
+CAP_CONCEPTS = (
+    ("cap-crest", "LINEHAUL / FREIGHT CO.", "workwear"),
+    ("cap-tractor", "NIGHT FREIGHT", "night"),
+    ("cap-shop", "SHOP / CREW", "workwear"),
+)
 MODE_TARGETS = {"native": 8, "hybrid": 12, "premium": 5}
 PROFILES = {
     "work-tees": {"canvas": (4400, 5100), "placement": "chest"},
-    "pocket-tees": {"canvas": (2200, 2500), "placement": "pocket-safe"},
+    "pocket-tees": {"canvas": (1500, 900), "placement": "pocket-safe"},
     "long-sleeves": {"canvas": (4100, 4800), "placement": "chest"},
     "hoodies": {"canvas": (4400, 4100), "placement": "chest"},
-    "hats": {"canvas": (1800, 820), "placement": "embroidery"},
+    "hats": {"canvas": (1600, 560), "placement": "embroidery"},
     "beanies": {"canvas": (1600, 680), "placement": "embroidery"},
     "stickers": {"canvas": (1900, 1900), "placement": "sticker"},
 }
@@ -39,16 +44,20 @@ EXTRA = {
         ("mountain", "GRADES AND GEARS / WESTBOUND"), ("mountain", "LOW GEAR / HIGH COUNTRY"),
         ("workwear", "CLOCK IN / PULL OUT"), ("workwear", "MILES ON THE CLOCK"),
         ("humor", "ASK ME ABOUT / MY DETENTION PAY"), ("humor", "BACK IN FIVE / AIRING UP"),
+        ("diesel", "DIESEL / AT DAWN"), ("night", "LAST LOAD"), ("cb", "STAY ON 19"),
+        ("trucking", "YARD CREW"), ("workwear", "DOCK CREW"),
     ],
     "winter": [
         ("mountain", "CHAIN LAW / HIGH COUNTRY"), ("reefer", "FROST OUTSIDE / FREIGHT INSIDE"),
         ("doubles", "TWO BOXES / BELOW ZERO"), ("cb", "CHAIN CHECK / CHANNEL 19"),
         ("workwear", "COLD SHIFT / ROAD CREW"), ("night", "BLACK ICE / BLUE HOUR"),
+        ("reefer", "COLD HAUL"), ("mountain", "CHAIN CREW"), ("winter", "ICE MILES"),
     ],
     "christmas": [
         ("highway", "CHRISTMAS EVE / WESTBOUND"), ("reefer", "KEEP THE EGGNOG COLD"),
         ("doubles", "TWO TRAILERS / FULL OF CHEER"), ("cb", "SANTA COPIES / CLEAR TO ROLL"),
         ("mountain", "CHRISTMAS PASS / CHAIN CREW"), ("workwear", "HOLIDAY DOCK / NIGHT SHIFT"),
+        ("christmas", "YULE HAUL"), ("christmas", "SLEIGH OPS"),
     ],
     "spring": [("trucking", "SPRING MILES / HEAVY IRON"), ("highway", "THAWED ROADS / OPEN LANES"),
                ("workwear", "APRIL RAIN / STEEL TOES"), ("mountain", "SNOWMELT / UP THE GRADE")],
@@ -129,15 +138,24 @@ def candidate_sets(day, batch, library):
                              else rng.choice(("heritage", "reflective")))
         design["font"] = rng.choice(("condensed", "industrial", "mono"))
         if design["mode"] == "native":
-            options = ("industrial-stack", "highway-shield", "round-stamp", "road-stripes")
+            design["font"] = rng.choice(("condensed", "industrial"))
+            options = ("industrial-stack", "road-stripes")
+            if " / " in design["slogan"]:
+                options = (*options, "highway-shield", "round-stamp")
         elif design["mode"] == "hybrid":
-            options = ("hybrid-stack", "hybrid-arch")
+            options = (("hybrid-stack", "hybrid-arch") if len(normalize(design["slogan"])) <= 20
+                       else ("hybrid-stack",))
         else:
             options = ("original",)
             design["font"] = "original"
             design["palette"] = "original"
         design["layout"] = rng.choice(options)
     rng.shuffle(all_candidates)
+    all_candidates.extend(
+        {"mode": "native", "theme": "everyday", "topic": topic, "slogan": slogan, "palette": "heritage",
+         "font": "industrial", "layout": layout, "cap_only": True}
+        for layout, slogan, topic in CAP_CONCEPTS
+    )
     return all_candidates
 
 
@@ -150,23 +168,51 @@ def design_key(design):
 
 
 def compatibles(design, category):
+    if design.get("cap_only"):
+        return category == "hats"
     profile = PROFILES[category]
     if profile["placement"] == "embroidery":
+        limit = 12 if category == "beanies" else 15
+        words = design["slogan"].split(" / ")
         return (design["mode"] == "native" and
-                all(len(line) <= 15 for line in design["slogan"].split(" / ")))
+                (category != "hats" or len(words) <= 2) and all(len(line) <= limit for line in words))
+    if profile["placement"] == "pocket-safe":
+        words = design["slogan"].split(" / ")
+        return (design["mode"] == "native" and len(words) <= 2 and
+                all(len(line) <= 10 for line in words) and sum(map(len, words)) <= 17)
     if art := design.get("artwork"):
         return category in art["products"]
     return True
 
 
 def ranked(candidates, category, modes, themes, counts, excluded):
-    return sorted(
+    options = sorted(
         (item for item in candidates if item["theme"] in themes and modes[item["mode"]] > 0
          and design_key(item) not in excluded and compatibles(item, category)),
         key=lambda item: (-(modes[item["mode"]] - counts["mode"][item["mode"]] > 0),
                           -(themes[item["theme"]] - counts["theme"][item["theme"]] > 0),
                           counts["layout"][item["layout"]],
                           counts["palette"][item["palette"]]))
+    if PROFILES[category]["placement"] not in {"embroidery", "pocket-safe"}:
+        return options
+    slot = counts["category"][category]
+    layout = "clean-lettering"
+    if category == "hats":
+        plain = [item for item in options if not item.get("cap_only")]
+        graphic = [item for item in options if item.get("cap_only") and item["layout"] != "cap-crest"]
+        crests = [item for item in options if item["layout"] == "cap-crest"]
+        if slot == 0:
+            return crests + [dict(item, layout="cap-crest") for item in plain]
+        if slot == 1:
+            return [dict(item, layout="cap-lettering") for item in plain]
+        # Stable for retries while giving both graphic families a chance across batches.
+        if candidates and int(digest(candidates[0]["slogan"])[0], 16) % 2:
+            graphic.reverse()
+        return graphic + [dict(item, layout="cap-tractor") for item in plain]
+    elif category == "beanies" and slot == 1 and candidates:
+        # The shuffled candidate order gives repeatable variation for the same batch.
+        layout = ("compact-emblem", "compact-stripes")[int(digest(candidates[0]["slogan"])[0], 16) % 2]
+    return [dict(item, layout=layout) for item in options]
 
 
 def counts_for(designs):

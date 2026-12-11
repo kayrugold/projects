@@ -6,10 +6,12 @@ import math
 
 from generate_merch import GEAR, surcharge
 from linehaul_plan import GARMENTS
+from linehaul_render import has_flat_panel, visible_bounds
 
 QUERIED_BLUEPRINTS = {"pocket-tees", "beanies"}
 APPAREL_SIZES = {"S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "XXL", "XXXL"}
 PREFERRED = ("monster digital", "swiftpod", "printify choice", "spod", "district photo")
+FULL_PRINT_DPI = 200  # Studio floor for full-size raster artwork, measured from actual source pixels.
 
 
 def is_embroidery(placeholder):
@@ -25,14 +27,10 @@ def position_rank(category, placeholder, configured):
     if is_embroidery(placeholder):
         return 0
     if category == "pocket-tees":
-        if position == "back" or position.startswith("back_"):
-            return 2
-        if "right" in position and ("chest" in position or "front" in position):
-            return 3
-        return 0
-    if position == configured:
+        return {"pocket": 4, "above_pocket": 3, "right_chest": 2, "left_chest": 2}.get(position, 0)
+    if configured and position in {"back", "back_dtg", "back_dtf"}:
         return 3
-    return 3 if position == "front" else 2 if position.startswith("front_") else 0
+    return 3 if position in {"front", "front_dtg", "front_dtf"} else 0
 
 
 def resolve(api, category, config):
@@ -94,35 +92,42 @@ def resolve(api, category, config):
 def print_area(category, design, image, available_width, catalog, contrast):
     blueprint, provider, configured = catalog
     variants, groups = [], defaultdict(list)
+    bounds = visible_bounds(image)
+    if bounds is None:
+        raise ValueError("Artwork contains no sufficiently visible ink")
+    if category != "stickers" and has_flat_panel(image, bounds):
+        raise ValueError("Artwork has a large solid color panel")
+    visible_width = (bounds[2] - bounds[0]) / image.width
+    compact = category in {"pocket-tees", "hats", "beanies", "stickers"}
+    resolution_floor = 300 if compact else FULL_PRINT_DPI
     for candidate in configured:
         color = candidate["color"]
         recommended = design.get("artwork", {}).get("colors", GARMENTS)
-        if category != "stickers" and (color not in recommended or color not in GARMENTS or contrast[color] < 2.1):
+        if category == "stickers":
+            if contrast["white"] < 2.1:
+                continue
+        elif color not in recommended or color not in GARMENTS or contrast[color] < 2.1:
             continue
         ph = candidate["placeholder"]
         ref = candidate["reference"]
-        x, y = (ref.get("x", .5), ref.get("y", .5)) if ref else (.5, .5)
+        x, y = (ref.get("x", .5), ref.get("y", .5)) if ref else (.5, .5 if compact else .47)
         if ref and ref.get("angle", 0):
             continue
         # Printify scale is relative to the placeholder width. Derive it from
         # both axes to avoid clipping tall designs in shallow areas.
-        pocket_back = category == "pocket-tees" and ph["position"].startswith("back")
-        target = .42 if pocket_back else .88
-        if design["layout"] == "road-stripes" and category != "stickers":
-            target = min(target, .62)
+        target = .88 if compact else .82
         safe_scale = min(2 * min(x, 1 - x), 2 * min(y, 1 - y) * ph["height"] *
                          image.width / (ph["width"] * image.height)) * .94
         scale = math.floor(min(target, safe_scale, (ref or {}).get("scale", 1),
-                               available_width / ph["width"]) * 10000) / 10000
-        # Size the composition to the target before checking real source pixels.
-        # Upsampled PNGs get no extra credit from the output canvas.
-        minimum = .22 if category == "pocket-tees" else .34
-        if scale < minimum or available_width < math.ceil(scale * ph["width"]):
+                               available_width * 300 / (ph["width"] * resolution_floor)) * 10000) / 10000
+        # Measure the ink rather than the PNG margins, and reject weak placements.
+        minimum = {"pocket-tees": .70, "hats": .58, "beanies": .58, "stickers": .34}.get(category, .58)
+        if scale * visible_width < minimum:
             continue
         variants.append({"id": candidate["id"], "price": candidate["price"], "is_enabled": True})
         groups[(ph["position"], ph.get("decoration_method"), x, y, scale)].append(candidate["id"])
     if not variants:
-        raise ValueError("No compatible variants after print resolution, placement and contrast checks")
+        raise ValueError("Visible artwork cannot fill the print area at the minimum source resolution and contrast")
     areas = []
     for (position, method, x, y, scale), ids in groups.items():
         placeholder = {"position": position, "images": [{"x": x, "y": y, "scale": scale, "angle": 0}]}

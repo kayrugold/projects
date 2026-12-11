@@ -6,12 +6,13 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
 from linehaul_library import MANIFEST, load_library, read_manifest
-from linehaul_plan import PROFILES, TARGETS, candidate_sets, mode_targets, seasonal
+from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, ranked, seasonal
 from linehaul_print import position_rank, print_area
+from linehaul_proof import garment_proof
 from linehaul_render import garment_contrast, render, validate_art
 from linehaul_run import draft_batch, example_catalog, review_fingerprint, submit, work_history
 
@@ -64,10 +65,53 @@ class ArtworkTests(unittest.TestCase):
         self.assertLess(garment_contrast(ink, "#faf5ed"), 2)
         self.assertEqual(ink.getpixel((0, 0))[3], 0)
 
-    def test_embroidery_uses_only_two_solid_colors(self):
-        ink, _ = render(NATIVE, PROFILES["hats"])
-        full_colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
-        self.assertEqual(len(full_colors), 2)
+    def test_long_chest_slogan_wraps_to_two_readable_lines(self):
+        profile = {**PROFILES["work-tees"], "canvas": (800, 900)}
+        design = {**NATIVE, "slogan": "KEEP THE EGGNOG COLD", "layout": "road-stripes"}
+        ink, _ = render(design, profile)
+        mask = Image.new("L", ink.size)
+        mask.putdata([255 if pixel == (246, 228, 191, 255) else 0 for pixel in ink.getdata()])
+        _, rows = mask.getprojection()
+        self.assertEqual(sum(value and not previous for value, previous in zip(rows, [0, *rows])), 2)
+
+    def test_small_placements_default_to_lettering_and_allow_embroidery_variants(self):
+        for category, layout, color_count in (
+            ("hats", "clean-lettering", 1),
+            ("hats", "compact-emblem", 2),
+            ("beanies", "compact-stripes", 2),
+            ("pocket-tees", "compact-stripes", 1),
+        ):
+            with self.subTest(category=category, layout=layout):
+                ink, _ = render({**NATIVE, "layout": layout}, PROFILES[category])
+                full_colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
+                self.assertEqual(len(full_colors), color_count)
+
+    def test_hat_emblems_are_distinct_two_color_compositions(self):
+        artwork = []
+        for layout, slogan, _ in CAP_CONCEPTS:
+            ink, width = render({**NATIVE, "layout": layout, "slogan": slogan}, PROFILES["hats"])
+            colors = {pixel for pixel in ink.getdata() if pixel[-1] == 255}
+            self.assertEqual(len(colors), 2)
+            self.assertGreater(width, 1050)
+            artwork.append(ink.tobytes())
+        self.assertEqual(len(set(artwork)), len(CAP_CONCEPTS))
+
+    def test_batch_reserves_accents_for_a_minority_of_small_placements(self):
+        candidates = candidate_sets(DAY, "test-assortment", [])
+        for category, expected in (
+            ("hats", ["cap-crest", "cap-lettering", None]),
+            ("beanies", ["clean-lettering", None]),
+            ("pocket-tees", ["clean-lettering", "clean-lettering"]),
+        ):
+            selected = []
+            for layout in expected:
+                result = ranked(candidates, category, {"native": 8}, seasonal(DAY), counts_for(selected), set())[0]
+                if layout is None:
+                    accents = {"cap-tractor", "cap-shop"} if category == "hats" else {"compact-emblem", "compact-stripes"}
+                    self.assertIn(result["layout"], accents)
+                else:
+                    self.assertEqual(result["layout"], layout)
+                selected.append({**result, "category": category})
 
     def test_premium_keeps_pixels_and_hybrid_places_text_outside_art(self):
         source = sample()
@@ -114,17 +158,43 @@ class BatchTests(unittest.TestCase):
 
     def test_placement_resolution_pocket_and_embroidery(self):
         self.assertEqual(position_rank("pocket-tees", {"position": "front"}, None), 0)
-        self.assertGreater(position_rank("pocket-tees", {"position": "back"}, None), 0)
+        self.assertEqual(position_rank("pocket-tees", {"position": "back"}, None), 0)
+        self.assertGreater(position_rank("pocket-tees", {"position": "pocket"}, None), 0)
+        self.assertEqual(position_rank("work-tees", {"position": "neck"}, "neck"), 0)
         self.assertEqual(position_rank("hats", {"position": "front", "decoration_method": "dtf"}, None), 0)
         catalog = example_catalog("work-tees")
-        ink = sample()
+        ink, _ = render(NATIVE, PROFILES["work-tees"])
         with self.assertRaisesRegex(ValueError, "resolution"):
             print_area("work-tees", NATIVE, ink, 80, catalog, {"black": 3, "navy": 3, "charcoal": 3, "white": 3, "natural": 3})
         result = print_area("work-tees", NATIVE, ink, 1500, catalog,
                              {"black": 3, "navy": 1, "charcoal": 1, "white": 1, "natural": 1})
         layer = result["print_areas"][0]["placeholders"][0]["images"][0]
-        self.assertLessEqual(layer["scale"] * 3600, 1500)
+        self.assertGreaterEqual(layer["scale"], .58)
+        self.assertLessEqual(layer["scale"] * 3600, 1500 * 300 / 200)
         self.assertEqual(len(result["variants"]), 1)
+
+    def test_solid_panel_fails_on_apparel(self):
+        ink = sample()
+        with self.assertRaisesRegex(ValueError, "solid color panel"):
+            print_area("work-tees", NATIVE, ink, ink.width, example_catalog("work-tees"), {})
+
+    def test_native_sticker_is_readable_against_white(self):
+        ink, width = render(NATIVE, PROFILES["stickers"])
+        white_contrast = garment_contrast(ink, "#f6f3ed")
+        self.assertGreater(white_contrast, 4)
+        placement = print_area("stickers", NATIVE, ink, width, example_catalog("stickers"), {"white": white_contrast})
+        self.assertTrue(placement["variants"])
+
+    def test_pocket_proof_places_ink_on_wearers_left_and_preserves_scale(self):
+        ink = Image.new("RGBA", (100, 45), "#fff000")
+        placeholder = {"position": "pocket", "width": 900, "height": 900}
+        proof = garment_proof(ink, "pocket-tees", "black", placeholder, {"x": .5, "y": .5, "scale": .82},
+                              (400, 300))
+        points = [(i % 400, i // 400) for i, color in enumerate(proof.getdata()) if color == (255, 240, 0)]
+        left = min(x for x, _ in points)
+        right = max(x for x, _ in points)
+        self.assertGreater(left, 200)
+        self.assertAlmostEqual(right-left+1, 400 * .085 * .82, delta=1)
 
     def test_duplicate_history_and_timeout_reconcile(self):
         with TemporaryDirectory() as temp:
@@ -156,8 +226,12 @@ class BatchTests(unittest.TestCase):
                            "recommended_products": ["Heavyweight T-Shirts", "Long-Sleeve Tees", "Hoodies",
                                                     "Pocket-Print Tees", "Stickers"]}
                 entries.append(artwork)
-                image = Image.new("RGBA", (1800, 1660))
-                ImageDraw.Draw(image).ellipse((32+index, 50, 1770, 1585), fill=(240, 190+index, 134))
+                size = (1800, 1660)
+                alpha = Image.new("L", size)
+                ImageDraw.Draw(alpha).ellipse((32+index, 50, 1770, 1585), fill=255)
+                gradient = Image.linear_gradient("L").resize(size)
+                image = ImageOps.colorize(gradient, (140, 125, 110), (250, 228, 180+index)).convert("RGBA")
+                image.putalpha(alpha)
                 image.save(root / "masters" / artwork["filename"])
             manifest(root, entries)
             report, results = draft_batch(DAY, "test", root / "run", root)
