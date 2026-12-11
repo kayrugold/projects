@@ -2113,6 +2113,136 @@
       ]
     },
     {
+      "id": "6b1c5b1fd06c27601e061ee0",
+      "title": "CHRISTMAS PASS CHAIN CREW | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-11-48867660701-stickers-1",
+        "lh-key:b1890920951accb7a6b4a99f",
+        "lh-pixels:60c43dac87dbdd9f92b66333",
+        "lh-style:native/highway-shield/condensed/christmas",
+        "lh-slogan:b1890920951accb7a6b4a99f",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45750/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45750/2176/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45750/20546/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45752/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45752/2177/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45752/20547/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45754/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45754/2178/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45754/20548/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45748/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45748/2175/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45748/20545/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "13404127346025458833"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "21903858461955814692"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "17685955317931831422"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "20757537151367415898"
+        }
+      ]
+    },
+    {
       "id": "6b1c5b1ca4bd57eb7301b248",
       "title": "LATE RUN | Heavyweight Pocket Tee",
       "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
@@ -2864,6 +2994,1742 @@
       ]
     },
     {
+      "id": "6b1c058797c719bf660c55ac",
+      "title": "SILENT NIGHT LOUD DIESEL | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48800135303-work-tees-7",
+        "lh-key:ce2f2a385be362b0b4f26072",
+        "lh-pixels:81fe60a98152416df738925f",
+        "lh-style:native/road-stripes/industrial/christmas",
+        "lh-slogan:ce2f2a385be362b0b4f26072",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/12124/102005/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/12124/102006/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/12124/102001/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/12124/127735/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11872/102005/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11872/102006/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11872/102001/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11872/127735/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11986/102005/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11986/102006/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11986/102001/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11986/127735/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c058797c719bf660c55ac/11986/101998/silent-night-loud-diesel-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "58933111875050383745"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "18607460599608186867"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "95611577581675049305"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "14810444708162888867"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "10009276306652387838"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "26531935139850972753"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "12102888624543212705"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "34924331626752590969"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "99902590171536330993"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "90255818631688737081"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "91161439981819220881"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "19208337094478447342"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "31495807922843910803"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "31341920177463224008"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "15980807832052885101"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "20643310950344094248"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "18217465540685890377"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "24781875232912087275"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "42959597646215655533"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "24653464653616760816"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "12033108426402391076"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "12494627728904930156"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "25195395300978085253"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "17107057681023298898"
+        }
+      ]
+    },
+    {
+      "id": "6b1c05841d248343050778a5",
+      "title": "FREIGHT DOES NOT HIBERNATE | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48800135303-work-tees-6",
+        "lh-key:9296a19759e7ca1946760718",
+        "lh-pixels:b52a5b417aeed332be425628",
+        "lh-style:native/industrial-stack/industrial/winter",
+        "lh-slogan:9296a19759e7ca1946760718",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/12124/102005/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/12124/102006/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/12124/102001/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/12124/127735/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11872/102005/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11872/102006/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11872/102001/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11872/127735/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11986/102005/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11986/102006/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11986/102001/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11986/127735/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c05841d248343050778a5/11986/101998/freight-does-not-hibernate-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "25308113402054138046"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "24327600723592867721"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "33337534098693127607"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "10998750216604825267"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "31896210956214411649"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "12795811491969533272"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "15920226710486540324"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "13471062438049691519"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "82924730166553514307"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "25204651560802492858"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "14350883687240473267"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "19334048086364556043"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "30907775125621627082"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "40508240846250762985"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "32715597627500238595"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "18789061544593308225"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "25210692752748197329"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "37360782094818615718"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "30520789305395723719"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "37218135475834406051"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "19683628241322149903"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "80854320996742125250"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "20318643042895883096"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "20393461631592353602"
+        }
+      ]
+    },
+    {
+      "id": "6b1c0582183052234a0403b5",
+      "title": "SANTA'S LINEHAUL DIVISION | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48800135303-work-tees-5",
+        "lh-key:6cf5d69f75248037a25df891",
+        "lh-pixels:14ff52fdbd857c2b7bad26ac",
+        "lh-style:native/highway-shield/industrial/christmas",
+        "lh-slogan:6cf5d69f75248037a25df891",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/12124/102005/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/12124/102006/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/12124/102001/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/12124/127735/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11872/102005/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11872/102006/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11872/102001/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11872/127735/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11986/102005/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11986/102006/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11986/102001/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11986/127735/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0582183052234a0403b5/11986/101998/santas-linehaul-division-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "76954365486451174306"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "33876844630990453344"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "64507210076733550351"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "29062368751802216365"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "23593306960967885409"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "42290698475400586641"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "18306975300455740245"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "20284990350499374657"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "63283558579273973620"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "25962139350946543766"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "90761774490111601860"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "15185686724391361997"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "77886031915066361914"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "10575043077425077271"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "24562876406552314677"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "59194649689164836224"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "11856703112849247320"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "11372045765480505934"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "27772394926676334717"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "16815179614316525954"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "13364670349516482030"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "27154606934625759250"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "30051937626645648736"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "85241669582509338283"
+        }
+      ]
+    },
+    {
+      "id": "6b1c057e1d24834305077896",
+      "title": "CHAIN CHECK CHANNEL 19 | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48800135303-work-tees-4",
+        "lh-key:98b70dc146662a22c6afa75c",
+        "lh-pixels:19a9e572792e778a82038d47",
+        "lh-style:native/road-stripes/condensed/winter",
+        "lh-slogan:98b70dc146662a22c6afa75c",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/12124/102005/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/12124/102006/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/12124/102001/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/12124/127735/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11872/102005/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11872/102006/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11872/102001/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11872/127735/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11986/102005/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11986/102006/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11986/102001/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11986/127735/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c057e1d24834305077896/11986/101998/chain-check-channel-19-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "11877974679455956536"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "13323830991677646957"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "48848081719602692925"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "30233609468371226065"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "15492517454882439363"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "14646744669628294650"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "14335098722291528059"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "14441913543508620711"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "21390041807471840595"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "20918663286245799129"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "18769204187103868771"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "19919222832743025425"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "22159186332282757838"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "28620158828430314708"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "28892671405734278764"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "31000275454705070261"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "94413561930746725701"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "13622156014789913447"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "28589093106851694554"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "11507490334453541609"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "81165842343027857523"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "22956419934837995319"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "17137897402206032486"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "14519759487623485649"
+        }
+      ]
+    },
+    {
+      "id": "6b1c0576183052234a0403a3",
+      "title": "KEEP THE EGGNOG COLD | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48800135303-work-tees-2",
+        "lh-key:9ccd30d003596e1f09184b14",
+        "lh-pixels:aa49e0efc68332115c48c8b9",
+        "lh-style:native/industrial-stack/industrial/christmas",
+        "lh-slogan:9ccd30d003596e1f09184b14",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/12124/102005/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/12124/102006/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/12124/102001/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/12124/127735/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11872/102005/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11872/102006/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11872/102001/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11872/127735/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11986/102005/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11986/102006/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11986/102001/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11986/127735/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0576183052234a0403a3/11986/101998/keep-the-eggnog-cold-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "72468294488986399149"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "23272995510209952212"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "15624485530048250378"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "12973915839403155129"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "42382886301467574600"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "19067967026494104574"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "70684180222708053200"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "14207819045839910406"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "31105479696000705852"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "10074999739635794170"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "40320611655611282054"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "27900126526726531463"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "87843067706777458610"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "12909868126584929611"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "21416814823122612549"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "77272114549414372998"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "24807014040457902895"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "22936013747678335645"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "98453755058247944469"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "19833740732164454152"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "28021775541043159977"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "16853038677056097245"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "24555182923248123664"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "10368681748572142991"
+        }
+      ]
+    },
+    {
       "id": "6b1c0574ab13a61e13060844",
       "title": "DIESEL AND DISCIPLINE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
@@ -3553,6 +5419,288 @@
           "price": 4899,
           "title": "Charcoal / 5XL",
           "sku": "19496563238860573362"
+        }
+      ]
+    },
+    {
+      "id": "6b1c056b183052234a040395",
+      "title": "Trucker Santa Light Rig | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-11-48800135303-hoodies-2",
+        "lh-key:e110e7c70371ef540aac33d5",
+        "lh-pixels:995b62058685a55a5d459e58",
+        "lh-style:premium/original/original/original",
+        "lh-art:13",
+        "lh-master:dcdb2c459233e26ec4604bc0",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c056b183052234a040395/32920/98424/trucker-santa-light-rig-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c056b183052234a040395/32920/98425/trucker-santa-light-rig-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c056b183052234a040395/32920/98426/trucker-santa-light-rig-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c056b183052234a040395/32920/98432/trucker-santa-light-rig-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c056b183052234a040395/32920/110151/trucker-santa-light-rig-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "18015748443396567683"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "22776626750218880668"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "54765798813893480795"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "32985039105769310845"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "14544104300150392472"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "56621927708099875183"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "21554543527482324163"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "48886346680800571589"
+        }
+      ]
+    },
+    {
+      "id": "6b1c0568ab13a61e13060829",
+      "title": "Fifth Wheel Wrench Wreath | Gildan 18500 Pullover Hoodie",
+      "description": "Cotton-blend fleece pullover for cold starts.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:lh2-2026-12-11-48800135303-hoodies-1",
+        "lh-key:0b2a484ed4dcd93f4f58155f",
+        "lh-pixels:eda78802a50398da12f78b35",
+        "lh-style:premium/original/original/original",
+        "lh-art:25",
+        "lh-master:ac48d1d7e1915f4889f3979e",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0568ab13a61e13060829/32920/98424/fifth-wheel-wrench-wreath-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0568ab13a61e13060829/32920/98425/fifth-wheel-wrench-wreath-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0568ab13a61e13060829/32920/98426/fifth-wheel-wrench-wreath-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0568ab13a61e13060829/32920/98432/fifth-wheel-wrench-wreath-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c0568ab13a61e13060829/32920/110151/fifth-wheel-wrench-wreath-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "71075026806365513265"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "29184805176892761515"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "14739366942315674145"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "12331448267556426922"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "27065337901746112993"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "61671392244765093643"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "13258254433181108769"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "22467701669596634136"
         }
       ]
     },
@@ -5843,6 +7991,148 @@
           "price": 2499,
           "title": "Black / S",
           "sku": "10432159315758976127"
+        }
+      ]
+    },
+    {
+      "id": "6b1bea1bff35edf8c60fb649",
+      "title": "DELIVERING CHRISTMAS MILE BY MILE | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48780926846-work-tees-3",
+        "lh-key:e7f4a94eefa110c3d2618b82",
+        "lh-pixels:77bbb8029dbc3eb653a1d9ef",
+        "lh-style:hybrid/hybrid-stack/mono/christmas",
+        "lh-art:4",
+        "lh-master:08c2118117ba7188f43600c5",
+        "lh-slogan:aa30e2d5be4c902874fb2e05",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102005/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102006/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102001/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/127735/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/101998/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "16921600026799609899"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "29949562931120285285"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "21265255950693695476"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "33596940006502098467"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "30237828988075064043"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "14206383685728246209"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "60021131002395832700"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "10408697972256427622"
         }
       ]
     },
@@ -14272,132 +16562,6 @@
           "price": 499,
           "title": "2\" \u00d7 2\" / White",
           "sku": "15869018107977148409"
-        }
-      ]
-    },
-    {
-      "id": "6b1a88f1ff4ae7fa7d00ea62",
-      "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
-      "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
-      "tags": [
-        "public",
-        "stickers",
-        "merch:2026-12-10-public-stickers",
-        "holiday",
-        "winter-run",
-        "approved"
-      ],
-      "category": "stickers",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45750/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45750
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45750/2176/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45750
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45750/20546/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45750
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45752/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45752
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45752/2177/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45752
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45752/20547/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45752
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45754/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45754
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45754/2178/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45754
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45754/20548/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45754
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45748/16655/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45748
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45748/2175/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45748
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1a88f1ff4ae7fa7d00ea62/45748/20545/snow-pass-night-haul-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45748
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 45750,
-          "price": 499,
-          "title": "3\" \u00d7 3\" / White",
-          "sku": "34020023264687221131"
-        },
-        {
-          "id": 45752,
-          "price": 499,
-          "title": "4\" \u00d7 4\" / White",
-          "sku": "16330186997021134628"
-        },
-        {
-          "id": 45754,
-          "price": 499,
-          "title": "6\" \u00d7 6\" / White",
-          "sku": "29379768686537228283"
-        },
-        {
-          "id": 45748,
-          "price": 499,
-          "title": "2\" \u00d7 2\" / White",
-          "sku": "28580541978815502922"
         }
       ]
     },
