@@ -1,6 +1,134 @@
 {
   "public": [
     {
+      "id": "6b1c5edf9acedde8ab0d198a",
+      "title": "CLEAR ON THE LEFT COME ON BACK | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-11-48870532572-stickers-1",
+        "lh-key:0ace055a7b2c9034270b1c8c",
+        "lh-pixels:c586334007293608a89fac4b",
+        "lh-style:native/industrial-stack/industrial/reflective",
+        "lh-slogan:0ace055a7b2c9034270b1c8c",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45750/16655/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45750/2176/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45750/20546/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45752/16655/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45752/2177/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45752/20547/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45754/16655/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45754/2178/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45754/20548/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45748/16655/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45748/2175/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5edf9acedde8ab0d198a/45748/20545/clear-on-the-left-come-on-back-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "33646986842288581237"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "14326286052017497246"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "14832195332000463023"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "18454726630129781728"
+        }
+      ]
+    },
+    {
       "id": "6b1c5edabc7490b02907429d",
       "title": "FROST OUTSIDE FREIGHT INSIDE | Richardson 112 Trucker Cap",
       "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
