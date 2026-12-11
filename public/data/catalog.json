@@ -1385,6 +1385,734 @@
       ]
     },
     {
+      "id": "6b1c5b2c261c1aea4107103d",
+      "title": "ONE MORE MILE ONE MORE COFFEE | Long-Sleeve Work Tee",
+      "description": "Long sleeves for cool dispatch hours and layering between stops.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:lh2-2026-12-11-48867660701-long-sleeves-3",
+        "lh-key:18e9c43ebcbfdf12edcb25a6",
+        "lh-pixels:31f8fdb293f6a36001656da3",
+        "lh-style:native/road-stripes/condensed/heritage",
+        "lh-slogan:18e9c43ebcbfdf12edcb25a6",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25459/98502/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25459/98503/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25459/100648/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25459/128101/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25450/98502/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25450/98503/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25450/100648/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25450/128101/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b2c261c1aea4107103d/25450/110127/one-more-mile-one-more-coffee-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "15590927350324805833"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "21915938435300644049"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "32271808428930178966"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "28352463498549157442"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "10476990588772479388"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "19636247507097204276"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "26792134090549422880"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "29174193253137071765"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "27244580024156223203"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "32932493761581113695"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "13118079438546655135"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "32517388553784806830"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b29a4bd57eb7301b256",
+      "title": "THERMOS FULL TRAILER FULL | Long-Sleeve Work Tee",
+      "description": "Long sleeves for cool dispatch hours and layering between stops.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:lh2-2026-12-11-48867660701-long-sleeves-2",
+        "lh-key:1ff9a1118b13d85ad8ae1332",
+        "lh-pixels:783ea83e34cef751df1a4533",
+        "lh-style:native/round-stamp/industrial/heritage",
+        "lh-slogan:1ff9a1118b13d85ad8ae1332",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25459/98502/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25459/98503/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25459/100648/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25459/128101/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25450/98502/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25450/98503/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25450/100648/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25450/128101/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b29a4bd57eb7301b256/25450/110127/thermos-full-trailer-full-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "88624803359567052185"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "27675713836141740123"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "12928830316955652019"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "89914912040262882828"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "32012753020372037602"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "28329844684890465793"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "16698742501333751170"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "81784957482129591305"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "38249176123218199979"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "30908469333729003519"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "23672904310952417622"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "20548150484189818661"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b24002a67be4b0bbf0b",
+      "title": "TRUCK STOP COFFEE CREW | Long-Sleeve Work Tee",
+      "description": "Long sleeves for cool dispatch hours and layering between stops.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:lh2-2026-12-11-48867660701-long-sleeves-1",
+        "lh-key:3e1a28bd375fe5f829a5c8f7",
+        "lh-pixels:36755199d6979296776dae6a",
+        "lh-style:native/road-stripes/condensed/heritage",
+        "lh-slogan:3e1a28bd375fe5f829a5c8f7",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25459/98502/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25459/98503/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25459/100648/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25459/128101/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25450/98502/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25450/98503/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25450/100648/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25450/128101/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b24002a67be4b0bbf0b/25450/110127/truck-stop-coffee-crew-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "18858821798195119684"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "11336812714398736024"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "65307406335415304463"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "10051908149207379323"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "29165982260612185751"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "29350229494651085940"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "67601474387008200730"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "22389003321013026954"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "14572466082186356385"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "56848029582175186108"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "10233201257495118818"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "18059568914552706770"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b21002a67be4b0bbf05",
+      "title": "MILES ON THE CLOCK | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-11-48867660701-stickers-2",
+        "lh-key:6f564266aeaf6ffdb61530db",
+        "lh-pixels:079b9ff3aa883eb64189788f",
+        "lh-style:native/industrial-stack/condensed/heritage",
+        "lh-slogan:6f564266aeaf6ffdb61530db",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45750/16655/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45750/2176/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45750/20546/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45752/16655/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45752/2177/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45752/20547/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45754/16655/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45754/2178/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45754/20548/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45748/16655/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45748/2175/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b21002a67be4b0bbf05/45748/20545/miles-on-the-clock-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "15283555177934944689"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "13311413116921250257"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "31795486162554720074"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "13992488950656637729"
+        }
+      ]
+    },
+    {
       "id": "6b1c0574ab13a61e13060844",
       "title": "DIESEL AND DISCIPLINE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
