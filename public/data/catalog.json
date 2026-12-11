@@ -816,6 +816,917 @@
       ]
     },
     {
+      "id": "6b1bea232343efb7b00544c8",
+      "title": "HAULING HOME THE HOLIDAYS | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48780926846-work-tees-5",
+        "lh-key:13e0334284f68bd4bcc22c82",
+        "lh-pixels:7f7b89602730ab26f41d1cb6",
+        "lh-style:hybrid/hybrid-stack/condensed/christmas",
+        "lh-art:24",
+        "lh-master:0ddd2bec32779fb80e1df8e7",
+        "lh-slogan:920a8e36bcb596caecc8ee7d",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea232343efb7b00544c8/12124/102005/hauling-home-the-holidays-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea232343efb7b00544c8/12124/102006/hauling-home-the-holidays-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea232343efb7b00544c8/12124/102001/hauling-home-the-holidays-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea232343efb7b00544c8/12124/127735/hauling-home-the-holidays-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea232343efb7b00544c8/12124/101998/hauling-home-the-holidays-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "88903776149050997170"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "28426874223043176299"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "27165864228525407869"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "97994220022685673187"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "17895706662260000470"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "29178081589498424343"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "27622287996298247669"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "10099866581030334825"
+        }
+      ]
+    },
+    {
+      "id": "6b1bea1fa73c3f703f068b57",
+      "title": "LINEHAUL ALL-WEATHER FREIGHT | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48780926846-work-tees-4",
+        "lh-key:d88edc83cc613af11ebf2e14",
+        "lh-pixels:7414464c50b1735974f24f72",
+        "lh-style:premium/original/original/original",
+        "lh-art:3",
+        "lh-master:ab1dfe91f29b27be5506bee7",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/12124/102005/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/12124/102006/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/12124/102001/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/12124/127735/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11872/102005/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11872/102006/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11872/102001/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11872/127735/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11986/102005/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11986/102006/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11986/102001/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11986/127735/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1fa73c3f703f068b57/11986/101998/linehaul-all-weather-freight-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11987,
+            11988
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "74366388024321363843"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "25001372519663189382"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "27017091651123498190"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "22435111337994453623"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "11936263718943576265"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "10432159315758976127"
+        }
+      ]
+    },
+    {
+      "id": "6b1bea1bff35edf8c60fb649",
+      "title": "DELIVERING CHRISTMAS MILE BY MILE | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48780926846-work-tees-3",
+        "lh-key:e7f4a94eefa110c3d2618b82",
+        "lh-pixels:77bbb8029dbc3eb653a1d9ef",
+        "lh-style:hybrid/hybrid-stack/mono/christmas",
+        "lh-art:4",
+        "lh-master:08c2118117ba7188f43600c5",
+        "lh-slogan:aa30e2d5be4c902874fb2e05",
+        "holiday",
+        "winter-run",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102005/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102006/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/102001/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/127735/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea1bff35edf8c60fb649/12124/101998/delivering-christmas-mile-by-mile-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "16921600026799609899"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "29949562931120285285"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "21265255950693695476"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "33596940006502098467"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "30237828988075064043"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "14206383685728246209"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "60021131002395832700"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "10408697972256427622"
+        }
+      ]
+    },
+    {
+      "id": "6b1bea181a4d18346c02a6ff",
+      "title": "EARNED BEFORE SUNRISE | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48780926846-work-tees-2",
+        "lh-key:9cd1f3a9bbaaf3fb29a42a5a",
+        "lh-pixels:57bccba81cd135893a3f6769",
+        "lh-style:hybrid/hybrid-stack/condensed/reflective",
+        "lh-art:6",
+        "lh-master:79266386dce13d1f293eb2b2",
+        "lh-slogan:e964455bc71ed4a59e2a057b",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/12124/102005/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/12124/102006/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/12124/102001/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/12124/127735/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11872/102005/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11872/102006/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11872/102001/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11872/127735/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11986/102005/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11986/102006/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11986/102001/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11986/127735/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea181a4d18346c02a6ff/11986/101998/earned-before-sunrise-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "12696710638075008984"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "32477525909982594886"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "78917033961658401496"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "23159412112418116813"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "59523435538697290647"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "14448629443697353513"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "12499063046512211748"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "18942555349270286838"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "14340486439266350598"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "57448720284576225169"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "22571663970285936339"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "30788132570477334086"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "31338154910089289412"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "33568625648534843547"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "10545792869245842721"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "21468996254795657771"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "32246066174187921060"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "10359592687052835919"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "19024886361573035911"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "20490287584512112520"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "10310340930518958708"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "75676528972625478455"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "28140552157616122058"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "13318520386626906100"
+        }
+      ]
+    },
+    {
+      "id": "6b1bea132343efb7b00544b0",
+      "title": "CHANNEL 19 ROAD CREW | Gildan 5000 Work Tee",
+      "description": "Heavy cotton work tee for yard checks and days in the cab.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:lh2-2026-12-11-48780926846-work-tees-1",
+        "lh-key:9d0bc1f78fec3d16761b1384",
+        "lh-pixels:4c72bed0ca4257c991ea490a",
+        "lh-style:hybrid/hybrid-arch/industrial/heritage",
+        "lh-art:16",
+        "lh-master:75d74d64724f5bf3c38a5b5b",
+        "lh-slogan:ec59cdc3b9ace7f5cfd90771",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/12124/102005/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/12124/102006/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/12124/102001/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/12124/127735/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12125,
+            12126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/11872/102005/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/11872/102006/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/11872/102001/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/11872/127735/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1bea132343efb7b00544b0/11872/101998/channel-19-road-crew-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11873,
+            11874
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "57109658439493329823"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "49065370255714809836"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "17205250837765427759"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "20337801942034953615"
+        }
+      ]
+    },
+    {
       "id": "6b1b9a2f86acabf5c505060b",
       "title": "BUILT FOR THE LONG HAUL MILES DON'T LIE | Gildan 5000 Work Tee",
       "description": "Heavy cotton work tee for yard checks and days in the cab.",
