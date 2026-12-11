@@ -80,10 +80,10 @@ def landing(image, maximum):
     return copy
 
 
-def title_lines(draw, words, width, y, step, face, color, limit=.81, max_size=.11):
+def title_lines(draw, words, width, y, step, face, color, limit=.81, max_size=.11, center=.5):
     for index, word in enumerate(words):
         print_font = fitted(draw, word, face, width * limit, round(width * max_size))
-        draw.text((width / 2, y + index * step), word, font=print_font, fill=color, anchor="mm")
+        draw.text((width * center, y + index * step), word, font=print_font, fill=color, anchor="mm")
 
 
 def arc_text(image, text, face, color, center, radius, max_size, span=1.3):
@@ -117,6 +117,27 @@ def distress(image, seed):
     image.putalpha(ImageChops.multiply(alpha, mask))
 
 
+def cap_emblem(draw, layout, width, height, color):
+    x, y = width * .19, height * .5
+    r = height * .21
+    stroke = round(height * .049)
+    if layout == "cap-road":
+        draw.polygon(((x - r, y + r), (x - r * .38, y - r),
+                      (x - r * .08, y - r), (x - r * .40, y + r)), fill=color)
+        draw.polygon(((x + r, y + r), (x + r * .38, y - r),
+                      (x + r * .08, y - r), (x + r * .40, y + r)), fill=color)
+        draw.line((x, y + r, x, y + r * .40), fill=color, width=stroke)
+    elif layout == "cap-mountain":
+        draw.line(((x - r, y + r * .58), (x - r * .22, y - r * .77),
+                   (x + r * .18, y - r * .06), (x + r * .45, y - r * .39),
+                   (x + r, y + r * .58)), fill=color, width=stroke, joint="curve")
+    else:
+        for axis in range(3):
+            angle = math.pi * axis / 3
+            dx, dy = r * math.cos(angle), r * math.sin(angle)
+            draw.line((x - dx, y - dy, x + dx, y + dy), fill=color, width=stroke)
+
+
 def native(design, profile):
     width, height = profile["canvas"]
     image = Image.new("RGBA", (width, height))
@@ -135,6 +156,10 @@ def native(design, profile):
     if profile["placement"] == "pocket-safe":
         title_lines(draw, words, width, height * (.5 if len(words) == 1 else .31), height * .37,
                     "industrial", light, .94, height * .46 / width)
+    elif profile["placement"] == "embroidery" and layout.startswith("cap-"):
+        cap_emblem(draw, layout, width, height, accent)
+        title_lines(draw, words, width, height * (.50 - (len(words) - 1) * .17), height * .34,
+                    "industrial", light, .61, height * .43 / width, center=.63)
     elif profile["placement"] == "embroidery":
         # Short, bold lettering works on the small embroidery field.
         ornament = layout in {"compact-emblem", "compact-stripes"}

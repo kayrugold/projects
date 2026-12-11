@@ -14,6 +14,7 @@ TARGETS = {
     "work-tees": 10, "pocket-tees": 2, "long-sleeves": 3, "hoodies": 3,
     "hats": 3, "beanies": 2, "stickers": 2,
 }
+HAT_LAYOUTS = ("cap-road", "cap-mountain", "cap-snowflake")
 MODE_TARGETS = {"native": 8, "hybrid": 12, "premium": 5}
 PROFILES = {
     "work-tees": {"canvas": (4400, 5100), "placement": "chest"},
@@ -184,8 +185,8 @@ def ranked(candidates, category, modes, themes, counts, excluded):
         return options
     slot = counts["category"][category]
     layout = "clean-lettering"
-    if category == "hats" and slot == 2:
-        layout = "compact-emblem"
+    if category == "hats":
+        layout = HAT_LAYOUTS[slot % len(HAT_LAYOUTS)]
     elif category == "beanies" and slot == 1 and candidates:
         # The shuffled candidate order gives repeatable variation for the same batch.
         layout = ("compact-emblem", "compact-stripes")[int(digest(candidates[0]["slogan"])[0], 16) % 2]
