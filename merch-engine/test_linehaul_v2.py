@@ -11,7 +11,7 @@ from requests import Timeout
 
 from linehaul_library import MANIFEST, load_library, read_manifest
 from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, ranked, seasonal
-from linehaul_print import position_rank, print_area
+from linehaul_print import FRONT_MARGIN, FRONT_TOP_INSET, position_rank, print_area
 from linehaul_proof import garment_proof
 from linehaul_render import garment_contrast, render, validate_art
 from linehaul_run import draft_batch, example_catalog, review_fingerprint, submit, work_history
@@ -177,6 +177,40 @@ class BatchTests(unittest.TestCase):
         ink = sample()
         with self.assertRaisesRegex(ValueError, "solid color panel"):
             print_area("work-tees", NATIVE, ink, ink.width, example_catalog("work-tees"), {})
+
+    def test_full_front_scales_before_anchoring_visible_ink_near_top(self):
+        for category, canvas, field, expected_constraint in (
+            ("work-tees", (1600, 500), (4500, 5100), "width"),
+            ("long-sleeves", (1600, 600), (3319, 3761), "width"),
+            ("hoodies", (1600, 1420), (4110, 2740), "height"),
+        ):
+            with self.subTest(category=category):
+                ink = Image.new("RGBA", canvas)
+                ImageDraw.Draw(ink).ellipse((30, 24, ink.width - 31, ink.height - 31),
+                                           outline="white", width=25)
+                variant = {"id": 1, "price": 3000, "color": "black",
+                           "placeholder": {"position": "front", "width": field[0], "height": field[1]},
+                           "reference": {"x": .5, "y": .65, "scale": .60}}
+                payload = print_area(category, NATIVE, ink, 3200, (1, 1, [variant]), {"black": 8})
+                layer = payload["print_areas"][0]["placeholders"][0]["images"][0]
+                height = layer["scale"] * field[0] / field[1] * ink.height / ink.width
+                visible_top = layer["y"] - height / 2 + height * 24 / ink.height
+                self.assertAlmostEqual(visible_top, FRONT_TOP_INSET)
+                self.assertLessEqual(layer["y"] + height / 2, 1 - FRONT_MARGIN + .0001)
+                if expected_constraint == "width":
+                    self.assertAlmostEqual(layer["scale"], 1 - 2 * FRONT_MARGIN, places=3)
+                else:
+                    self.assertAlmostEqual(height, 1 - FRONT_TOP_INSET - FRONT_MARGIN, places=3)
+
+    def test_configured_back_keeps_its_reference_anchor_and_scale(self):
+        ink, width = render(NATIVE, PROFILES["work-tees"])
+        reference = {"x": .5, "y": .6, "scale": .66}
+        variant = {"id": 1, "price": 3000, "color": "black",
+                   "placeholder": {"position": "back", "width": 3600, "height": 4500},
+                   "reference": reference}
+        payload = print_area("work-tees", NATIVE, ink, width, (1, 1, [variant]), {"black": 8})
+        layer = payload["print_areas"][0]["placeholders"][0]["images"][0]
+        self.assertEqual(layer, {**reference, "angle": 0})
 
     def test_native_sticker_is_readable_against_white(self):
         ink, width = render(NATIVE, PROFILES["stickers"])

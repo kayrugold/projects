@@ -12,6 +12,8 @@ QUERIED_BLUEPRINTS = {"pocket-tees", "beanies"}
 APPAREL_SIZES = {"S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "XXL", "XXXL"}
 PREFERRED = ("monster digital", "swiftpod", "printify choice", "spod", "district photo")
 FULL_PRINT_DPI = 200  # Studio floor for full-size raster artwork, measured from actual source pixels.
+FRONT_MARGIN = .04
+FRONT_TOP_INSET = .025  # The provider's front print area already excludes the neckline.
 
 
 def is_embroidery(placeholder):
@@ -113,13 +115,23 @@ def print_area(category, design, image, available_width, catalog, contrast):
         x, y = (ref.get("x", .5), ref.get("y", .5)) if ref else (.5, .5 if compact else .47)
         if ref and ref.get("angle", 0):
             continue
-        # Printify scale is relative to the placeholder width. Derive it from
-        # both axes to avoid clipping tall designs in shallow areas.
-        target = .88 if compact else .82
-        safe_scale = min(2 * min(x, 1 - x), 2 * min(y, 1 - y) * ph["height"] *
-                         image.width / (ph["width"] * image.height)) * .94
-        scale = math.floor(min(target, safe_scale, (ref or {}).get("scale", 1),
-                               available_width * 300 / (ph["width"] * resolution_floor)) * 10000) / 10000
+        # Printify uses the uploaded artwork's center and width. Fit both axes
+        # before moving the ink toward the top of the printable field.
+        height_at_full_width = ph["width"] * image.height / (ph["height"] * image.width)
+        dpi_limit = available_width * 300 / (ph["width"] * resolution_floor)
+        upper_front = not compact and ph["position"].lower() in {"front", "front_dtg", "front_dtf"}
+        if upper_front:
+            safe_width = 2 * (min(x, 1 - x) - FRONT_MARGIN)
+            safe_height = (1 - FRONT_TOP_INSET - FRONT_MARGIN) / height_at_full_width
+            scale = math.floor(min(safe_width, safe_height, dpi_limit) * 10000) / 10000
+            printed_height = scale * height_at_full_width
+            transparent_top = printed_height * bounds[1] / image.height
+            # Align visible ink, while keeping transparent fringe inside the print area.
+            y = max(0, FRONT_TOP_INSET - transparent_top) + printed_height / 2
+        else:
+            target = .88 if compact else .82
+            safe_scale = min(2 * min(x, 1 - x), 2 * min(y, 1 - y) / height_at_full_width) * .94
+            scale = math.floor(min(target, safe_scale, (ref or {}).get("scale", 1), dpi_limit) * 10000) / 10000
         # Measure the ink rather than the PNG margins, and reject weak placements.
         minimum = {"pocket-tees": .70, "hats": .58, "beanies": .58, "stickers": .34}.get(category, .58)
         if scale * visible_width < minimum:
