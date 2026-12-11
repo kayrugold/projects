@@ -231,6 +231,7 @@ def load_emblem(path, max_size):
 
 PRINT_STYLES = ("type-stack", "yard-patch", "highway-scene")
 STICKER_STYLES = ("sticker-shield", "sticker-round", "sticker-ticket")
+PFG_HOODIE_CANVAS = (4500, 3500)
 
 
 def print_style(day, mode, category, gear_name, embroidery=False):
@@ -688,7 +689,8 @@ def main():
         img.alpha_composite(badge,(175,50))
         img.alpha_composite(badge,(1475,50))
     else:
-        img = art(args.mode,(4500,5400),slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
+        size = PFG_HOODIE_CANVAS if args.mode == "pfg" and args.category == "hoodies" else (4500, 5400)
+        img = art(args.mode,size,slogan,seed,args.logo,ai_art() if args.workers_ai and not style else None,embroidery=False,style=style)
     if args.linehaul_symbol and not public_profile:
         img = render_linehaul_artwork(img.size, slogan, args.linehaul_symbol, args.linehaul_layout, font, is_emb)
         style = "linehaul-" + args.linehaul_symbol + "-" + str(args.linehaul_layout)

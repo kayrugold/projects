@@ -10,11 +10,12 @@ from PIL import Image, ImageDraw, ImageOps
 from requests import Timeout
 
 from daily import PFG_CATEGORIES, pfg_plan
+from generate_merch import PFG_HOODIE_CANVAS, art as legacy_art
 from linehaul_library import MANIFEST, load_library, read_manifest
 from linehaul_plan import CAP_CONCEPTS, PROFILES, TARGETS, candidate_sets, counts_for, mode_targets, normalize, ranked, seasonal
 from linehaul_print import FRONT_MARGIN, FRONT_TOP_INSET, position_rank, print_area
 from linehaul_proof import garment_proof
-from linehaul_render import garment_contrast, render, validate_art
+from linehaul_render import garment_contrast, render, trimmed, validate_art
 from linehaul_run import draft_batch, example_catalog, review_fingerprint, submit, work_history
 
 DAY = date(2026, 12, 10)
@@ -143,6 +144,20 @@ class ArtworkTests(unittest.TestCase):
 
 
 class BatchTests(unittest.TestCase):
+    def test_pfg_hoodie_badge_fits_a_shallow_front_print_area(self):
+        with TemporaryDirectory() as directory:
+            logo = Path(directory) / "pfg.png"
+            sample().save(logo)
+            ink = trimmed(legacy_art(
+                "pfg", PFG_HOODIE_CANVAS, "FIRST STOP / BEFORE DAWN",
+                "2026-12-11-pfg-hoodies-first-stop-before-dawn-pfg-48800191937", logo,
+            ))
+        variant = {"id": 1, "price": 4499, "color": "black", "reference": None,
+                   "placeholder": {"position": "front", "width": 4110, "height": 2740}}
+        placement = print_area("hoodies", {}, ink, ink.width, (77, 29, [variant]),
+                               {"black": garment_contrast(ink, "#15171a")})
+        self.assertTrue(placement["variants"])
+
     def test_pfg_batch_uses_distinct_slogans_and_resumes_completed_slots(self):
         slot = "pfg-1234"
         first = list(pfg_plan([], DAY, slot))

@@ -31,6 +31,9 @@ on:
       reviewed_batch:
         description: Optional approved preview date/seed/fingerprint for drafts-and-sync
         type: string
+      resume_pfg_run:
+        description: Original run ID for resuming a failed PFG batch with saved drafts
+        type: string
 permissions:
   contents: write
   actions: read
@@ -57,6 +60,7 @@ jobs:
       MERCH_GEAR_CONFIG: ${{ vars.MERCH_GEAR_CONFIG }}
       PFG_LOGO_BASE64: ${{ secrets.PFG_LOGO_BASE64 }}
       OPERATION: ${{ inputs.operation }}
+      PFG_RESUME_RUN_ID: ${{ inputs.resume_pfg_run }}
       PRODUCT_ID: ${{ inputs.product_id }}
       BLUEPRINT_ID: ${{ inputs.blueprint_id }}
       AUDIENCE: ${{ inputs.audience }}
@@ -77,7 +81,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          original="$GITHUB_RUN_ID"
+          if [[ "$OPERATION" == pfg-drafts && -n "$PFG_RESUME_RUN_ID" ]]; then
+            [[ "$PFG_RESUME_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo 'Invalid PFG run ID'; exit 1; }
+            original="$PFG_RESUME_RUN_ID"
+            started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$original" |
+              jq -er 'select(.event == "workflow_dispatch" and (.path | split("@")[0]) == ".github/workflows/daily_merch.yml" and
+                (.conclusion == "failure" or .conclusion == "cancelled")) | .created_at')"
+          else
+            started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$original" --jq .created_at)"
+          fi
           printf 'LINEHAUL_RUN_CREATED_AT=%s\n' "$started" >> "$GITHUB_ENV"
       - name: Generate and sync
         run: python merch-engine/daily.py

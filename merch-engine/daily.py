@@ -53,13 +53,22 @@ def pfg_plan(products, day, slot):
 
 def pfg_batch():
     day = batch_date()
-    slot = f'pfg-{os.environ["GITHUB_RUN_ID"]}'
+    resume = os.getenv("PFG_RESUME_RUN_ID", "")
+    run_id = resume or os.environ["GITHUB_RUN_ID"]
+    if not re.fullmatch(r"[1-9][0-9]*", run_id):
+        raise ValueError("Expected a numeric PFG workflow run ID")
+    slot = f"pfg-{run_id}"
     with TemporaryDirectory() as temporary:
         logo = Path(temporary) / "pfg_logo.png"
         logo.write_bytes(base64.b64decode(os.environ["PFG_LOGO_BASE64"], validate=True))
         api = Printify()
         api.verify_api_shop()
         products = [row for row in api.products() if "pfg" in (row.get("tags") or ())]
+        if resume and not any(
+            tag.startswith(f"merch:{day}-pfg-") and tag.endswith(f"-{slot}")
+            for row in products for tag in row.get("tags") or ()
+        ):
+            raise ValueError("The original PFG run has no saved draft slots")
         plan = list(pfg_plan(products, day, slot))
         for category, slogan in plan:
             run("generate_merch.py", ["--submit", "--mode", "pfg", "--category", category,
