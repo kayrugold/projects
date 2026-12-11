@@ -20,6 +20,8 @@ from linehaul_run import draft_batch
 
 ENGINE = ROOT / "merch-engine"
 PFG_CATEGORIES = ("work-tees", "hoodies", "hats", "stickers")
+PFG_BATCH_CATEGORIES = ("hats", "work-tees", "hoodies", "stickers", "mugs")
+PFG_BATCH_TARGET = 25
 
 
 def run(script, args):
@@ -51,6 +53,39 @@ def pfg_plan(products, day, slot):
         yield category, slogan
 
 
+def pfg_plan_25(products, day, slot):
+    """Five unique designs per product type, preserving completed numbered slots."""
+    used = {normalize(row["title"].split(" | ", 1)[0]) for row in products}
+    tags = [tag for row in products for tag in row.get("tags") or ()]
+    slogans = [*PFG_EVERYDAY, *(text for _, text in custom_phrases().get("pfg", []))]
+    random.Random(f"{day}:{slot}").shuffle(slogans)
+    # Reserve the shorter slogans for caps first.
+    for category in PFG_BATCH_CATEGORIES:
+        for index in range(1, PFG_BATCH_TARGET // len(PFG_BATCH_CATEGORIES) + 1):
+            design_slot = f"{slot}-{category}-{index:02d}"
+            prefix = f"merch:{day}-pfg-{category}-"
+            if any(tag.startswith(prefix) and tag.endswith(f"-{design_slot}") for tag in tags):
+                continue
+            available = (text for text in slogans if normalize(text) not in used)
+            if category == "hats":
+                available = (text for text in available if max(map(len, text.split(" / "))) <= 12)
+            slogan = next(available, None)
+            if slogan is None:
+                print(f"Skipping PFG {category} slot {index}: no unused compatible slogan.")
+                continue
+            used.add(normalize(slogan))
+            yield category, slogan, design_slot
+
+
+def blueprint_category(category, blueprint, title):
+    """Route mugs to drinkware even when the caller defaults to work-tees."""
+    if blueprint == "68" or re.search(r"\bmugs?\b", title, re.I):
+        return "mugs"
+    if re.search(r"\btumblers?\b", title, re.I):
+        return "tumblers"
+    return category if category in GEAR else "work-tees"
+
+
 def pfg_batch():
     day = batch_date()
     resume = os.getenv("PFG_RESUME_RUN_ID", "")
@@ -64,17 +99,26 @@ def pfg_batch():
         api = Printify()
         api.verify_api_shop()
         products = [row for row in api.products() if "pfg" in (row.get("tags") or ())]
-        if resume and not any(
-            tag.startswith(f"merch:{day}-pfg-") and tag.endswith(f"-{slot}")
-            for row in products for tag in row.get("tags") or ()
-        ):
+        tags = [tag for row in products for tag in row.get("tags") or ()
+                if tag.startswith(f"merch:{day}-pfg-")]
+        legacy = any(tag.endswith(f"-{slot}") for tag in tags)
+        numbered = any(re.search(rf"-{re.escape(slot)}-[a-z-]+-[0-9]{{2}}$", tag) for tag in tags)
+        if resume and not (legacy or numbered):
             raise ValueError("The original PFG run has no saved draft slots")
-        plan = list(pfg_plan(products, day, slot))
-        for category, slogan in plan:
-            run("generate_merch.py", ["--submit", "--mode", "pfg", "--category", category,
-                                     "--custom-slogan", slogan, "--date", str(day), "--design-slot", slot,
-                                     "--logo", str(logo), "--out", str(ROOT / "output" / "pfg")])
-        print(f"PFG batch submitted {len(plan)} new drafts.")
+        plan = ([(category, slogan, slot) for category, slogan in pfg_plan(products, day, slot)]
+                if legacy else list(pfg_plan_25(products, day, slot)))
+        completed, failed = 0, []
+        for category, slogan, design_slot in plan:
+            try:
+                run("generate_merch.py", ["--submit", "--mode", "pfg", "--category", category,
+                                         "--custom-slogan", slogan, "--date", str(day), "--design-slot", design_slot,
+                                         "--logo", str(logo), "--out", str(ROOT / "output" / "pfg")])
+                completed += 1
+            except subprocess.CalledProcessError:
+                failed.append(design_slot)
+        print(f"PFG batch submitted {completed} new drafts; {len(failed)} failed slots.")
+        if failed:
+            raise RuntimeError(f"Failed PFG slots: {', '.join(failed)}. Rerun the same job to resume.")
 
 
 def main():
@@ -89,11 +133,10 @@ def main():
     if operation=="generate-blueprint":
         bp=(os.environ.get("BLUEPRINT_ID") or "").strip()
         mode=(os.environ.get("AUDIENCE") or "public").strip().lower()
-        cat=(os.environ.get("CATEGORY") or "work-tees").strip().lower()
-        if cat not in GEAR:
-            cat="work-tees"
-        if (bp and not bp.isdigit()) or mode not in {"public","pfg"} or cat == "tumblers":
-            raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public, pfg, or cargo)")
+        custom_title=(os.environ.get("CUSTOM_TITLE") or "").strip()
+        cat=blueprint_category((os.environ.get("CATEGORY") or "work-tees").strip().lower(), bp, custom_title)
+        if (bp and not bp.isdigit()) or mode not in {"public","pfg"}:
+            raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public or pfg)")
         with TemporaryDirectory() as tmp:
             args=["--submit","--mode",mode,"--category",cat]
             if bp:
