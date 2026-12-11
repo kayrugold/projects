@@ -1512,6 +1512,136 @@
       ]
     },
     {
+      "id": "6b1abe5bd0a3a6c351053db3",
+      "title": "COLD STEEL HOT DIESEL | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-10-review-stickers-1",
+        "lh-key:fcfd4ce3eeee84622d2d76b2",
+        "lh-pixels:c7f37d775b29651d35e8475a",
+        "lh-style:hybrid/hybrid-stack/mono/reflective",
+        "lh-art:30",
+        "lh-master:7d8014b1ac15844ddc49b0f3",
+        "lh-slogan:578ce5654730c03e288c476e",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45750/16655/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45750/2176/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45750/20546/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45752/16655/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45752/2177/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45752/20547/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45754/16655/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45754/2178/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45754/20548/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45748/16655/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45748/2175/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1abe5bd0a3a6c351053db3/45748/20545/cold-steel-hot-diesel-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "43835140536682750691"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "11431923912532490044"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "25854564336521026055"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "23415815791210700846"
+        }
+      ]
+    },
+    {
       "id": "6b1abe541302c52dd70b0ff8",
       "title": "WEST COAST NIGHT RUN | Cuffed Knit Beanie",
       "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
