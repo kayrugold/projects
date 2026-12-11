@@ -46,7 +46,8 @@ def pfg_plan(products, day, slot):
             available = (slogan for slogan in available if max(map(len, slogan.split(" / "))) <= 12)
         slogan = next(available, None)
         if slogan is None:
-            raise ValueError(f"No unused PFG slogan fits {category}")
+            print(f"Skipping PFG {category}: no unused compatible slogan; add crew phrases to linehaul_phrases.json.")
+            continue
         used.add(normalize(slogan))
         yield category, slogan
 
@@ -141,6 +142,10 @@ def main():
         if report["failures"]:
             run("sync_catalog.py", [])
             raise RuntimeError("One or more Printify drafts failed. See the batch report and rerun the same job.")
+        # A reviewed public batch authorizes only its fingerprinted concepts.
+        # Ordinary scheduled/manual batches also generate the separate crew drafts.
+        if not approved_fingerprint:
+            pfg_batch()
     run("sync_catalog.py",[])
 
 
