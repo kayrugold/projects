@@ -2324,6 +2324,344 @@
       ]
     },
     {
+      "id": "6b1a88ddd037d5bbd502ede8",
+      "title": "Yes It'S Heavy | Distressed Dad Hat",
+      "description": "YES IT'S. HEAVY. Washed distressed twill cap with clean embroidered linehaul crest. No-nonsense road gear made for the yard, the cab, and the miles between. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "distressed-hats",
+        "merch:2026-12-10-public-distressed-hats",
+        "approved"
+      ],
+      "category": "distressed-hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118240/109493/yes-its-heavy-distressed-dad-hat.jpg?camera_label=front",
+          "variant_ids": [
+            118240
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118240/109491/yes-its-heavy-distressed-dad-hat.jpg?camera_label=back",
+          "variant_ids": [
+            118240
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118240/110016/yes-its-heavy-distressed-dad-hat.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118240
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118240/110017/yes-its-heavy-distressed-dad-hat.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118240
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118238/109493/yes-its-heavy-distressed-dad-hat.jpg?camera_label=front",
+          "variant_ids": [
+            118238
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118238/109491/yes-its-heavy-distressed-dad-hat.jpg?camera_label=back",
+          "variant_ids": [
+            118238
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118238/110016/yes-its-heavy-distressed-dad-hat.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118238
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118238/110017/yes-its-heavy-distressed-dad-hat.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118238
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118237/109493/yes-its-heavy-distressed-dad-hat.jpg?camera_label=front",
+          "variant_ids": [
+            118237
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118237/109491/yes-its-heavy-distressed-dad-hat.jpg?camera_label=back",
+          "variant_ids": [
+            118237
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118237/110016/yes-its-heavy-distressed-dad-hat.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118237
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88ddd037d5bbd502ede8/118237/110017/yes-its-heavy-distressed-dad-hat.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118237
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118240,
+          "price": 2999,
+          "title": "Charcoal Grey / One size",
+          "sku": "97072916995086973878"
+        },
+        {
+          "id": 118237,
+          "price": 2999,
+          "title": "Dark Navy / One size",
+          "sku": "29205273622308744188"
+        },
+        {
+          "id": 118238,
+          "price": 2999,
+          "title": "Black / One size",
+          "sku": "48565188213071154313"
+        }
+      ]
+    },
+    {
+      "id": "6b1a88d262bedf8a0c0371e6",
+      "title": "Night Shift Freight Runner | Richardson 112 Trucker Cap",
+      "description": "NIGHT SHIFT. FREIGHT RUNNER. Structured trucker cap with a mesh back and bold embroidered front emblem. Cut for early dispatches, dock checks, and long highway stretches. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
+      "tags": [
+        "public",
+        "hats",
+        "merch:2026-12-10-public-hats",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118724/110130/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118724
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118724/109459/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118724
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118724/110115/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118724
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118724/110118/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118724
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118728/110130/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118728
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118728/109459/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118728
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118728/110115/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118728
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118728/110118/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118728
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118723/110130/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118723
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118723/109459/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118723
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118723/110115/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118723
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118723/110118/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118723
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118722/110130/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118722/109459/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118722/110115/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118722/110118/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118726/110130/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118726
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118726/109459/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118726
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118726/110115/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118726
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118726/110118/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118726
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118727/110130/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118727
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118727/109459/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118727
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118727/110115/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118727
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1a88d262bedf8a0c0371e6/118727/110118/night-shift-freight-runner-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118727
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "18523850149813866124"
+        },
+        {
+          "id": 118723,
+          "price": 3299,
+          "title": "One size / Black / Charcoal",
+          "sku": "12100288829365759479"
+        },
+        {
+          "id": 118724,
+          "price": 3299,
+          "title": "One size / Black / White",
+          "sku": "23345607062701879778"
+        },
+        {
+          "id": 118726,
+          "price": 3299,
+          "title": "One size / Charcoal / Black",
+          "sku": "19336311264028286801"
+        },
+        {
+          "id": 118727,
+          "price": 3299,
+          "title": "One size / Heather Grey / Black",
+          "sku": "20375992342801597344"
+        },
+        {
+          "id": 118728,
+          "price": 3299,
+          "title": "One size / Heather Grey / White",
+          "sku": "20921824370272086244"
+        }
+      ]
+    },
+    {
       "id": "6b19d6e6d70639fa7f0347fd",
       "title": "Snow Pass Night Haul | Kiss-Cut Vinyl Sticker",
       "description": "SNOW PASS. NIGHT HAUL. Kiss-cut vinyl for smooth, clean surfaces. Clean distressed workwear graphics that look better after a few thousand miles. Between runs, find Route Atlas GPS, weather and road-condition maps on Google Play ($9.99 one-time US price).",
