@@ -17,7 +17,7 @@ from requests import RequestException
 from generate_merch import GEAR
 from linehaul_library import load_library
 from linehaul_plan import (GARMENTS, MODE_TARGETS, PROFILES, TARGETS, candidate_sets,
-                           counts_for, design_key, digest, mode_targets, normalize, ranked, related_phrase, seasonal)
+                           counts_for, design_key, digest, mode_targets, normalize, ranked, related_phrase, seasonal, drop_candidates, drop_theme_targets)
 from linehaul_print import print_area, resolve, with_upload
 from linehaul_proof import garment_proof
 from linehaul_render import font, garment_contrast, render, visible_bounds
@@ -43,11 +43,11 @@ def example_catalog(category):
     ]
 
 
-def work_history(products, prefix, day=None):
+def work_history(products, prefix, day=None, audience="public"):
     existing, used = {}, set()
     for product in products:
         tags = product.get("tags") or []
-        if "public" not in tags:
+        if audience not in tags:
             continue
         slot = next((tag for tag in tags if tag.startswith(prefix)), None)
         if slot:
@@ -156,21 +156,29 @@ img{display:block;width:100%} p{margin:.6rem 0 .2rem}small{color:#4a5660}a{color
 
 
 def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=None, make_drafts=False, history=(),
-                approved_fingerprint=None):
+                approved_fingerprint=None, audience="public", drop_phrases=None):
     if not re.fullmatch(r"[a-zA-Z0-9-]{1,30}", batch):
         raise ValueError("Batch ID must contain up to 30 letters, numbers or hyphens")
-    library, warnings = load_library(artwork)
-    prefix = f"merch:lh2-{day}-{batch}-"
+    if audience not in {"public", "pfg"}:
+        raise ValueError("Unknown audience")
+    drop = drop_phrases is not None
+    library, warnings = load_library(artwork, audience if drop else None)
+    prefix = f"merch:drop-{audience}-{day}-{batch}-" if drop else f"merch:lh2-{day}-{batch}-"
     products = [*history, *(api.products() if api else [])]
-    prior, excluded = work_history(products, prefix, day)
+    prior, excluded = work_history(products, prefix, day, audience)
     prior_ids = {row["id"] for row in prior.values()}
     slogans = {normalize(row.get("title", "").split(" | ")[0]) for row in products
-               if "public" in (row.get("tags") or []) and row.get("id") not in prior_ids}
+               if audience in (row.get("tags") or []) and row.get("id") not in prior_ids}
     config = config or {}
     modes = mode_targets(weights if weights is not None else MODE_TARGETS)
     themes = seasonal(day)
     holiday_slugs = {event["slug"] for event in active_events(day)}
-    candidates = candidate_sets(day, batch, library)
+    if drop:
+        modes = {"native": 9, "hybrid": 16, "premium": 0}
+        themes = drop_theme_targets(day, audience)
+        candidates = drop_candidates(day, batch, audience, library, drop_phrases)
+    else:
+        candidates = candidate_sets(day, batch, library)
     out.mkdir(parents=True, exist_ok=True)
     results, skipped, failures = [], [], []
     order = ("hats", "beanies", "pocket-tees", "stickers", "long-sleeves", "hoodies", "work-tees")
@@ -183,7 +191,12 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
             continue
         for index in range(1, TARGETS[category] + 1):
             slot = f"{prefix}{category}-{index}"
-            options = ranked(candidates, category, modes, themes, counts_for(results), excluded)
+            counts = counts_for(results)
+            eligible_themes = {key: target for key, target in themes.items() if counts["theme"][key] < target} if drop else themes
+            options = ranked(candidates, category, modes, eligible_themes, counts, excluded)
+            if drop and category in {"hoodies", "work-tees", "long-sleeves"}:
+                # Prioritize the supplied artwork plus lettering on full chest products.
+                options.sort(key=lambda design: design["mode"] != "hybrid")
             reason = "No unused compatible concept"
             if saved := prior.get(slot):
                 key = next((tag.removeprefix("lh-key:") for tag in saved["tags"] if tag.startswith("lh-key:")), "")
@@ -233,13 +246,17 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
                 label = phrase.replace(" / ", " ") or asset["lettering"].replace(" / ", " ") or asset["label"]
                 gear = GEAR[category]
                 key = design_key(design)
-                tags = ["public", category, slot, f"lh-key:{key}", f"lh-pixels:{art_hash[:24]}",
+                tags = [audience, category, slot, f"lh-key:{key}", f"lh-pixels:{art_hash[:24]}",
                         f"lh-style:{design['mode']}/{design['layout']}/{design['font']}/{design['palette']}"]
                 if source_key:
                     tags.extend([f"lh-art:{asset['id']}", f"lh-master:{source_key}"])
                 if slogan_key:
                     tags.append(f"lh-slogan:{slogan_key}")
-                if design["theme"] == "christmas":
+                if drop:
+                    tags.append("theme:" + design["theme"])
+                    if design["theme"] == "holiday":
+                        tags.append("holiday")
+                elif design["theme"] == "christmas":
                     tags.extend(("holiday", "winter-run"))
                 elif design["theme"] in holiday_slugs:
                     tags.extend(("holiday", design["theme"]))
@@ -279,7 +296,7 @@ def draft_batch(day, batch, out, artwork=None, api=None, config=None, weights=No
             for result in results:
                 record_submission(api, result, prior, failures)
                 write_json(out / "drafts.json", results)
-    report = {"date": str(day), "batch": batch, "catalog": "Printify" if api else "representative",
+    report = {"date": str(day), "batch": batch, "audience": audience, "catalog": "Printify" if api else "representative",
               "requested": {"category": TARGETS, "mode": modes, "theme": themes},
               "rendered": len(results), "submitted_or_existing": sum("product_id" in row for row in results),
               "actual": counts_for(results), "library_warnings": warnings, "skipped": skipped, "failures": failures,
