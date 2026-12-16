@@ -258,3 +258,37 @@ def ranked(candidates, category, modes, themes, counts, excluded):
 def counts_for(designs):
     return {field: Counter(item[field] for item in designs)
             for field in ("mode", "theme", "layout", "palette", "category")}
+
+
+def drop_theme_targets(day, audience):
+    """25 per brand: combined 15 holiday, 20 casual, 15 evergreen."""
+    holidays = {"christmas" if row["slug"] == "winter-run" else row["slug"] for row in active_events(day)}
+    # No eligible holiday means redirect its allocation to evergreen.
+    holiday = 8 if audience == "public" else 7
+    return {"holiday": holiday if holidays else 0, "casual": 10,
+            "evergreen": 15 - (holiday if holidays else 0)}
+
+
+def drop_candidates(day, batch, audience, library, phrases):
+    """Use only owner-supplied artwork and phrases, never auto-invent substitutes."""
+    holidays = {"christmas" if row["slug"] == "winter-run" else row["slug"] for row in active_events(day)}
+    rng = random.Random(f"{day}:{batch}:{audience}")
+    available = []
+    groups = [("casual", "casual"), ("evergreen", "evergreen")]
+    groups.extend(("holiday", "holiday/" + event) for event in sorted(holidays))
+    for theme, group in groups:
+        text = phrases.get(group, [])
+        for phrase in text:
+            available.append({"mode": "native", "theme": theme, "topic": "owner", "slogan": phrase,
+                              "palette": rng.choice(("heritage", "reflective")), "font": rng.choice(("industrial", "condensed")),
+                              "layout": rng.choice(("industrial-stack", "road-stripes"))})
+        for asset in library:
+            if asset.get("audience") != audience or group not in asset["seasons"]:
+                continue
+            if "hybrid" in asset["modes"]:
+                for phrase in text:
+                    available.append({"mode": "hybrid", "theme": theme, "slogan": phrase, "artwork": asset,
+                                      "palette": rng.choice(("heritage", "reflective")), "font": rng.choice(("industrial", "condensed")),
+                                      "layout": rng.choice(("hybrid-stack", "hybrid-arch")) if len(normalize(phrase)) <= 20 else "hybrid-stack"})
+    rng.shuffle(available)
+    return available
