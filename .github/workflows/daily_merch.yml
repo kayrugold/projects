@@ -1,13 +1,14 @@
 name: Daily merch drafts and catalog
 on:
   schedule:
-    - cron: "13 5 * * *"
-      timezone: "America/Los_Angeles"
+    # 05:13 Pacific: select the correct UTC cron inside the job.
+    - cron: "13 13 * * *"
+    - cron: "13 12 * * *"
   workflow_dispatch:
     inputs:
       operation:
         type: choice
-        options: [drafts-and-sync, pfg-drafts, sync-only, approve, withdraw, generate-blueprint]
+        options: [drafts-and-sync, pfg-drafts, balanced-drafts, sync-only, approve, withdraw, generate-blueprint]
         default: drafts-and-sync
       product_id:
         description: Printify product ID for approve or withdraw
@@ -48,6 +49,7 @@ jobs:
     env:
       PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
       PRINTIFY_SHOP_ID: ${{ vars.PRINTIFY_SHOP_ID }}
+      MERCH_DROP_ARCHIVE: ${{ vars.MERCH_DROP_ARCHIVE }}
       LINEHAUL_MODE_WEIGHTS: ${{ vars.LINEHAUL_MODE_WEIGHTS }}
       LINEHAUL_REVIEWED_BATCH: ${{ inputs.reviewed_batch }}
       LINEHAUL_ARTWORK_ARCHIVE_URL: ${{ secrets.LINEHAUL_ARTWORK_ARCHIVE_URL }}
@@ -68,16 +70,33 @@ jobs:
       CUSTOM_SLOGAN: ${{ inputs.custom_slogan }}
       CATEGORY: ${{ inputs.category }}
     steps:
+      - name: Pacific schedule guard
+        id: guard
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          proceed=true
+          if [[ "$EVENT" == schedule ]]; then
+            offset=$(TZ=America/Los_Angeles date +%z)
+            if [[ "$offset" == -0800 && "$CRON" != '13 13 * * *' ]] || [[ "$offset" == -0700 && "$CRON" != '13 12 * * *' ]]; then
+              proceed=false
+            fi
+          fi
+          echo "proceed=$proceed" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.proceed == 'true'
         with:
           token: ${{ secrets.MERCH_PUSH_TOKEN || github.token }}
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.proceed == 'true'
         with:
           python-version: "3.12"
       - name: Install Python dependencies
+        if: steps.guard.outputs.proceed == 'true'
         run: python -m pip install -r merch-engine/requirements.txt
       - name: Recover the original run date
-        if: github.event_name == 'schedule' || inputs.operation == 'drafts-and-sync' || inputs.operation == 'pfg-drafts'
+        if: steps.guard.outputs.proceed == 'true' && (github.event_name == 'schedule' || inputs.operation == 'drafts-and-sync' || inputs.operation == 'pfg-drafts' || inputs.operation == 'balanced-drafts')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -93,9 +112,10 @@ jobs:
           fi
           printf 'LINEHAUL_RUN_CREATED_AT=%s\n' "$started" >> "$GITHUB_ENV"
       - name: Generate and sync
+        if: steps.guard.outputs.proceed == 'true'
         run: python merch-engine/daily.py
       - name: Upload review assets
-        if: always()
+        if: always() && steps.guard.outputs.proceed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: merch-review-${{ github.run_id }}
@@ -103,7 +123,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Push public catalog changes
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.guard.outputs.proceed == 'true' }}
         shell: bash
         run: |
           set -euo pipefail

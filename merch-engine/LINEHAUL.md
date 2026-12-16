@@ -1,6 +1,6 @@
 # Linehaul batch generation
 
-The scheduled and manual **drafts-and-sync** workflow generates up to 25 public Linehaul concepts each run. Its default mix is 8 native, 12 hybrid and 5 premium compositions. Set the optional `LINEHAUL_MODE_WEIGHTS` repository variable to a JSON object with `native`, `hybrid` and `premium` weights to change the proportions. Artwork availability, season, variant contrast and print areas can change the actual mix. The batch report lists every skipped slot.
+The scheduled workflow now targets 25 public Linehaul and 25 private PFG drafts independently at 5:13 AM Pacific. Manual **drafts-and-sync** and **pfg-drafts** still target their respective audience; **balanced-drafts** targets both. A shortfall is marked incomplete, even if some drafts were saved. Its default mix is 8 native, 12 hybrid and 5 premium compositions. Set the optional `LINEHAUL_MODE_WEIGHTS` repository variable to a JSON object with `native`, `hybrid` and `premium` weights to change the proportions. Artwork availability, season, variant contrast and print areas can change the actual mix. The batch report lists every skipped slot.
 
 The batch uses Pacific dates and the website holiday calendar. A workflow rerun uses the same batch ID and Printify draft tags. A fresh manual dispatch gets its own batch ID. The generator uses Printify’s existing product records for design history, including hash and style tags on v2 drafts and title checks against older public products. Keep those tags for cross-run deduplication. Premium artwork can be drafted once, and an illustration can reappear in a substantially different composition after seven days. Titles and artwork submitted by this workflow enter the owner’s Royal Council review queue.
 
@@ -26,7 +26,7 @@ Add entries to the existing file so the other themes stay available. A text-only
 
 ### PFG batches
 
-Select `pfg-drafts` in **Daily merch drafts and catalog** to target 25 distinct crew drafts (7 work tees, 6 hoodies, 6 caps and 6 stickers) using the configured PFG logo. Categories with exhausted compatible phrases are logged and skipped. Existing four-slot runs retain their original resume behavior. PFG drafts enter the same Council queue with PFG audience tags. Add your own crew phrases to the `pfg` list in [linehaul_phrases.json](linehaul_phrases.json). Rerunning the same workflow resumes its existing draft slots. The scheduled Linehaul operation and the manual PFG batch have separate audiences.
+Select `pfg-drafts` in **Daily merch drafts and catalog** to target 25 distinct crew drafts (7 work tees, 6 hoodies, 6 caps and 6 stickers) using the configured PFG logo. Categories with exhausted compatible phrases are logged and skipped. Existing four-slot runs retain their original resume behavior. PFG drafts enter the same Council queue with PFG audience tags. Add your own crew phrases to the `pfg` list in [linehaul_phrases.json](linehaul_phrases.json). Rerunning the same workflow resumes its existing draft slots. The scheduled balanced operation runs both audiences independently.
 
 If a failed PFG run already created some drafts and the workflow needs a code fix, dispatch `pfg-drafts` with the failed run's numeric ID in `resume_pfg_run`. The runner uses the original date and skips the slots already recorded in Printify.
 
@@ -71,3 +71,30 @@ Full-size apparel must cover at least 58% of the chosen print area's width with 
 Pocket tees use a named pocket or compact chest area. The generator favors actual pocket placement and uses short, bold lettering. The inspected pocket tee's pocket area is 900 × 900 pixels. Larger illustrations belong on full-size areas. Text-free art follows the same coverage, contrast, and panel checks.
 
 [Printify placement guide](https://printify.com/blog/t-shirt-design-placement-guide/) · [Print area and sizing guide](https://help.printify.com/hc/en-us/articles/4483601892497-What-dimensions-should-my-design-be) · [Print file and resolution guide](https://help.printify.com/hc/en-us/articles/4483617936657-What-type-of-print-files-does-Printify-require)
+
+
+## Owner drop-folder artwork inbox (optional)
+
+After the inbox PR is merged, initialize a Windows folder from your local projects checkout:
+
+```powershell
+python -m pip install -r merch-engine/requirements.txt
+python merch-engine/pack_inbox.py "C:\Merch Inbox" --init
+```
+
+Each of `linehaul` and `pfg` has `casual`, `evergreen`, and `holiday/<event-slug>` folders. Save transparent 4K PNGs (no solid background) directly beside `phrases.txt`; each phrase is one line, with optional / for line breaks. Use separate PFG artwork and phrases, including approved branding in the PFG art where desired. The inbox does not automatically add a PFG logo to the supplied image. Holiday folders must match the website calendar (Christmas uses christmas). When no holiday is active, its allocation rolls into evergreen.
+
+Pack locally without network:
+
+```powershell
+python merch-engine/pack_inbox.py "C:\Merch Inbox"
+```
+
+Then upload to the EXISTING private R2 bucket using your authenticated AWS CLI and GitHub CLI. Use the R2 account ID already configured for the workflow; don't put access keys in the folder.
+
+```powershell
+python merch-engine/pack_inbox.py "C:\Merch Inbox" --upload --account YOUR_R2_ACCOUNT_ID
+```
+
+The upload creates an immutable, checksum-addressed private ZIP and only then updates the single MERCH_DROP_ARCHIVE repository variable. It does not create Printify products. Remove that variable to return to the legacy generator. The subsequent workflow uses the owner inbox for each audience and targets 15 holiday, 20 casual and 15 evergreen drafts in total when a holiday is active. It reports shortages instead of quietly inventing substitute art; quality checks and review approval remain in place. Small print areas use short lettering rather than detailed artwork. Provide many distinct phrases and images; artwork and slogan deduplication still apply.
+

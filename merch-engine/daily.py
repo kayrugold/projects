@@ -79,8 +79,9 @@ def pfg_plan_25(products, day, slot):
 def pfg_batch():
     day = batch_date()
     resume = os.getenv("PFG_RESUME_RUN_ID", "")
-    run_id = resume or os.environ["GITHUB_RUN_ID"]
-    if not re.fullmatch(r"[1-9][0-9]*", run_id):
+    scheduled = os.getenv('GITHUB_EVENT_NAME') == 'schedule' and not resume
+    run_id = 'daily' if scheduled else (resume or os.environ['GITHUB_RUN_ID'])
+    if not scheduled and not re.fullmatch(r"[1-9][0-9]*", run_id):
         raise ValueError("Expected a numeric PFG workflow run ID")
     slot = f"pfg-{run_id}"
     with TemporaryDirectory() as temporary:
@@ -109,10 +110,58 @@ def pfg_batch():
         print(f"PFG batch submitted {completed} new drafts; {len(failed)} failed slots.")
         if failed:
             raise RuntimeError(f"Failed PFG slots: {', '.join(failed)}. Rerun the same job to resume.")
+        # Existing slots count even when a rerun has no new work.
+        saved = {tag for row in api.products() for tag in row.get("tags") or []
+                 if tag.startswith(f"merch:{day}-pfg-") and (tag.endswith(f"-{slot}") if legacy else re.search(rf"-{re.escape(slot)}-[0-9]{{2}}$", tag))}
+        target = len(PFG_CATEGORIES) if legacy else PFG_BATCH_TARGET
+        if len(saved) < target:
+            raise RuntimeError(f"PFG SHORTFALL: {len(saved)}/{target} saved draft slots; add unused compatible phrases.")
+
+
+def drop_batch(audience):
+    """Use the currently pinned owner-provided inbox archive, not the legacy art pool."""
+    settings = json.loads(os.environ["MERCH_DROP_ARCHIVE"])
+    day = batch_date()
+    batch = os.getenv("GITHUB_RUN_ID", "local") if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "daily"
+    api = Printify()
+    api.verify_api_shop()
+    raw = json.loads(os.getenv("MERCH_GEAR_CONFIG") or "[]")
+    config = {row["category"]: row for row in raw if row.get("mode") == audience}
+    with TemporaryDirectory() as temporary:
+        library = fetch_archive("", settings["sha256"], Path(temporary), r2=(
+            os.environ["LINEHAUL_ARTWORK_R2_ACCOUNT"], settings["object"]))
+        phrases = json.loads((Path(library) / "drop-phrases.json").read_text(encoding="utf-8"))
+        report, _ = draft_batch(day, batch, ROOT / "output" / ("drop-" + audience), library,
+                                api, config, make_drafts=True, audience=audience, drop_phrases=phrases[audience])
+    prefix = f"merch:drop-{audience}-{day}-{batch}-"
+    slots = {tag for row in api.products() if audience in (row.get("tags") or [])
+             for tag in row.get("tags") or [] if tag.startswith(prefix)}
+    if report["failures"] or len(slots) < 25:
+        raise RuntimeError(f"{audience.upper()} INBOX SHORTFALL: {len(slots)}/25 saved draft slots. See report.json.")
 
 
 def main():
-    operation=os.getenv("OPERATION") or "drafts-and-sync"
+    operation=os.getenv("OPERATION") or ("balanced-drafts" if os.getenv("GITHUB_EVENT_NAME") == "schedule" else "drafts-and-sync")
+    if operation == "balanced-drafts":
+        # Run both independently, even if one audience falls short.
+        issues = []
+        for action in ("drafts-and-sync", "pfg-drafts"):
+            try:
+                os.environ["OPERATION"] = action
+                main()
+            except Exception as error:
+                print(f"{action}: {error}", file=sys.stderr)
+                issues.append(action)
+        if issues:
+            raise RuntimeError("Incomplete balanced merch batch: " + ", ".join(issues))
+        return
+    if (os.getenv("MERCH_DROP_ARCHIVE") and operation in {"drafts-and-sync", "pfg-drafts"}
+            and not os.getenv("LINEHAUL_REVIEWED_BATCH") and not os.getenv("PFG_RESUME_RUN_ID")):
+        try:
+            drop_batch("pfg" if operation == "pfg-drafts" else "public")
+        finally:
+            run("sync_catalog.py", [])
+        return
     if operation in {"approve","withdraw"}:
         run("sync_catalog.py",["--"+operation,os.environ["PRODUCT_ID"]])
         return
@@ -125,11 +174,13 @@ def main():
         mode=(os.environ.get("AUDIENCE") or "public").strip().lower()
         cat=(os.environ.get("CATEGORY") or "work-tees").strip().lower()
         if cat not in GEAR:
-            cat="work-tees"
-        if (bp and not bp.isdigit()) or mode not in {"public","pfg"} or cat == "tumblers":
-            raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public, pfg, or cargo)")
+            raise ValueError("Unsupported print profile: " + cat)
+        if (bp and not bp.isdigit()) or mode not in {"public","pfg"}:
+            raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public or pfg)")
         with TemporaryDirectory() as tmp:
             args=["--submit","--mode",mode,"--category",cat]
+            if manual_run := os.getenv("GITHUB_RUN_ID"):
+                args.extend(["--design-slot", "manual-" + manual_run])
             if bp:
                 args.extend(["--blueprint",bp])
             custom_title=(os.environ.get("CUSTOM_TITLE") or "").strip()
@@ -172,9 +223,13 @@ def main():
                                         if r2_object else None)
             report, _ = draft_batch(day, batch, ROOT / "output" / "linehaul", library,
                                     api, config, weights, make_drafts=True, approved_fingerprint=approved_fingerprint)
-        if report["failures"]:
+        # A successful Python exit does not mean the planned products exist.
+        expected = sum(report["requested"]["category"].values())
+        saved = {tag for row in api.products() if "public" in (row.get("tags") or [])
+                 for tag in row.get("tags") or [] if tag.startswith(f"merch:lh2-{day}-{batch}-")}
+        if report["failures"] or len(saved) < expected:
             run("sync_catalog.py", [])
-            raise RuntimeError("One or more Printify drafts failed. See the batch report and rerun the same job.")
+            raise RuntimeError(f"PUBLIC SHORTFALL: {len(saved)}/{expected} saved slots. See report.json for skipped slots and failures.")
     run("sync_catalog.py",[])
 
 
