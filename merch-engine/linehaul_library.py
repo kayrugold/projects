@@ -84,7 +84,7 @@ def fetch_archive(url, expected_hash, destination, token=None, r2=None):
         names = set()
         for entry in members:
             name = entry.filename
-            if name in names or not (name in {MANIFEST, "artwork-review.json"} or
+            if name in names or not (name in {MANIFEST, "artwork-review.json", "drop-phrases.json"} or
                     re.fullmatch(r"(masters|print-ready)/[0-9]+_[a-z0-9_]+\.png", name)):
                 raise ValueError(f"Invalid or duplicate artwork archive member: {name}")
             names.add(name)
@@ -125,7 +125,7 @@ def read_manifest(path):
     return rows
 
 
-def load_library(root):
+def load_library(root, audience=None):
     if not root:
         return [], ["Artwork library is unavailable"]
     root = Path(root).resolve()
@@ -135,6 +135,8 @@ def load_library(root):
     library, warnings = [], []
     hashes = Counter()
     for row in rows:
+        if audience is not None and row.get("audience") != audience:
+            continue
         art_id = row["id"]
         review = audit.get(str(art_id), {})
         if review.get("exclude"):
@@ -181,7 +183,7 @@ def load_library(root):
             available_modes.append("hybrid")
         label = Path(filename).stem.split("_", 2)[-1].removesuffix("_brand").replace("_", " ").title()
         library.append({
-            "id": str(art_id), "filename": filename, "path": printable, "master_sha256": source_hash,
+            "id": str(art_id), "audience": row.get("audience"), "filename": filename, "path": printable, "master_sha256": source_hash,
             "label": review.get("title", label),
             "lettering": lettering, "seasons": [theme], "topics": topics,
             "brand_credit": review.get("brand_credit") is True,
