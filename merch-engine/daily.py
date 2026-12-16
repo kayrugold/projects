@@ -174,11 +174,13 @@ def main():
         mode=(os.environ.get("AUDIENCE") or "public").strip().lower()
         cat=(os.environ.get("CATEGORY") or "work-tees").strip().lower()
         if cat not in GEAR:
-            cat="work-tees"
+            raise ValueError("Unsupported print profile: " + cat)
         if (bp and not bp.isdigit()) or mode not in {"public","pfg"}:
             raise ValueError("Provide numeric BLUEPRINT_ID (optional) and audience (public or pfg)")
         with TemporaryDirectory() as tmp:
             args=["--submit","--mode",mode,"--category",cat]
+            if manual_run := os.getenv("GITHUB_RUN_ID"):
+                args.extend(["--design-slot", "manual-" + manual_run])
             if bp:
                 args.extend(["--blueprint",bp])
             custom_title=(os.environ.get("CUSTOM_TITLE") or "").strip()
