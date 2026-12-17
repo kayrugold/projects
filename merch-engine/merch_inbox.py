@@ -35,7 +35,7 @@ def stage(root, target):
                     continue
                 part = src.relative_to(folder)
                 # Holiday subdirectories may name the event, e.g. christmas.
-                tags = [re.sub(r'[^a-z0-9-]', '-', p.lower()) for p in part.parts[:-1]] if theme == 'holiday' else []
+                tags = [re.sub(r'[^a-z0-9-]', '-', p.lower()) for p in part.parts[:-1] if theme == 'holiday' or p.lower() in ('artwork','finished')]
                 digest = hashlib.sha256(src.read_bytes()).hexdigest()
                 safe = re.sub(r'[^a-zA-Z0-9_-]', '-', src.stem)[:56]
                 dst = target.joinpath(brand, theme, *tags, f'{digest}-{safe}{src.suffix.lower()}')
@@ -53,10 +53,15 @@ def read_inbox(root, audience, event_keys):
         folder = root / brand / theme
         if not folder.is_dir(): continue
         seen = set()
-        for path in sorted(folder.rglob('*')):
+        # Explicit finished/artwork overrides take precedence over older flat copies.
+        def priority(path):
+            parts = path.relative_to(folder).parts[:-1]
+            return (0 if 'finished' in parts else 1 if 'artwork' in parts else 2, str(path))
+        for path in sorted(folder.rglob('*'), key=priority):
             if not path.is_file(): continue
             sub = path.relative_to(folder).parts[:-1]
-            if theme == 'holiday' and sub and sub[0] not in event_keys: continue
+            events = [part for part in sub if part not in ('artwork','finished')]
+            if theme == 'holiday' and events and events[0] not in event_keys: continue
             if path.suffix.lower() not in EXTS: continue
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             if digest in seen: continue
@@ -65,7 +70,8 @@ def read_inbox(root, audience, event_keys):
                 phrases[theme].extend(line.strip() for line in path.read_text(encoding='utf-8-sig', errors='replace').splitlines() if line.strip() and not line.lstrip().startswith('#'))
             else:
                 title = re.sub(r'^[a-f0-9]{64}-', '', path.stem).replace('-', ' ')
-                assets[theme].append((path, None, title or 'Approved artwork'))
+                lettering = '__finished__' if 'finished' in sub else None if 'artwork' in sub else '__ocr__'
+                assets[theme].append((path, lettering, title or 'Approved artwork'))
     return assets, phrases
 
 
