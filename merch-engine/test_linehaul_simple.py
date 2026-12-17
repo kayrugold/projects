@@ -63,6 +63,27 @@ class TestSimpleMerch(unittest.TestCase):
         self.assertEqual(m.trim(image).size,(60,50))
         self.assertEqual(m.phrase_image("NIGHT RUN / KEEP MOVING").mode,"RGBA")
 
+    def test_layout_variants_and_low_alpha_trim(self):
+        from merch_typography import LAYOUTS, ink_palette
+        with TemporaryDirectory() as d:
+            path = Path(d)/"art.png"
+            art = Image.new("RGBA",(300,240))
+            art.paste((49,84,112,255),(50,20,250,220))
+            art.putpixel((0,0),(255,255,255,1))
+            self.assertEqual(m.trim(art).size,(200,200))
+            art.save(path)
+            sizes = set()
+            for layout in LAYOUTS:
+                design=m.compose("PISTON POWER / MILE AFTER MILE",path,seed="test",layout=layout)
+                self.assertEqual(design.mode,"RGBA")
+                self.assertEqual(design.getchannel("A").getbbox(),(0,0,*design.size))
+                sizes.add(design.size)
+            self.assertGreaterEqual(len(sizes),4)
+            wide=m.compose("PISTON POWER / MILE AFTER MILE",path,seed="test",layout="side",category="mugs")
+            self.assertGreater(wide.width,wide.height)
+            self.assertEqual(m.compose("DO NOT ADD",path,style="finished").size,(200,200))
+            self.assertIn((49,84,112),ink_palette(art,"test"))
+
     def test_manual_any_blueprint_including_mug(self):
         api = FakePrintify()
         with TemporaryDirectory() as d:
