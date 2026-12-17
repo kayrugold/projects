@@ -6,6 +6,7 @@ on:
       - public/merch/*.ttf
       - .github/workflows/linehaul_checks.yml
       - .github/workflows/daily_merch.yml
+      - .github/workflows/pfg_merch.yml
   workflow_dispatch:
 permissions:
   contents: read
