@@ -22,18 +22,28 @@ def has_lettering(path):
     try:
         with Image.open(path) as src:
             image = src.convert('RGBA')
-            image = image.crop(image.getchannel('A').getbbox())
+            alpha = image.getchannel('A')
+            image = image.crop(alpha.point(lambda a: 255 if a > 5 else 0).getbbox() or alpha.getbbox())
             image.thumbnail((1600,1600), Image.Resampling.LANCZOS)
+        short_words = []
         for background in ('white', '#171717'):
+            words = set()
             rgb = Image.new('RGB',image.size,background)
             rgb.paste(image,mask=image.getchannel('A'))
             data = BytesIO(); rgb.save(data,format='PNG')
             output = subprocess.run(['tesseract','stdin','stdout','--psm','11','tsv'],input=data.getvalue(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15,check=True).stdout.decode('utf-8','replace')
             for line in output.splitlines()[1:]:
                 fields = line.split('\t')
-                if len(fields) >= 12 and float(fields[10]) >= 35 and len(re.sub(r'[^A-Za-z0-9]','',fields[11])) >= 2:
+                if len(fields) < 12: continue
+                token = re.sub(r'[^A-Za-z0-9]','',fields[11]).upper()
+                confidence = float(fields[10])
+                if len(token) >= 3 and confidence >= 55:
                     return True
-        return False
+                if len(token) >= 2 and confidence >= 45:
+                    words.add(token)
+            if len(words) >= 2: return True
+            short_words.append(words)
+        return bool(set.intersection(*short_words))
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f'Warning: OCR could not classify {Path(path).name}: {type(exc).__name__}; preserving artwork.')
         return True
