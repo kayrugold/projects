@@ -113,6 +113,19 @@ def pfg_batch():
 
 def main():
     operation=os.getenv("OPERATION") or "drafts-and-sync"
+    if operation in {"verify-preview", "test-draft"}:
+        from simple_merch import main as simple_main
+        simple_main(operation)
+        return
+    # Production uses the simple fit-to-blank pipeline. Preserve legacy explicit
+    # reviewed previews and old PFG resume IDs as recovery paths.
+    if operation in {"drafts-and-sync", "pfg-drafts", "generate-blueprint"} and not (
+            operation == "drafts-and-sync" and os.getenv("LINEHAUL_REVIEWED_BATCH") or
+            operation == "pfg-drafts" and os.getenv("PFG_RESUME_RUN_ID")):
+        from simple_merch import main as simple_main
+        simple_main(operation)
+        run("sync_catalog.py", [])
+        return
     if operation in {"approve","withdraw"}:
         run("sync_catalog.py",["--"+operation,os.environ["PRODUCT_ID"]])
         return
