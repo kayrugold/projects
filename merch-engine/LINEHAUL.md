@@ -1,3 +1,30 @@
+# Simple merch production (proposed)
+
+The active batch path is `simple_merch.py`. Daily Linehaul runs at 03:13 Pacific
+and daily PFG at 04:13 Pacific. Both target 25 unpublished products and can
+be run manually. The existing Daily merch workflow keeps the Council's
+`generate-blueprint`, approval, withdrawal, and catalog sync operations.
+All configured product types remain eligible, including drinkware. A mug
+is added to the rotation. A manual request uses the clicked Printify blueprint
+ID instead of substituting another blank.
+
+The new compositor uses the current pinned R2 library and the existing phrase
+lists; PFG uses the existing approved logo and crew phrases. It trims transparent
+borders and fits artwork proportionally to each variant's actual printable
+width and height (2.5% top inset). It does not apply a minimum coverage score
+or global slogan retirement rule. The same art can be reused across different
+products. Artwork with permanent lettering is not given additional slogans.
+A batch records every successful ID and failure, and fails when fewer than
+25 slots exist in Printify. Rerun the same job to resume without duplicate
+slot tags. The old reviewed-preview and explicit legacy PFG resume operations
+remain available for recovery.
+
+The notes below describe the previous V2 planner and its recovery workflow.
+They do not describe the new default path. The artwork upload interface is
+not changed in this phase; continue managing the existing private archive.
+
+---
+
 # Linehaul batch generation
 
 The scheduled and manual **drafts-and-sync** workflow generates up to 25 public Linehaul concepts each run. Its default mix is 8 native, 12 hybrid and 5 premium compositions. Set the optional `LINEHAUL_MODE_WEIGHTS` repository variable to a JSON object with `native`, `hybrid` and `premium` weights to change the proportions. Artwork availability, season, variant contrast and print areas can change the actual mix. The batch report lists every skipped slot.
