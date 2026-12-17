@@ -4,7 +4,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [sync-only, approve, withdraw]
+        options: [sync-only, approve, withdraw, generate-blueprint, drafts-and-sync, pfg-drafts, verify-preview, test-draft]
         default: sync-only
       product_id:
         description: Printify product ID for approve or withdraw
@@ -39,7 +39,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   merch:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || (github.event_name == 'workflow_dispatch' && (inputs.operation == 'test-draft' || inputs.operation == 'verify-preview'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -54,6 +54,7 @@ jobs:
       LINEHAUL_ARTWORK_R2_OBJECT: ${{ vars.LINEHAUL_ARTWORK_R2_OBJECT }}
       AWS_ACCESS_KEY_ID: ${{ secrets.LINEHAUL_R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.LINEHAUL_R2_SECRET_ACCESS_KEY }}
+      MERCH_INBOX_OBJECT: ${{ vars.MERCH_INBOX_OBJECT }}
       MERCH_GEAR_CONFIG: ${{ vars.MERCH_GEAR_CONFIG }}
       PFG_LOGO_BASE64: ${{ secrets.PFG_LOGO_BASE64 }}
       OPERATION: ${{ inputs.operation }}
@@ -65,22 +66,24 @@ jobs:
       CUSTOM_SLOGAN: ${{ inputs.custom_slogan }}
       CATEGORY: ${{ inputs.category }}
     steps:
-      - name: Reject retired generation operations
-        shell: bash
-        run: |
-          case "$OPERATION" in
-            sync-only|approve|withdraw) ;;
-            *) echo "::error::GitHub merchandise generation is retired; use the local generator." ; exit 1 ;;
-          esac
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.MERCH_PUSH_TOKEN || github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install lettering detector and print fonts
+        if: inputs.operation == 'generate-blueprint' || inputs.operation == 'drafts-and-sync' || inputs.operation == 'pfg-drafts' || inputs.operation == 'verify-preview' || inputs.operation == 'test-draft'
+        run: sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr fonts-dejavu-core fonts-liberation
       - name: Install Python dependencies
         run: python -m pip install -r merch-engine/requirements.txt
-      - name: Apply catalog operation
+      - name: Preserve original run date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          started="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          printf 'LINEHAUL_RUN_CREATED_AT=%s\n' "$started" >> "$GITHUB_ENV"
+      - name: Apply merch operation
         run: python merch-engine/daily.py
       - name: Upload review assets
         if: always()
@@ -91,7 +94,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Push public catalog changes
-        if: ${{ success() }}
+        if: ${{ success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (inputs.operation == 'approve' || inputs.operation == 'withdraw' || inputs.operation == 'sync-only') }}
         shell: bash
         run: |
           set -euo pipefail
