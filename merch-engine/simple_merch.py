@@ -25,7 +25,8 @@ THEME_COUNTS = {"holiday": 8, "casual": 11, "evergreen": 6}
 
 def trim(image):
     image = image.convert("RGBA")
-    bounds = image.getchannel("A").getbbox()
+    alpha = image.getchannel("A")
+    bounds = alpha.point(lambda a: 255 if a > 5 else 0).getbbox() or alpha.getbbox()
     if not bounds:
         raise ValueError("Artwork has no visible pixels")
     return image.crop(bounds)
@@ -123,56 +124,27 @@ def placement(catalog, image_size, upload_id):
 
 
 def phrase_image(phrase, width=3200, dark=False, seed="default"):
-    lines = [x.strip() for x in phrase.upper().split("/") if x.strip()]
-    if not lines:
-        raise ValueError("Empty phrase")
-    fonts = [str(ROOT / "assets/fonts/BlackOpsOne-Regular.ttf"), "DejaVuSans-Bold.ttf", "DejaVuSerif-Bold.ttf", "DejaVuSansCondensed-Bold.ttf", "LiberationSans-Bold.ttf"]
-    available = []
-    for candidate in fonts:
-        try: ImageFont.truetype(candidate, 24); available.append(candidate)
-        except OSError: pass
-    rng = random.Random(seed)
-    font_name = rng.choice(available or ["DejaVuSans-Bold.ttf"])
-    fill, outline = rng.choice([("#f4e6c9","#252321"),("#b4d6e6","#202b36"),("#edc18d","#342523"),("#f7f7ed","#213b54"),("#d9dfce","#26342d")])
-    font = ImageFont.truetype(font_name, 380)
-    canvas = Image.new("RGBA", (width, 520 * len(lines)), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(canvas)
-    for index, line in enumerate(lines):
-        size = min(380, int(380 * (width - 80) / max(1, draw.textlength(line, font=font))))
-        use = ImageFont.truetype(font_name, max(size, 12))
-        draw.text((width / 2, 260 + index * 520), line, font=use, anchor="mm",
-                  fill=outline if dark else fill, stroke_width=7,
-                  stroke_fill=fill if dark else outline)
-    return trim(canvas)
+    from merch_typography import lettering, ink_palette
+    palette = ink_palette(None, seed)
+    if dark: palette = palette[::-1]
+    return lettering(phrase, width, seed, palette)
 
 
-def compose(phrase, asset=None, logo=None, style="hybrid", seed="default", category="work-tees"):
+def compose(phrase, asset=None, logo=None, style="hybrid", seed="default", category="work-tees", layout=None):
     from merch_style import native_art
+    from merch_typography import arrange, ink_palette
     pictures = []
     if asset:
         with Image.open(asset) as source: pictures.append(trim(source))
     if style == "native" and phrase: pictures.append(native_art(phrase, seed))
     if logo:
         with Image.open(logo) as source: pictures.append(trim(source))
+    if style in ("finished", "image-only") and pictures:
+        phrase = None
     if not phrase and not pictures: raise ValueError("No approved artwork or phrase configured")
     if not phrase and len(pictures) == 1: return pictures[0]
-    target = 3200
-    gap = 60
-    layers = [ImageOps.contain(p, (target, 2100 if category not in HEADWEAR else 1250), method=Image.Resampling.LANCZOS) for p in pictures]
-    if phrase:
-        rng = random.Random(str(seed)+":layout")
-        lines = [x.strip() for x in phrase.split("/") if x.strip()]
-        if layers and category not in HEADWEAR and len(lines) > 1:
-            layers = [phrase_image(lines[0],seed=seed), *layers, phrase_image(" / ".join(lines[1:]),seed=seed)]
-        elif layers and rng.choice([True,False]):
-            layers.insert(0, phrase_image(phrase,seed=seed))
-        else: layers.append(phrase_image(phrase,seed=seed))
-    if len(layers) == 1: return layers[0]
-    out = Image.new("RGBA", (target, sum(p.height for p in layers) + gap * (len(layers)-1)))
-    y = 0
-    for layer in layers:
-        out.alpha_composite(layer, ((target-layer.width)//2,y)); y += layer.height+gap
-    return trim(out)
+    palette = ink_palette(pictures[0] if pictures else None, seed)
+    return trim(arrange(phrase, pictures, palette, seed, category, layout))
 
 
 def approved_assets(root, day):
