@@ -39,6 +39,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install lettering detector and print fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr fonts-dejavu-core fonts-liberation
       - run: python -m pip install -r merch-engine/requirements.txt
       - name: Preserve original run date
         env:
