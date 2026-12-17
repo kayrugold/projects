@@ -122,12 +122,18 @@ def placement(catalog, image_size, upload_id):
     return {"blueprint_id": blueprint, "print_provider_id": provider, "variants": variants, "print_areas": areas}
 
 
-def phrase_image(phrase, width=3200, dark=False):
+def phrase_image(phrase, width=3200, dark=False, seed="default"):
     lines = [x.strip() for x in phrase.upper().split("/") if x.strip()]
     if not lines:
         raise ValueError("Empty phrase")
-    font_path = ROOT / "assets/fonts/BlackOpsOne-Regular.ttf"
-    font_name = str(font_path) if font_path.exists() else "DejaVuSans-Bold.ttf"
+    fonts = [str(ROOT / "assets/fonts/BlackOpsOne-Regular.ttf"), "DejaVuSans-Bold.ttf", "DejaVuSerif-Bold.ttf", "DejaVuSansCondensed-Bold.ttf", "LiberationSans-Bold.ttf"]
+    available = []
+    for candidate in fonts:
+        try: ImageFont.truetype(candidate, 24); available.append(candidate)
+        except OSError: pass
+    rng = random.Random(seed)
+    font_name = rng.choice(available or ["DejaVuSans-Bold.ttf"])
+    fill, outline = rng.choice([("#f4e6c9","#252321"),("#b4d6e6","#202b36"),("#edc18d","#342523"),("#f7f7ed","#213b54"),("#d9dfce","#26342d")])
     font = ImageFont.truetype(font_name, 380)
     canvas = Image.new("RGBA", (width, 520 * len(lines)), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
@@ -135,42 +141,48 @@ def phrase_image(phrase, width=3200, dark=False):
         size = min(380, int(380 * (width - 80) / max(1, draw.textlength(line, font=font))))
         use = ImageFont.truetype(font_name, max(size, 12))
         draw.text((width / 2, 260 + index * 520), line, font=use, anchor="mm",
-                  fill="#252321" if dark else "#f4e6c9", stroke_width=3,
-                  stroke_fill="#f4e6c9" if dark else "#252321")
+                  fill=outline if dark else fill, stroke_width=7,
+                  stroke_fill=fill if dark else outline)
     return trim(canvas)
 
 
-def compose(phrase, asset=None, logo=None):
+def compose(phrase, asset=None, logo=None, style="hybrid", seed="default", category="work-tees"):
+    from merch_style import native_art
     pictures = []
-    for path in (asset, logo):
-        if path:
-            with Image.open(path) as source:
-                pictures.append(trim(source))
-    if phrase:
-        pictures.append(phrase_image(phrase))
-    if not pictures:
-        raise ValueError("No approved artwork or phrase configured")
-    if len(pictures) == 1:
-        return pictures[0]
-    # Preserve artwork proportions and alpha. Stack logo/art and lettering without overlays.
+    if asset:
+        with Image.open(asset) as source: pictures.append(trim(source))
+    if style == "native" and phrase: pictures.append(native_art(phrase, seed))
+    if logo:
+        with Image.open(logo) as source: pictures.append(trim(source))
+    if not phrase and not pictures: raise ValueError("No approved artwork or phrase configured")
+    if not phrase and len(pictures) == 1: return pictures[0]
     target = 3200
-    layers = [ImageOps.contain(p, (target, 2700), method=Image.Resampling.LANCZOS) for p in pictures]
-    gap = 100
-    out = Image.new("RGBA", (target, sum(p.height for p in layers) + gap * (len(layers) - 1)))
+    gap = 60
+    layers = [ImageOps.contain(p, (target, 2100 if category not in HEADWEAR else 1250), method=Image.Resampling.LANCZOS) for p in pictures]
+    if phrase:
+        rng = random.Random(str(seed)+":layout")
+        lines = [x.strip() for x in phrase.split("/") if x.strip()]
+        if layers and category not in HEADWEAR and len(lines) > 1:
+            layers = [phrase_image(lines[0],seed=seed), *layers, phrase_image(" / ".join(lines[1:]),seed=seed)]
+        elif layers and rng.choice([True,False]):
+            layers.insert(0, phrase_image(phrase,seed=seed))
+        else: layers.append(phrase_image(phrase,seed=seed))
+    if len(layers) == 1: return layers[0]
+    out = Image.new("RGBA", (target, sum(p.height for p in layers) + gap * (len(layers)-1)))
     y = 0
     for layer in layers:
-        out.alpha_composite(layer, ((target - layer.width) // 2, y))
-        y += layer.height + gap
+        out.alpha_composite(layer, ((target-layer.width)//2,y)); y += layer.height+gap
     return trim(out)
 
 
-def approved_assets(root):
+def approved_assets(root, day):
     """Reuse the owner-maintained archive. Explicit exclusions and derivatives are respected."""
     from linehaul_library import MANIFEST, read_manifest
     root = Path(root)
     audit = root / "artwork-review.json"
     reviews = json.loads(audit.read_text()) if audit.exists() else {}
-    assets = []
+    assets = {t: [] for t in THEME_COUNTS}
+    keys = event_keys(day)
     for row in read_manifest(root / MANIFEST):
         review = reviews.get(str(row["id"]), {})
         if review.get("exclude"):
@@ -178,8 +190,12 @@ def approved_assets(root):
         path = root / ("print-ready" if review.get("use_print_ready") else "masters") / row["filename"]
         if path.is_file():
             theme = str(row.get("theme", "")).lower()
-            if "christmas" not in theme and "winter" not in theme and "holiday" not in theme:
-                assets.append((path, row.get("lettering_text"), review.get("title") or row["subject"]))
+            item = (path, row.get("lettering_text") or ("__finished__" if row.get("has_permanent_lettering") else None), review.get("title") or row["subject"])
+            if "christmas" in theme or "winter" in theme or "holiday" in theme:
+                if ("christmas" in theme and "christmas" in keys) or ("winter" in theme and "winter" in keys):
+                    assets["holiday"].append(item)
+            else:
+                assets["casual"].append(item); assets["evergreen"].append(item)
     return assets
 
 
@@ -231,8 +247,8 @@ def run_batch(api, audience, day, batch, out, config, assets, logo=None, manual=
         pools[theme] = preferred + [p for p in pool if p not in preferred]
     themes = [theme for theme, n in THEME_COUNTS.items() for _ in range(n)]
     random.Random(f"{audience}:{day}:{batch}:theme-plan").shuffle(themes)
-    assets = list(assets)
-    rng.shuffle(assets)
+    legacy = {t: list(assets.get(t, [])) for t in THEME_COUNTS} if isinstance(assets, dict) else {"casual":list(assets),"evergreen":list(assets),"holiday":[]}
+    for group in legacy.values(): rng.shuffle(group)
     # Legacy library assets retain theme tags where available; unclassified art is evergreen.
     for theme in THEME_COUNTS:
         inbox_art.setdefault(theme, [])
@@ -263,35 +279,45 @@ def run_batch(api, audience, day, batch, out, config, assets, logo=None, manual=
             if category not in catalogs:
                 catalogs[category] = resolve_blank(api, category, cfg)
             phrase = (manual or {}).get("phrase") or pools[theme][pick % len(pools[theme])]
+            from merch_style import STYLES, choose_asset
             path, lettering, label = (None, None, None)
-            owner_art = inbox_art[theme]
-            # Uploaded artwork is a complete design; never stack a second logo or phrase on it.
-            if owner_art and pick % 2 == 0 and not (manual or {}).get("phrase"):
-                path, lettering, label = owner_art[(pick//2) % len(owner_art)]
-                phrase = None
-            elif audience == "public" and theme != "holiday" and assets and pick % 2 == 0 and not (manual or {}).get("phrase"):
-                path, lettering, label = assets[(pick//2) % len(assets)]
-                if lettering: phrase = None
-            image = compose(phrase, path, logo if audience == "pfg" and not path else None)
+            style = STYLES[i % len(STYLES)]
+            # On-demand test with an explicit blank prefers an actual owner upload, if available.
+            if manual and not (manual or {}).get("phrase"):
+                available = [t for t in THEME_COUNTS if inbox_art[t]]
+                if available:
+                    theme = available[0]; style = "image-only"
+            owner_art = list(inbox_art[theme])
+            if owner_art:
+                shift = pick % len(owner_art); owner_art = owner_art[shift:] + owner_art[:shift]
+            candidates = owner_art + (legacy[theme] if audience == "public" else [])
+            if (manual or {}).get("phrase"):
+                style = "text-only"
+            chosen, style = choose_asset(style, candidates, rng)
+            if chosen:
+                path, lettering, label = chosen
+                if style in ("finished", "image-only"): phrase = None
+            image = compose(phrase, path, logo if audience == "pfg" and not path else None, style=style,
+                            seed=f"{audience}:{day}:{batch}:{i}", category=category)
             png = out / f"{i+1:02d}-{category}.png"
             image.save(png, dpi=(300, 300))
             name = (manual or {}).get("name") or GEAR.get(category, GEAR["work-tees"])["name"]
-            title = f"{(phrase or lettering or label).replace(' / ', ' ').title()} | {name}"
+            title = f"{(phrase or label or lettering).replace(' / ', ' ').title()} | {name}"
             if preview:
                 fitted = placement(catalogs[category], image.size, "preview-only")
                 report["previewed"] += 1
-                report["products"].append({"slot": slot, "title": title, "artwork": png.name, "theme": theme, "category": category,
+                report["products"].append({"slot": slot, "title": title, "artwork": png.name, "theme": theme, "style": style, "category": category,
                                            "placement": fitted["print_areas"]})
                 continue
             upload_id = api.upload(png)
             fitted = placement(catalogs[category], image.size, upload_id)
             product = api.shop_request("POST", "products.json", json={
                 "title": title, "description": f"{name} — {'PFG Crew Gear' if audience == 'pfg' else 'Linehaul Outfitters'}.",
-                "tags": [audience, category, slot, "theme:" + theme], "visible": False,
+                "tags": [audience, category, slot, "theme:" + theme, "style:" + style], "visible": False,
                 **fitted})
             report["created"] += 1
             report["products"].append({"slot": slot, "id": product["id"], "title": title,
-                                       "artwork": png.name, "theme": theme, "category": category, "placement": fitted["print_areas"]})
+                                       "artwork": png.name, "theme": theme, "style": style, "category": category, "placement": fitted["print_areas"]})
         except Exception as error:
             report["failures"].append({"slot": slot, "category": category, "reason": str(error)})
         (out / "report.json").write_text(json.dumps(report, indent=2))
@@ -354,7 +380,7 @@ def main(operation):
                                         os.getenv("LINEHAUL_ARTWORK_ARCHIVE_TOKEN"),
                                         (os.getenv("LINEHAUL_ARTWORK_R2_ACCOUNT", ""), obj) if obj else None)
             if library:
-                assets = approved_assets(library)
+                assets = approved_assets(library, day)
         from merch_inbox import fetch_inbox
         inbox = Path(tmp) / "inbox"
         inbox.mkdir()
