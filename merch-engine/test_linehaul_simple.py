@@ -110,6 +110,49 @@ class TestSimpleMerch(unittest.TestCase):
             self.assertEqual(len(assets["casual"]),1)
             self.assertEqual(i.read_inbox(target,"public",[])[1]["casual"],[])
 
+    def test_lettering_styles_and_alpha(self):
+        from merch_style import choose_asset, AUTO, FINISHED, has_lettering
+        from random import Random
+        import hashlib
+        with TemporaryDirectory() as d:
+            path = Path(d)/"art.png"
+            im = Image.new("RGBA", (300,200)); im.paste((25,120,200,255),(30,20,270,180)); im.save(path)
+            original = hashlib.sha256(path.read_bytes()).digest()
+            art = (path,None,"art"); finished = (path,FINISHED,"finished")
+            self.assertEqual(choose_asset("hybrid",[finished,art],Random(2)),(art,"hybrid"))
+            self.assertEqual(choose_asset("finished",[art,finished],Random(2)),(finished,"finished"))
+            self.assertEqual(choose_asset("hybrid",[finished],Random(2)),(finished,"finished"))
+            self.assertEqual(m.compose(None,path,style="finished").size,(240,160))
+            hybrid = m.compose("TOP / BOTTOM",path,style="hybrid",seed="test")
+            self.assertGreater(hybrid.height,160)
+            self.assertEqual(hybrid.mode,"RGBA")
+            native = m.compose("DIESEL CREW",style="native",seed="test")
+            self.assertEqual(native.mode,"RGBA")
+            self.assertEqual(hashlib.sha256(path.read_bytes()).digest(),original)
+            with patch("merch_style.has_lettering",return_value=True):
+                self.assertEqual(choose_asset("hybrid",[(path,AUTO,"auto")],Random(2))[1],"finished")
+
+    def test_classification_override_persists(self):
+        import merch_inbox as i
+        with TemporaryDirectory() as d:
+            root=Path(d)/"local"; cloud=Path(d)/"cloud"; i.init(root)
+            folder=root/"linehaul"/"casual"
+            image=folder/"badge.png"; Image.new("RGBA",(30,30),(1,2,3,255)).save(image)
+            i.stage(root,cloud)
+            self.assertEqual(i.read_inbox(cloud,"public",[])[0]["casual"][0][1],"__ocr__")
+            (folder/"finished").mkdir(); image.rename(folder/"finished"/image.name)
+            i.stage(root,cloud)
+            rows=i.read_inbox(cloud,"public",[])[0]["casual"]
+            self.assertEqual(len(rows),1); self.assertEqual(rows[0][1],"__finished__")
+
+    def test_ocr_on_rendered_phrase(self):
+        import shutil
+        from merch_style import has_lettering
+        if not shutil.which("tesseract"): self.skipTest("OCR executable not installed")
+        with TemporaryDirectory() as d:
+            path=Path(d)/"phrase.png"; m.phrase_image("DIESEL CREW").save(path)
+            self.assertTrue(has_lettering(path))
+
     def test_read_only_preview(self):
         api = FakePrintify()
         with TemporaryDirectory() as d, patch.object(m,"compose",return_value=Image.new("RGBA",(300,250),(255,255,255,255))):
