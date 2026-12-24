@@ -9,6 +9,22 @@ export interface SearchItem {
 
 export const searchIndexData: SearchItem[] = [
   {
+    "id": "future-of-computing-ai-workflow",
+    "title": "CHRONICLE: THE FUTURE OF COMPUTING",
+    "description": "From Royal Council infrastructure to Dot, Hermes, real-device Android testing and a voice-initiated file edit. Public MIT reference.",
+    "category": "Chronicles",
+    "url": "#future-of-computing-ai-workflow",
+    "tags": [
+      "Chronicles",
+      "AI",
+      "Hermes",
+      "Cloudflare",
+      "Android",
+      "Route Atlas",
+      "Open Source"
+    ]
+  },
+  {
     "id": "three-new-drops-november-2026",
     "title": "CHRONICLE: SECTOR 04, THE SKY COURIER & THE DAILY ABSURD",
     "description": "Studio release dispatch introducing three new browser projects in The Forge: Sector 04, The Sky Courier, and The Daily Absurd.",
