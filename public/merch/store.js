@@ -383,30 +383,7 @@ function renderDiscovery(list) {
   moreGear.hidden = true;
   if (discovery.hidden) return list;
 
-  const featured = ["work-tees", "hoodies"].map(category =>
-    list.find(item => item.category === category && item.images.length));
-  const picks = featured.filter(Boolean);
-  for (const item of list) {
-    if (picks.length === 2) break;
-    if (item.images.length && !picks.includes(item)) picks.push(item);
-  }
-  let remaining = list.filter(item => !picks.includes(item));
-  if (picks.length) {
-    const section = el("section", null, "featured-gear");
-    section.setAttribute("aria-labelledby", "featured-gear-title");
-    const title = el("h3", "Featured gear");
-    title.id = "featured-gear-title";
-    const cards = el("div", null, "featured-grid");
-    cards.append(...picks.map((item, index) => {
-      const card = renderCard(item, "h4", true);
-      const image = card.querySelector("img");
-      image.loading = "eager";
-      if (index === 0) image.fetchPriority = "high";
-      return card;
-    }));
-    section.append(title, cards);
-    discovery.append(section);
-  }
+  let remaining = [...list];
   let shelfCount = 0;
   for (const [category, title] of categoryShelves) {
     const items = remaining.filter(item => item.category === category);
