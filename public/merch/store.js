@@ -256,6 +256,12 @@ function renderCard(item, heading = "h3", featured = false) {
     grouped.get(groupName).push({...variant,label:size || color});
   }
   for (const color of grouped.keys()) field.add(new Option(color,color));
+  // Prefer owner-selected display-color:<color> tag, else Black by default (instead of Printify's arbitrary first variant color).
+  const displayTag = (Array.isArray(item.tags) ? item.tags : []).find(t => typeof t === "string" && t.startsWith("display-color:"));
+  const wantedColor = displayTag ? displayTag.slice("display-color:".length).toLowerCase() : "black";
+  const matchedColor = Array.from(grouped.keys()).find(c => c.toLowerCase() === wantedColor)
+    || Array.from(grouped.keys()).find(c => c.toLowerCase() === "black");
+  if (matchedColor) field.value = matchedColor;
   if (grouped.size>1) body.append(variantLabel);
   const sizes = el("div",null,"choice");
   sizes.setAttribute("role","group");
