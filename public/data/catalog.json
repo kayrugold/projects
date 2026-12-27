@@ -1,6 +1,720 @@
 {
   "public": [
     {
+      "id": "6b3199b7255431939f0bbea5",
+      "title": "Kenworth Clyde 01 | Gildan 5000 Work Tee",
+      "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:simple-public-2026-12-27-lib-linehaul-20261227-150302-01",
+        "theme:casual",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/12124/102005/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/12124/102006/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/12124/102001/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/12124/127735/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11902/102005/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11902/102006/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11902/102001/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11902/127735/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11872/102005/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11872/102006/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11872/102001/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11872/127735/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11986/102005/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11986/102006/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11986/102001/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11986/127735/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3199b7255431939f0bbea5/11986/101998/kenworth-clyde-01-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "31637049171931108038"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "20610254584044680907"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "15193592169958102583"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "29846782152146516322"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "22659603737880815534"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "10683714812080410648"
+        },
+        {
+          "id": 11902,
+          "price": 2499,
+          "title": "Dark Heather / L",
+          "sku": "14163947287207055103"
+        },
+        {
+          "id": 11903,
+          "price": 2499,
+          "title": "Dark Heather / M",
+          "sku": "10477192306082305703"
+        },
+        {
+          "id": 11904,
+          "price": 2499,
+          "title": "Dark Heather / S",
+          "sku": "14813276600647980784"
+        },
+        {
+          "id": 11905,
+          "price": 2499,
+          "title": "Dark Heather / XL",
+          "sku": "13819490605332592726"
+        },
+        {
+          "id": 11906,
+          "price": 2899,
+          "title": "Dark Heather / 2XL",
+          "sku": "98212351500274408031"
+        },
+        {
+          "id": 11907,
+          "price": 2899,
+          "title": "Dark Heather / 3XL",
+          "sku": "18400547077369988191"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "13575072896061347175"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "41833746039601376247"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "21747283396552153962"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "53633792270830585894"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "53990129410396814193"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "42742636513873509196"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "16406997870150277769"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "32301513209161023683"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "61839036210024942156"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "31171674216540303239"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "22326207709969896934"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "13166623582905397277"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "15092340142111285672"
+        },
+        {
+          "id": 23965,
+          "price": 2899,
+          "title": "Dark Heather / 4XL",
+          "sku": "19550707147202748631"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "11979872116045592801"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "33688069199275539549"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "27676183255542183676"
+        },
+        {
+          "id": 24099,
+          "price": 2899,
+          "title": "Dark Heather / 5XL",
+          "sku": "10275175151660316619"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "30880807244051659882"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "14358446638913375165"
+        }
+      ]
+    },
+    {
+      "id": "6b3194fbb093fc3462066055",
+      "title": "Linehaul Fire And Ice | Insulated Travel Tumbler",
+      "description": "Insulated Travel Tumbler \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "tumblers",
+        "merch:simple-public-2026-12-27-lib-linehaul-20261227-144342-06",
+        "theme:casual",
+        "style:image-only",
+        "approved"
+      ],
+      "category": "tumblers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194fbb093fc3462066055/44519/849/linehaul-fire-and-ice-insulated-travel-tumbler.jpg?camera_label=front",
+          "variant_ids": [
+            44519
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194fbb093fc3462066055/44519/111755/linehaul-fire-and-ice-insulated-travel-tumbler.jpg?camera_label=back",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194fbb093fc3462066055/44519/867/linehaul-fire-and-ice-insulated-travel-tumbler.jpg?camera_label=left",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194fbb093fc3462066055/44519/868/linehaul-fire-and-ice-insulated-travel-tumbler.jpg?camera_label=right",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 44519,
+          "price": 3499,
+          "title": "20oz",
+          "sku": "19803568897818176621"
+        }
+      ]
+    },
+    {
+      "id": "6b3194f78a0f00dcdb0f6892",
+      "title": "Linehaul Fire And Ice | Coffee Mug",
+      "description": "Coffee Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "mugs",
+        "merch:simple-public-2026-12-27-lib-linehaul-20261227-144342-07",
+        "theme:casual",
+        "style:image-only",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62327/3387/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62327
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62327/3389/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62327/3391/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62327/6562/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62328/3388/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62328
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62328/3390/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62328/3392/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f78a0f00dcdb0f6892/62328/6563/linehaul-fire-and-ice-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 62327,
+          "price": 1999,
+          "title": "11oz",
+          "sku": "24544742093081363874"
+        },
+        {
+          "id": 62328,
+          "price": 1999,
+          "title": "15oz",
+          "sku": "95313768019468674701"
+        }
+      ]
+    },
+    {
+      "id": "6b3194f4b093fc3462066052",
+      "title": "Linehaul Fire And Ice | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-Cut Vinyl Sticker \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:simple-public-2026-12-27-lib-linehaul-20261227-144342-05",
+        "theme:casual",
+        "style:image-only",
+        "display-color:3\" \u00d7 3\"",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45750/16655/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45750/2176/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45750/20546/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45752/16655/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45752/2177/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45752/20547/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45754/16655/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45754/2178/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45754/20548/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45748/16655/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45748/2175/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3194f4b093fc3462066052/45748/20545/linehaul-fire-and-ice-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "16246167107814355853"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "25065847792658391986"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "12427585216266445397"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "74518157895106300375"
+        }
+      ]
+    },
+    {
       "id": "6b3190854cf25bba590c697e",
       "title": "Coffee Diesel And Miles | Gildan 5000 Work Tee",
       "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
@@ -24675,60 +25389,6 @@
           "price": 3299,
           "title": "One size / Black",
           "sku": "12333070731213054070"
-        }
-      ]
-    },
-    {
-      "id": "6b1abe4f9b819e4fe20cb5e4",
-      "title": "BLACK ICE BLUE HOUR | Richardson 112 Trucker Cap",
-      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
-      "tags": [
-        "public",
-        "hats",
-        "merch:lh2-2026-12-10-review-hats-1",
-        "lh-key:9f88048cabf243022a4e00a5",
-        "lh-pixels:5fa9edcf8979f0d49f311fef",
-        "lh-style:native/round-stamp/industrial/winter",
-        "lh-slogan:9f88048cabf243022a4e00a5",
-        "approved"
-      ],
-      "category": "hats",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/110130/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=front",
-          "variant_ids": [
-            118722
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/109459/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=back",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/110115/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1abe4f9b819e4fe20cb5e4/118722/110118/black-ice-blue-hour-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 118722,
-          "price": 3299,
-          "title": "One size / Black",
-          "sku": "22158417944544754574"
         }
       ]
     },
