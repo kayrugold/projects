@@ -1,6 +1,58 @@
 {
   "public": [
     {
+      "id": "6b30570ee66d0fcc170da938",
+      "title": "Crossed Heavy-Duty Diesel Pistons And Connecting Rods Overlaid On A Clean American Highway Route Shield Silhouette | Richardson 112 Trucker Cap",
+      "description": "Richardson 112 Trucker Cap \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:simple-public-2026-12-26-multi-linehaul-20261226-160344-05",
+        "theme:evergreen",
+        "style:image-only",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b30570ee66d0fcc170da938/118722/110130/crossed-heavy-duty-diesel-pistons-and-connecting-rods-overlaid-on-a-clean-american-highway-route-shield-silhouette-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30570ee66d0fcc170da938/118722/109459/crossed-heavy-duty-diesel-pistons-and-connecting-rods-overlaid-on-a-clean-american-highway-route-shield-silhouette-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30570ee66d0fcc170da938/118722/110115/crossed-heavy-duty-diesel-pistons-and-connecting-rods-overlaid-on-a-clean-american-highway-route-shield-silhouette-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30570ee66d0fcc170da938/118722/110118/crossed-heavy-duty-diesel-pistons-and-connecting-rods-overlaid-on-a-clean-american-highway-route-shield-silhouette-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "10183978600522502285"
+        }
+      ]
+    },
+    {
       "id": "6b3057000bccc11d3f0bc641",
       "title": "Crossed Heavy-Duty Diesel Pistons And Connecting Rods Overlaid On A Clean American Highway Route Shield Silhouette | Kiss-Cut Vinyl Sticker",
       "description": "Kiss-Cut Vinyl Sticker \u2014 Linehaul Outfitters.",
@@ -2363,6 +2415,1031 @@
           "price": 2899,
           "title": "Black / 5XL",
           "sku": "24002184794414227502"
+        }
+      ]
+    },
+    {
+      "id": "6b30533f757acc914705a401",
+      "title": "Fast Lane | Gildan 5000 Work Tee",
+      "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:simple-public-2026-12-26-studio-linehaul-work-tees-20261226-155112-04",
+        "theme:casual",
+        "style:native",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/12124/102005/fast-lane-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/12124/102006/fast-lane-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/12124/102001/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/12124/127735/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11902/102005/fast-lane-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11902/102006/fast-lane-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11902/102001/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11902/127735/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11872/102005/fast-lane-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11872/102006/fast-lane-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11872/102001/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11872/127735/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11986/102005/fast-lane-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11986/102006/fast-lane-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11986/102001/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11986/127735/fast-lane-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b30533f757acc914705a401/11986/101998/fast-lane-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "41304250347002648677"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "22443208346056366149"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "69415940968017170532"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "58780139265298972327"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "15328143954323652919"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "33528875510984692577"
+        },
+        {
+          "id": 11902,
+          "price": 2499,
+          "title": "Dark Heather / L",
+          "sku": "32500807098413569131"
+        },
+        {
+          "id": 11903,
+          "price": 2499,
+          "title": "Dark Heather / M",
+          "sku": "12972541555834907746"
+        },
+        {
+          "id": 11904,
+          "price": 2499,
+          "title": "Dark Heather / S",
+          "sku": "28319106690767652424"
+        },
+        {
+          "id": 11905,
+          "price": 2499,
+          "title": "Dark Heather / XL",
+          "sku": "63611992557398183140"
+        },
+        {
+          "id": 11906,
+          "price": 2899,
+          "title": "Dark Heather / 2XL",
+          "sku": "16727686965753077512"
+        },
+        {
+          "id": 11907,
+          "price": 2899,
+          "title": "Dark Heather / 3XL",
+          "sku": "29037885878437238309"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "23428485611980263314"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "23391284325683880190"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "97912804668869307281"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "53212477493833334736"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "81379712661594663543"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "11900769548970250564"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "40280481151758802357"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "19003977511264136921"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "35716641483366840389"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "29286007352666232552"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "18030322815820375277"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "18369708294801730916"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "22074218047283453089"
+        },
+        {
+          "id": 23965,
+          "price": 2899,
+          "title": "Dark Heather / 4XL",
+          "sku": "20545811598360611290"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "14464701403374925139"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "16286811193190142130"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "20311143139820963759"
+        },
+        {
+          "id": 24099,
+          "price": 2899,
+          "title": "Dark Heather / 5XL",
+          "sku": "13784636304966178761"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "42317286292599454157"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "28726915261315202999"
+        }
+      ]
+    },
+    {
+      "id": "6b3050b20bccc11d3f0bc228",
+      "title": "Diesel Miles No Excuses | Gildan 5000 Work Tee",
+      "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:simple-public-2026-12-26-studio-linehaul-work-tees-20261226-153702-03",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/12124/102005/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/12124/102006/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/12124/102001/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/12124/127735/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11902/102005/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11902/102006/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11902/102001/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11902/127735/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11872/102005/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11872/102006/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11872/102001/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11872/127735/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11986/102005/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11986/102006/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11986/102001/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11986/127735/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3050b20bccc11d3f0bc228/11986/101998/diesel-miles-no-excuses-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "36300303522388682926"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "26202334019937123242"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "18308739182603143998"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "16621863697646336591"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "23002009794197616882"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "13293905956702030991"
+        },
+        {
+          "id": 11902,
+          "price": 2499,
+          "title": "Dark Heather / L",
+          "sku": "33013908835141587120"
+        },
+        {
+          "id": 11903,
+          "price": 2499,
+          "title": "Dark Heather / M",
+          "sku": "21777888995469293185"
+        },
+        {
+          "id": 11904,
+          "price": 2499,
+          "title": "Dark Heather / S",
+          "sku": "32059391625955203424"
+        },
+        {
+          "id": 11905,
+          "price": 2499,
+          "title": "Dark Heather / XL",
+          "sku": "28877538885404568041"
+        },
+        {
+          "id": 11906,
+          "price": 2899,
+          "title": "Dark Heather / 2XL",
+          "sku": "32914384941879856574"
+        },
+        {
+          "id": 11907,
+          "price": 2899,
+          "title": "Dark Heather / 3XL",
+          "sku": "98200647771370405330"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "26736718175356467234"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "68674675025266739645"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "20388145592361967897"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "19207536762057242777"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "32900478077394242410"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "24863964328857563087"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "17835548725172705072"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "24135671632366709399"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "32882809132819927808"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "21702054383236546948"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "19297984134745383433"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "32678335801814952941"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "72873056236738103334"
+        },
+        {
+          "id": 23965,
+          "price": 2899,
+          "title": "Dark Heather / 4XL",
+          "sku": "22617553496051351652"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "12528650377130743692"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "31961900255365832933"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "63690937956956614702"
+        },
+        {
+          "id": 24099,
+          "price": 2899,
+          "title": "Dark Heather / 5XL",
+          "sku": "19386966475013559212"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "13611496304446013092"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "91468576221616826723"
+        }
+      ]
+    },
+    {
+      "id": "6b242985970fa8858006959f",
+      "title": "Diesel Fuel Nozzle Cb Mic | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:lh2-2026-12-17-daily-stickers-1",
+        "lh-key:dcc0cfabe095d4139dabcabe",
+        "lh-pixels:09b159f1dcbff563dd9798c3",
+        "lh-style:premium/original/original/original",
+        "lh-art:30",
+        "lh-master:7d8014b1ac15844ddc49b0f3",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45750/16655/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45750/2176/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45750/20546/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45752/16655/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45752/2177/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45752/20547/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45754/16655/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45754/2178/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45754/20548/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45748/16655/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45748/2175/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b242985970fa8858006959f/45748/20545/diesel-fuel-nozzle-cb-mic-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "29778037087973052525"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "15893931929499871093"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "32482709778360706135"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "10730385766448947782"
         }
       ]
     },
@@ -4787,366 +5864,6 @@
           "price": 499,
           "title": "2\" \u00d7 2\" / White",
           "sku": "20757537151367415898"
-        }
-      ]
-    },
-    {
-      "id": "6b1c5b1ca4bd57eb7301b248",
-      "title": "LATE RUN | Heavyweight Pocket Tee",
-      "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
-      "tags": [
-        "public",
-        "pocket-tees",
-        "merch:lh2-2026-12-11-48867660701-pocket-tees-2",
-        "lh-key:a4f8990a89122f7384bf88d1",
-        "lh-pixels:bed6388ae9821023cd17c5aa",
-        "lh-style:native/clean-lettering/industrial/heritage",
-        "lh-slogan:a4f8990a89122f7384bf88d1",
-        "approved"
-      ],
-      "category": "pocket-tees",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99922/late-run-heavyweight-pocket-tee.jpg?camera_label=front",
-          "variant_ids": [
-            102629,
-            102630,
-            102631,
-            102632,
-            102633,
-            102634
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99923/late-run-heavyweight-pocket-tee.jpg?camera_label=back",
-          "variant_ids": [
-            102629,
-            102630,
-            102631,
-            102632,
-            102633,
-            102634
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99924/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            102629,
-            102630,
-            102631,
-            102632,
-            102633,
-            102634
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102631/99925/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            102629,
-            102630,
-            102631,
-            102632,
-            102633,
-            102634
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99922/late-run-heavyweight-pocket-tee.jpg?camera_label=front",
-          "variant_ids": [
-            102569,
-            102570,
-            102571,
-            102572,
-            102573,
-            102574
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99923/late-run-heavyweight-pocket-tee.jpg?camera_label=back",
-          "variant_ids": [
-            102569,
-            102570,
-            102571,
-            102572,
-            102573,
-            102574
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99924/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            102569,
-            102570,
-            102571,
-            102572,
-            102573,
-            102574
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102571/99925/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            102569,
-            102570,
-            102571,
-            102572,
-            102573,
-            102574
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99922/late-run-heavyweight-pocket-tee.jpg?camera_label=front",
-          "variant_ids": [
-            102587,
-            102588,
-            102589,
-            102590,
-            102591,
-            102592
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99923/late-run-heavyweight-pocket-tee.jpg?camera_label=back",
-          "variant_ids": [
-            102587,
-            102588,
-            102589,
-            102590,
-            102591,
-            102592
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99924/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            102587,
-            102588,
-            102589,
-            102590,
-            102591,
-            102592
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1ca4bd57eb7301b248/102589/99925/late-run-heavyweight-pocket-tee.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            102587,
-            102588,
-            102589,
-            102590,
-            102591,
-            102592
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 102569,
-          "price": 2999,
-          "title": "Charcoal / S",
-          "sku": "16692357367633624738"
-        },
-        {
-          "id": 102570,
-          "price": 2999,
-          "title": "Charcoal / M",
-          "sku": "46526222745171805263"
-        },
-        {
-          "id": 102571,
-          "price": 2999,
-          "title": "Charcoal / L",
-          "sku": "27142680756670196243"
-        },
-        {
-          "id": 102572,
-          "price": 2999,
-          "title": "Charcoal / XL",
-          "sku": "31736027689967604357"
-        },
-        {
-          "id": 102573,
-          "price": 3399,
-          "title": "Charcoal / 2XL",
-          "sku": "22284021081796040501"
-        },
-        {
-          "id": 102574,
-          "price": 3399,
-          "title": "Charcoal / 3XL",
-          "sku": "48601356345379879359"
-        },
-        {
-          "id": 102587,
-          "price": 2999,
-          "title": "Navy / S",
-          "sku": "17561782006467022132"
-        },
-        {
-          "id": 102588,
-          "price": 2999,
-          "title": "Navy / M",
-          "sku": "17641034695624067344"
-        },
-        {
-          "id": 102589,
-          "price": 2999,
-          "title": "Navy / L",
-          "sku": "20422782939703213572"
-        },
-        {
-          "id": 102590,
-          "price": 2999,
-          "title": "Navy / XL",
-          "sku": "32687843889581087366"
-        },
-        {
-          "id": 102591,
-          "price": 3399,
-          "title": "Navy / 2XL",
-          "sku": "14042344480656567500"
-        },
-        {
-          "id": 102592,
-          "price": 3399,
-          "title": "Navy / 3XL",
-          "sku": "25851287645167693721"
-        },
-        {
-          "id": 102629,
-          "price": 2999,
-          "title": "Black / S",
-          "sku": "32116712533301735031"
-        },
-        {
-          "id": 102630,
-          "price": 2999,
-          "title": "Black / M",
-          "sku": "15863571547678920676"
-        },
-        {
-          "id": 102631,
-          "price": 2999,
-          "title": "Black / L",
-          "sku": "61156355004105348989"
-        },
-        {
-          "id": 102632,
-          "price": 2999,
-          "title": "Black / XL",
-          "sku": "26920849228686291435"
-        },
-        {
-          "id": 102633,
-          "price": 3399,
-          "title": "Black / 2XL",
-          "sku": "19834697740240423568"
-        },
-        {
-          "id": 102634,
-          "price": 3399,
-          "title": "Black / 3XL",
-          "sku": "27560995515147344505"
-        }
-      ]
-    },
-    {
-      "id": "6b1c5b18a4bd57eb7301b23a",
-      "title": "LOW GEAR HIGH COUNTRY | Cuffed Knit Beanie",
-      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
-      "tags": [
-        "public",
-        "beanies",
-        "merch:lh2-2026-12-11-48867660701-beanies-2",
-        "lh-key:a113ce3b89967656d92b53f9",
-        "lh-pixels:3686073ef5a702d2d11f23cc",
-        "lh-style:native/compact-stripes/condensed/heritage",
-        "lh-slogan:a113ce3b89967656d92b53f9",
-        "approved"
-      ],
-      "category": "beanies",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
-          "variant_ids": [
-            116425
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
-          "variant_ids": [
-            116425
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            116425
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            116425
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
-          "variant_ids": [
-            116417
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
-          "variant_ids": [
-            116417
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            116417
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            116417
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 116417,
-          "price": 2799,
-          "title": "Black / One size",
-          "sku": "78494614869014350423"
-        },
-        {
-          "id": 116425,
-          "price": 2799,
-          "title": "Navy / One size",
-          "sku": "50036653175446567442"
         }
       ]
     },
@@ -13992,60 +14709,6 @@
           "price": 3299,
           "title": "One size / Black",
           "sku": "75594618860605476697"
-        }
-      ]
-    },
-    {
-      "id": "6b1be9e55d8acc10c50481bd",
-      "title": "CLOCK IN PULL OUT | Richardson 112 Trucker Cap",
-      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
-      "tags": [
-        "public",
-        "hats",
-        "merch:lh2-2026-12-11-48780926846-hats-1",
-        "lh-key:e6f36afeca126b13a6772180",
-        "lh-pixels:39812700d0e6c896612ea768",
-        "lh-style:native/cap-crest/industrial/heritage",
-        "lh-slogan:e6f36afeca126b13a6772180",
-        "approved"
-      ],
-      "category": "hats",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/110130/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=front",
-          "variant_ids": [
-            118722
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/109459/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=back",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/110115/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e55d8acc10c50481bd/118722/110118/clock-in-pull-out-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 118722,
-          "price": 3299,
-          "title": "One size / Black",
-          "sku": "32536281434491193200"
         }
       ]
     },
