@@ -1,6 +1,541 @@
 {
   "public": [
     {
+      "id": "6b324e09fc9d0b307c04dad0",
+      "title": "1000345938 | Coffee Mug",
+      "description": "Coffee Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "mugs",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-035115-06",
+        "theme:casual",
+        "style:finished",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62327/3387/1000345938-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62327
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62327/3389/1000345938-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62327/3391/1000345938-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62327/6562/1000345938-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62328/3388/1000345938-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62328
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62328/3390/1000345938-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62328/3392/1000345938-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324e09fc9d0b307c04dad0/62328/6563/1000345938-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 62327,
+          "price": 1999,
+          "title": "11oz",
+          "sku": "76575503757277241721"
+        },
+        {
+          "id": 62328,
+          "price": 1999,
+          "title": "15oz",
+          "sku": "18954372488544418254"
+        }
+      ]
+    },
+    {
+      "id": "6b324df31cd111b12f00043e",
+      "title": "1000345938 | Gildan 5000 Work Tee",
+      "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-035115-01",
+        "theme:casual",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/12124/102005/1000345938-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/12124/102006/1000345938-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/12124/102001/1000345938-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/12124/127735/1000345938-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11902/102005/1000345938-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11902/102006/1000345938-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11902/102001/1000345938-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11902/127735/1000345938-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11872/102005/1000345938-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11872/102006/1000345938-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11872/102001/1000345938-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11872/127735/1000345938-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11986/102005/1000345938-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11986/102006/1000345938-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11986/102001/1000345938-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11986/127735/1000345938-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324df31cd111b12f00043e/11986/101998/1000345938-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "26728336194583124736"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "28557677400407015897"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "28349310323925332068"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "72820862357003984170"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "24495837196537859966"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "20112058559674918474"
+        },
+        {
+          "id": 11902,
+          "price": 2499,
+          "title": "Dark Heather / L",
+          "sku": "23518029484543462959"
+        },
+        {
+          "id": 11903,
+          "price": 2499,
+          "title": "Dark Heather / M",
+          "sku": "98866179205028993664"
+        },
+        {
+          "id": 11904,
+          "price": 2499,
+          "title": "Dark Heather / S",
+          "sku": "12536934729195704575"
+        },
+        {
+          "id": 11905,
+          "price": 2499,
+          "title": "Dark Heather / XL",
+          "sku": "97457964478096744625"
+        },
+        {
+          "id": 11906,
+          "price": 2899,
+          "title": "Dark Heather / 2XL",
+          "sku": "33536379318228884746"
+        },
+        {
+          "id": 11907,
+          "price": 2899,
+          "title": "Dark Heather / 3XL",
+          "sku": "53332199018157250946"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "29821974492056582613"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "26541394978567515703"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "21139238618155555706"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "28909834437963455969"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "91816593206359127360"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "27340880791641745387"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "31211415276500137103"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "56830134450468314328"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "66984320878031081213"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "32651829933890741285"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "32134934959901983180"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "33057634908863218459"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "33595244586767383176"
+        },
+        {
+          "id": 23965,
+          "price": 2899,
+          "title": "Dark Heather / 4XL",
+          "sku": "17601694842371503280"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "32903141405468629725"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "12514715441813620629"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "61765824074494939375"
+        },
+        {
+          "id": 24099,
+          "price": 2899,
+          "title": "Dark Heather / 5XL",
+          "sku": "13092759771103496295"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "93354044329264245894"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "14933874150735149667"
+        }
+      ]
+    },
+    {
       "id": "6b3199f2f5ba1cf11d0865c4",
       "title": "Kenworth Clyde 01 | Coffee Mug",
       "description": "Coffee Mug \u2014 Linehaul Outfitters.",
