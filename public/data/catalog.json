@@ -1,6 +1,633 @@
 {
   "public": [
     {
+      "id": "6b324eaeef3d15e7aa030f9b",
+      "title": "1000345938 | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-Cut Vinyl Sticker \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-035115-04",
+        "theme:casual",
+        "style:finished",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45750/16655/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45750/2176/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45750/20546/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45752/16655/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45752/2177/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45752/20547/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45754/16655/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45754/2178/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45754/20548/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45748/16655/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45748/2175/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324eaeef3d15e7aa030f9b/45748/20545/1000345938-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "13650001497878190782"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "33110966109817560733"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "31579438294507953857"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "13780168560228674869"
+        }
+      ]
+    },
+    {
+      "id": "6b324ead1cd111b12f0004bb",
+      "title": "1000345938 | Insulated Travel Tumbler",
+      "description": "Insulated Travel Tumbler \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "tumblers",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-035115-05",
+        "theme:casual",
+        "style:finished",
+        "approved"
+      ],
+      "category": "tumblers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ead1cd111b12f0004bb/44519/849/1000345938-insulated-travel-tumbler.jpg?camera_label=front",
+          "variant_ids": [
+            44519
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ead1cd111b12f0004bb/44519/111755/1000345938-insulated-travel-tumbler.jpg?camera_label=back",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ead1cd111b12f0004bb/44519/867/1000345938-insulated-travel-tumbler.jpg?camera_label=left",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ead1cd111b12f0004bb/44519/868/1000345938-insulated-travel-tumbler.jpg?camera_label=right",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 44519,
+          "price": 3499,
+          "title": "20oz",
+          "sku": "49975093645711183982"
+        }
+      ]
+    },
+    {
+      "id": "6b324ea5f91e359fee0f4b6a",
+      "title": "1000345938 | Gildan 18500 Pullover Hoodie",
+      "description": "Gildan 18500 Pullover Hoodie \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-035115-03",
+        "theme:casual",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32920/98424/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32920/98425/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32920/98426/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32920/98432/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32880/98424/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32880/98425/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32880/98426/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32880/98432/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/42213/98424/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/42213/98425/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/42213/98426/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/42213/98432/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32896/98424/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32896/98425/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32896/98426/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32896/98432/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b324ea5f91e359fee0f4b6a/32896/110151/1000345938-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32878,
+          "price": 4499,
+          "title": "Dark Heather / S",
+          "sku": "13856892542205982026"
+        },
+        {
+          "id": 32879,
+          "price": 4499,
+          "title": "Dark Heather / M",
+          "sku": "17638652051764499722"
+        },
+        {
+          "id": 32880,
+          "price": 4499,
+          "title": "Dark Heather / L",
+          "sku": "26895291723474999922"
+        },
+        {
+          "id": 32881,
+          "price": 4499,
+          "title": "Dark Heather / XL",
+          "sku": "10170203972666154251"
+        },
+        {
+          "id": 32882,
+          "price": 4899,
+          "title": "Dark Heather / 2XL",
+          "sku": "22160708922308263158"
+        },
+        {
+          "id": 32883,
+          "price": 4899,
+          "title": "Dark Heather / 3XL",
+          "sku": "15237911984808389481"
+        },
+        {
+          "id": 32884,
+          "price": 4899,
+          "title": "Dark Heather / 4XL",
+          "sku": "15838200042171763411"
+        },
+        {
+          "id": 32885,
+          "price": 4899,
+          "title": "Dark Heather / 5XL",
+          "sku": "17155110025961267168"
+        },
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "18930070007813089387"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "19619157630857637435"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "51515775589321539696"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "23501079704063203471"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "18304667191203997135"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "20899932309647374709"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "21233499298409052986"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "22318457278315539951"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "14387685828249245946"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "88568838085246667508"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "13617553390299411814"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "82620298747498929371"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "32980498856086223013"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "22573576642675486370"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "81748537952595808914"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "13758297607913720003"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "26720650971813119646"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "19977658621069847570"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "15870796110805773375"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "16284859474651525749"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "16458689470699798659"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "26677523222055786523"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "30904882689918116586"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "20468873513796858871"
+        }
+      ]
+    },
+    {
       "id": "6b324e09fc9d0b307c04dad0",
       "title": "1000345938 | Coffee Mug",
       "description": "Coffee Mug \u2014 Linehaul Outfitters.",
