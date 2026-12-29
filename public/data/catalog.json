@@ -1,6 +1,771 @@
 {
   "public": [
     {
+      "id": "6b33ae8fe59d8843d50474b9",
+      "title": "Midnight Trucker | Gildan 18500 Pullover Hoodie",
+      "description": "Gildan 18500 Pullover Hoodie \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-045516-02",
+        "theme:casual",
+        "style:hybrid",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32920/98424/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32920/98425/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32920/98426/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32920/98432/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32880/98424/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32880/98425/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32880/98426/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32880/98432/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/42213/98424/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/42213/98425/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/42213/98426/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/42213/98432/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32896/98424/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32896/98425/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32896/98426/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32896/98432/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8fe59d8843d50474b9/32896/110151/midnight-trucker-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32878,
+          "price": 4499,
+          "title": "Dark Heather / S",
+          "sku": "23580879879493290467"
+        },
+        {
+          "id": 32879,
+          "price": 4499,
+          "title": "Dark Heather / M",
+          "sku": "91911593690313181662"
+        },
+        {
+          "id": 32880,
+          "price": 4499,
+          "title": "Dark Heather / L",
+          "sku": "23585536121443173985"
+        },
+        {
+          "id": 32881,
+          "price": 4499,
+          "title": "Dark Heather / XL",
+          "sku": "13501113290049454087"
+        },
+        {
+          "id": 32882,
+          "price": 4899,
+          "title": "Dark Heather / 2XL",
+          "sku": "19998755744906604683"
+        },
+        {
+          "id": 32883,
+          "price": 4899,
+          "title": "Dark Heather / 3XL",
+          "sku": "17301869854318971082"
+        },
+        {
+          "id": 32884,
+          "price": 4899,
+          "title": "Dark Heather / 4XL",
+          "sku": "31215001976689059909"
+        },
+        {
+          "id": 32885,
+          "price": 4899,
+          "title": "Dark Heather / 5XL",
+          "sku": "19425615862734852354"
+        },
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "19312116411931684839"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "31780138778740663198"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "11067899137143789548"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "32583799828297336943"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "12202681126806087399"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "13026028593806689582"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "20150711086375929156"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "30853375287140627937"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "13287962059084285594"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "11032926872614778545"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "13776057093309252645"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "10064574080486476146"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "33320930805567081221"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "90657899166616694532"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "17191425856116287633"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "26996243275998060252"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "17210747836476622594"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "16098819572588741466"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "53030377975246627805"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "54439132244296294365"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "32355510834111083710"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "28362505848701729306"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "23311647474455241427"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "33069275955262236888"
+        }
+      ]
+    },
+    {
+      "id": "6b33ae8d0d60c8f529017689",
+      "title": "Midnight Trucker | Richardson 112 Trucker Cap",
+      "description": "Richardson 112 Trucker Cap \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hats",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-045516-03",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "hats",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8d0d60c8f529017689/118722/110130/midnight-trucker-richardson-112-trucker-cap.jpg?camera_label=front",
+          "variant_ids": [
+            118722
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8d0d60c8f529017689/118722/109459/midnight-trucker-richardson-112-trucker-cap.jpg?camera_label=back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8d0d60c8f529017689/118722/110115/midnight-trucker-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8d0d60c8f529017689/118722/110118/midnight-trucker-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            118722
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 118722,
+          "price": 3299,
+          "title": "One size / Black",
+          "sku": "98526575616743740503"
+        }
+      ]
+    },
+    {
+      "id": "6b33ae8c0d60c8f529017687",
+      "title": "Midnight Trucker | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-Cut Vinyl Sticker \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-045516-04",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45750/16655/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45750/2176/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45750/20546/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45752/16655/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45752/2177/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45752/20547/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45754/16655/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45754/2178/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45754/20548/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45748/16655/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45748/2175/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8c0d60c8f529017687/45748/20545/midnight-trucker-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "12825236567239462411"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "31314177598656920076"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "23963265337133144556"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "20040598895309000498"
+        }
+      ]
+    },
+    {
+      "id": "6b33ae8946214ec9480caaff",
+      "title": "Midnight Trucker | Stainless Steel Travel Mug",
+      "description": "Stainless Steel Travel Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stainless-steel-travel-mug",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-045516-07",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8946214ec9480caaff/33765/72641/midnight-trucker-stainless-steel-travel-mug.jpg?camera_label=front",
+          "variant_ids": [
+            33765
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8946214ec9480caaff/33765/72771/midnight-trucker-stainless-steel-travel-mug.jpg?camera_label=back",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8946214ec9480caaff/33765/72772/midnight-trucker-stainless-steel-travel-mug.jpg?camera_label=left",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae8946214ec9480caaff/33765/72773/midnight-trucker-stainless-steel-travel-mug.jpg?camera_label=right",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 33765,
+          "price": 2999,
+          "title": "15oz",
+          "sku": "23970165840805352210"
+        }
+      ]
+    },
+    {
+      "id": "6b33ae83e59d8843d50474a3",
+      "title": "Midnight Trucker | Coffee Mug",
+      "description": "Coffee Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "mugs",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-045516-06",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62327/3387/midnight-trucker-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62327
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62327/3389/midnight-trucker-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62327/3391/midnight-trucker-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62327/6562/midnight-trucker-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62328/3388/midnight-trucker-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62328
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62328/3390/midnight-trucker-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62328/3392/midnight-trucker-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae83e59d8843d50474a3/62328/6563/midnight-trucker-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 62327,
+          "price": 1999,
+          "title": "11oz",
+          "sku": "25084959632810940423"
+        },
+        {
+          "id": 62328,
+          "price": 1999,
+          "title": "15oz",
+          "sku": "10871514275226724255"
+        }
+      ]
+    },
+    {
       "id": "6b32f590895f73acf705716c",
       "title": "New Year Same Road 2027 | Coffee Mug",
       "description": "Coffee Mug \u2014 Linehaul Outfitters.",
