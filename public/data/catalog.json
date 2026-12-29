@@ -1814,6 +1814,455 @@
       ]
     },
     {
+      "id": "6b33006b742fb9ead3029c9e",
+      "title": "Keep Truckin' | Gildan 18500 Pullover Hoodie",
+      "description": "Gildan 18500 Pullover Hoodie \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-163137-04",
+        "theme:casual",
+        "style:hybrid",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32920/98424/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32920/98425/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32920/98426/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32920/98432/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32880/98424/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32880/98425/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32880/98426/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32880/98432/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/42213/98424/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/42213/98425/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/42213/98426/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/42213/98432/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32896/98424/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32896/98425/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32896/98426/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32896/98432/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33006b742fb9ead3029c9e/32896/110151/keep-truckin-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32878,
+          "price": 4499,
+          "title": "Dark Heather / S",
+          "sku": "27647295669562139619"
+        },
+        {
+          "id": 32879,
+          "price": 4499,
+          "title": "Dark Heather / M",
+          "sku": "16772510951338961446"
+        },
+        {
+          "id": 32880,
+          "price": 4499,
+          "title": "Dark Heather / L",
+          "sku": "12960503082499729244"
+        },
+        {
+          "id": 32881,
+          "price": 4499,
+          "title": "Dark Heather / XL",
+          "sku": "57703245578875779586"
+        },
+        {
+          "id": 32882,
+          "price": 4899,
+          "title": "Dark Heather / 2XL",
+          "sku": "31504903796944586684"
+        },
+        {
+          "id": 32883,
+          "price": 4899,
+          "title": "Dark Heather / 3XL",
+          "sku": "10275727176340648142"
+        },
+        {
+          "id": 32884,
+          "price": 4899,
+          "title": "Dark Heather / 4XL",
+          "sku": "24277268383511779529"
+        },
+        {
+          "id": 32885,
+          "price": 4899,
+          "title": "Dark Heather / 5XL",
+          "sku": "73019932950581336893"
+        },
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "29563814592448787916"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "68501778073689787386"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "30953386205520912346"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "20954662221550258828"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "14068675559136001032"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "13204978968640928966"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "13704884412834797043"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "14472795662777536821"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "23862281947362573570"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "34517634617521772402"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "21097788332520866051"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "33281277529753518036"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "15105754897083311979"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "24931977311022318868"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "31098404356675671929"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "42359299142129092966"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "42408338699807795140"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "11209200013126555586"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "23921370126880761968"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "61557318217217112947"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "16606675081857825929"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "13537947975487929747"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "16475343123333154657"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "24838644416811198072"
+        }
+      ]
+    },
+    {
       "id": "6b32f590895f73acf705716c",
       "title": "New Year Same Road 2027 | Coffee Mug",
       "description": "Coffee Mug \u2014 Linehaul Outfitters.",
@@ -17742,6 +18191,94 @@
           "price": 3399,
           "title": "Black / 3XL",
           "sku": "27560995515147344505"
+        }
+      ]
+    },
+    {
+      "id": "6b1c5b18a4bd57eb7301b23a",
+      "title": "LOW GEAR HIGH COUNTRY | Cuffed Knit Beanie",
+      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
+      "tags": [
+        "public",
+        "beanies",
+        "merch:lh2-2026-12-11-48867660701-beanies-2",
+        "lh-key:a113ce3b89967656d92b53f9",
+        "lh-pixels:3686073ef5a702d2d11f23cc",
+        "lh-style:native/compact-stripes/condensed/heritage",
+        "lh-slogan:a113ce3b89967656d92b53f9",
+        "approved"
+      ],
+      "category": "beanies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116425
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116425
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
+          "variant_ids": [
+            116417
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
+          "variant_ids": [
+            116417
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 116417,
+          "price": 2799,
+          "title": "Black / One size",
+          "sku": "78494614869014350423"
+        },
+        {
+          "id": 116425,
+          "price": 2799,
+          "title": "Navy / One size",
+          "sku": "50036653175446567442"
         }
       ]
     },
