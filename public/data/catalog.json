@@ -1,6 +1,645 @@
 {
   "public": [
     {
+      "id": "6b32f590895f73acf705716c",
+      "title": "New Year Same Road 2027 | Coffee Mug",
+      "description": "Coffee Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "mugs",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-153943-07",
+        "theme:holiday",
+        "style:finished",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62327/3387/new-year-same-road-2027-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62327
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62327/3389/new-year-same-road-2027-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62327/3391/new-year-same-road-2027-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62327/6562/new-year-same-road-2027-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62328/3388/new-year-same-road-2027-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62328
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62328/3390/new-year-same-road-2027-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62328/3392/new-year-same-road-2027-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590895f73acf705716c/62328/6563/new-year-same-road-2027-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 62327,
+          "price": 1999,
+          "title": "11oz",
+          "sku": "31123852637201291949"
+        },
+        {
+          "id": 62328,
+          "price": 1999,
+          "title": "15oz",
+          "sku": "58693488990139894887"
+        }
+      ]
+    },
+    {
+      "id": "6b32f590382225d45209f1c0",
+      "title": "New Year Same Road 2027 | Stainless Steel Travel Mug",
+      "description": "Stainless Steel Travel Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stainless-steel-travel-mug",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-153943-08",
+        "theme:holiday",
+        "style:finished",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590382225d45209f1c0/33765/72641/new-year-same-road-2027-stainless-steel-travel-mug.jpg?camera_label=front",
+          "variant_ids": [
+            33765
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590382225d45209f1c0/33765/72771/new-year-same-road-2027-stainless-steel-travel-mug.jpg?camera_label=back",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590382225d45209f1c0/33765/72772/new-year-same-road-2027-stainless-steel-travel-mug.jpg?camera_label=left",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f590382225d45209f1c0/33765/72773/new-year-same-road-2027-stainless-steel-travel-mug.jpg?camera_label=right",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 33765,
+          "price": 2999,
+          "title": "15oz",
+          "sku": "72726903938127044333"
+        }
+      ]
+    },
+    {
+      "id": "6b32f58f3581d625200fdfb7",
+      "title": "New Year Same Road 2027 | Insulated Travel Tumbler",
+      "description": "Insulated Travel Tumbler \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "tumblers",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-153943-06",
+        "theme:holiday",
+        "style:finished",
+        "approved"
+      ],
+      "category": "tumblers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58f3581d625200fdfb7/44519/849/new-year-same-road-2027-insulated-travel-tumbler.jpg?camera_label=front",
+          "variant_ids": [
+            44519
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58f3581d625200fdfb7/44519/111755/new-year-same-road-2027-insulated-travel-tumbler.jpg?camera_label=back",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58f3581d625200fdfb7/44519/867/new-year-same-road-2027-insulated-travel-tumbler.jpg?camera_label=left",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58f3581d625200fdfb7/44519/868/new-year-same-road-2027-insulated-travel-tumbler.jpg?camera_label=right",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 44519,
+          "price": 3499,
+          "title": "20oz",
+          "sku": "20143277591348256523"
+        }
+      ]
+    },
+    {
+      "id": "6b32f58eb8cc15ed42093f82",
+      "title": "New Year Same Road 2027 | Gildan 18500 Pullover Hoodie",
+      "description": "Gildan 18500 Pullover Hoodie \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-153943-04",
+        "theme:holiday",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32920/98424/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32920/98425/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32920/98426/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32920/98432/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32880/98424/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32880/98425/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32880/98426/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32880/98432/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/42213/98424/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/42213/98425/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/42213/98426/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/42213/98432/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32896/98424/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32896/98425/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32896/98426/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32896/98432/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b32f58eb8cc15ed42093f82/32896/110151/new-year-same-road-2027-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32878,
+          "price": 4499,
+          "title": "Dark Heather / S",
+          "sku": "17185085782364300078"
+        },
+        {
+          "id": 32879,
+          "price": 4499,
+          "title": "Dark Heather / M",
+          "sku": "25503014650779742865"
+        },
+        {
+          "id": 32880,
+          "price": 4499,
+          "title": "Dark Heather / L",
+          "sku": "16670773762513224702"
+        },
+        {
+          "id": 32881,
+          "price": 4499,
+          "title": "Dark Heather / XL",
+          "sku": "16718190736270430819"
+        },
+        {
+          "id": 32882,
+          "price": 4899,
+          "title": "Dark Heather / 2XL",
+          "sku": "29733233075521872457"
+        },
+        {
+          "id": 32883,
+          "price": 4899,
+          "title": "Dark Heather / 3XL",
+          "sku": "14909092849394282476"
+        },
+        {
+          "id": 32884,
+          "price": 4899,
+          "title": "Dark Heather / 4XL",
+          "sku": "19566118226112174493"
+        },
+        {
+          "id": 32885,
+          "price": 4899,
+          "title": "Dark Heather / 5XL",
+          "sku": "52355434907514827926"
+        },
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "20968948740038429330"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "30635771158040634726"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "24840244994124073489"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "68390079163397625858"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "26790201447760245356"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "20542589422450475037"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "36095883900668904276"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "34635408398747551451"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "93298419169009341294"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "20643598580389393047"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "18462118816882719104"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "12477186545781974334"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "13686351868226209803"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "91918257252322983420"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "19120558010870336797"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "23442287126118464192"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "23381154770265579054"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "14169282770695091825"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "26156265537647645841"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "28286039913379044710"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "13053367298017324566"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "33480861750455029832"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "24704377521123616404"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "34021993327917511210"
+        }
+      ]
+    },
+    {
       "id": "6b32c9d3f0b8becb610d88b5",
       "title": "1000345959 | Coffee Mug",
       "description": "Coffee Mug \u2014 Linehaul Outfitters.",
@@ -33099,6 +33738,102 @@
           "price": 3899,
           "title": "4XL / Light Green",
           "sku": "32432409356532897788"
+        }
+      ]
+    },
+    {
+      "id": "69864624945463119307fe61",
+      "title": "Factor Hunter T\u2011Shirt \u2014 Forged for Efficiency Graphic Tee",
+      "description": "Lightweight, breathable, and built for movement \u2014 this crewneck tee carries the understated confidence of someone who measures efficiency by results. A clean crosshair-and-gear emblem sits over the chest with the tagline \u201cForged for Efficiency,\u201d giving the shirt a crisp, technical look without shouting. The soft Airlume combed ring-spun cotton feels lived-in from the first wear, while side seams and shoulder tape keep the silhouette sharp through frequent use. Wear it layered under a zip hoodie for weekend workshops, or solo during long coding sessions to remind yourself that every detail matters.  Product features - 100% Airlume combed ring-spun cotton (lightweight 4.2 oz) for breathable comfort - Side seams and shoulder tape maintain shape and structural support - Ribbed knit crew collar with seam for lasting elasticity - Tear-away label to reduce skin irritation; REACH certified - Print options include crisp DTF or vibrant DTG for detailed, durable graphics  Care instructions - Machine wash: cold (max 30C or 90F) - Non-chlorine: bleach as needed - Tumble dry: low heat - Iron, steam or dry: medium heat - Do not dryclean",
+      "tags": [
+        "Men's Clothing",
+        "T-shirts",
+        "Women's Clothing",
+        "DTG",
+        "Unisex",
+        "Regular fit",
+        "Crew neck",
+        "Cotton",
+        "Neck Labels",
+        "TikTok",
+        "Personalization Picks",
+        "Embroidery",
+        "Simple designs on large embroidery",
+        "cargo",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://d123s6f1z9g2wk.cloudfront.net/files/2026/02/20260206202105-1f103995-d012-6632-984f-46f7ab8af041.jpg",
+          "variant_ids": [
+            18541,
+            18542,
+            18540,
+            18543,
+            18539,
+            18544,
+            18545,
+            18546,
+            101776
+          ],
+          "default": true
+        }
+      ],
+      "variants": [
+        {
+          "id": 18541,
+          "price": 1999,
+          "title": "White / M",
+          "sku": "27957588273421123954"
+        },
+        {
+          "id": 18542,
+          "price": 1999,
+          "title": "White / L",
+          "sku": "11540531329129716943"
+        },
+        {
+          "id": 18540,
+          "price": 1999,
+          "title": "White / S",
+          "sku": "27967744351324920344"
+        },
+        {
+          "id": 18543,
+          "price": 1999,
+          "title": "White / XL",
+          "sku": "24195667419240906513"
+        },
+        {
+          "id": 18539,
+          "price": 1999,
+          "title": "White / XS",
+          "sku": "12492716278319891382"
+        },
+        {
+          "id": 18544,
+          "price": 2499,
+          "title": "White / 2XL",
+          "sku": "72290566239546471475"
+        },
+        {
+          "id": 18545,
+          "price": 2499,
+          "title": "White / 3XL",
+          "sku": "68998482487192579783"
+        },
+        {
+          "id": 18546,
+          "price": 2499,
+          "title": "White / 4XL",
+          "sku": "30344545849447517771"
+        },
+        {
+          "id": 101776,
+          "price": 2599,
+          "title": "White / 5XL",
+          "sku": "51550326152910460687"
         }
       ]
     }
