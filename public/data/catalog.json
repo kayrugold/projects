@@ -265,6 +265,1187 @@
       ]
     },
     {
+      "id": "6b341ed649f7ee3a8e03f2c9",
+      "title": "1000345974 | Gildan 18500 Pullover Hoodie",
+      "description": "Gildan 18500 Pullover Hoodie \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "hoodies",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-125456-03",
+        "theme:holiday",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "hoodies",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32920/98424/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32920/98425/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32920/98426/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32920/98432/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32918,
+            32919,
+            32920,
+            32921,
+            32922,
+            32923,
+            32924,
+            32925
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32880/98424/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32880/98425/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32880/98426/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32880/98432/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32878,
+            32879,
+            32880,
+            32881,
+            32882,
+            32883,
+            32884,
+            32885
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/42213/98424/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/42213/98425/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/42213/98426/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/42213/98432/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            42211,
+            42212,
+            42213,
+            42214,
+            42215,
+            42216,
+            42217,
+            42218
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32896/98424/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=front",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32896/98425/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32896/98426/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=back-2",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32896/98432/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=folded",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed649f7ee3a8e03f2c9/32896/110151/1000345974-gildan-18500-pullover-hoodie.jpg?camera_label=size-chart",
+          "variant_ids": [
+            32894,
+            32895,
+            32896,
+            32897,
+            32898,
+            32899,
+            32900,
+            32901
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 32878,
+          "price": 4499,
+          "title": "Dark Heather / S",
+          "sku": "18789401441537137397"
+        },
+        {
+          "id": 32879,
+          "price": 4499,
+          "title": "Dark Heather / M",
+          "sku": "24767269879802607985"
+        },
+        {
+          "id": 32880,
+          "price": 4499,
+          "title": "Dark Heather / L",
+          "sku": "72698916197064808049"
+        },
+        {
+          "id": 32881,
+          "price": 4499,
+          "title": "Dark Heather / XL",
+          "sku": "61800744986294179566"
+        },
+        {
+          "id": 32882,
+          "price": 4899,
+          "title": "Dark Heather / 2XL",
+          "sku": "17738637503329564044"
+        },
+        {
+          "id": 32883,
+          "price": 4899,
+          "title": "Dark Heather / 3XL",
+          "sku": "17886462152187821302"
+        },
+        {
+          "id": 32884,
+          "price": 4899,
+          "title": "Dark Heather / 4XL",
+          "sku": "20181239980078795982"
+        },
+        {
+          "id": 32885,
+          "price": 4899,
+          "title": "Dark Heather / 5XL",
+          "sku": "15547559764271527565"
+        },
+        {
+          "id": 32894,
+          "price": 4499,
+          "title": "Navy / S",
+          "sku": "72836526394994485835"
+        },
+        {
+          "id": 32895,
+          "price": 4499,
+          "title": "Navy / M",
+          "sku": "26785967915093067152"
+        },
+        {
+          "id": 32896,
+          "price": 4499,
+          "title": "Navy / L",
+          "sku": "33612688908197570304"
+        },
+        {
+          "id": 32897,
+          "price": 4499,
+          "title": "Navy / XL",
+          "sku": "29137816607472671605"
+        },
+        {
+          "id": 32898,
+          "price": 4899,
+          "title": "Navy / 2XL",
+          "sku": "13644993940982832723"
+        },
+        {
+          "id": 32899,
+          "price": 4899,
+          "title": "Navy / 3XL",
+          "sku": "16705241546804735179"
+        },
+        {
+          "id": 32900,
+          "price": 4899,
+          "title": "Navy / 4XL",
+          "sku": "15027182534901195121"
+        },
+        {
+          "id": 32901,
+          "price": 4899,
+          "title": "Navy / 5XL",
+          "sku": "31797887397276443142"
+        },
+        {
+          "id": 32918,
+          "price": 4499,
+          "title": "Black / S",
+          "sku": "27126577434620260459"
+        },
+        {
+          "id": 32919,
+          "price": 4499,
+          "title": "Black / M",
+          "sku": "18592114029701625982"
+        },
+        {
+          "id": 32920,
+          "price": 4499,
+          "title": "Black / L",
+          "sku": "14531913182446883062"
+        },
+        {
+          "id": 32921,
+          "price": 4499,
+          "title": "Black / XL",
+          "sku": "19227070661067823175"
+        },
+        {
+          "id": 32922,
+          "price": 4899,
+          "title": "Black / 2XL",
+          "sku": "43386669082213981447"
+        },
+        {
+          "id": 32923,
+          "price": 4899,
+          "title": "Black / 3XL",
+          "sku": "22720921528666376562"
+        },
+        {
+          "id": 32924,
+          "price": 4899,
+          "title": "Black / 4XL",
+          "sku": "12173964300670277068"
+        },
+        {
+          "id": 32925,
+          "price": 4899,
+          "title": "Black / 5XL",
+          "sku": "16018892002103089456"
+        },
+        {
+          "id": 42211,
+          "price": 4499,
+          "title": "Charcoal / S",
+          "sku": "10082521874892681680"
+        },
+        {
+          "id": 42212,
+          "price": 4499,
+          "title": "Charcoal / M",
+          "sku": "11985643180407664729"
+        },
+        {
+          "id": 42213,
+          "price": 4499,
+          "title": "Charcoal / L",
+          "sku": "20345540249166020914"
+        },
+        {
+          "id": 42214,
+          "price": 4499,
+          "title": "Charcoal / XL",
+          "sku": "33052659998170496871"
+        },
+        {
+          "id": 42215,
+          "price": 4899,
+          "title": "Charcoal / 2XL",
+          "sku": "14424621857948739887"
+        },
+        {
+          "id": 42216,
+          "price": 4899,
+          "title": "Charcoal / 3XL",
+          "sku": "11384398620671778499"
+        },
+        {
+          "id": 42217,
+          "price": 4899,
+          "title": "Charcoal / 4XL",
+          "sku": "83217673411710225739"
+        },
+        {
+          "id": 42218,
+          "price": 4899,
+          "title": "Charcoal / 5XL",
+          "sku": "29030806735505413996"
+        }
+      ]
+    },
+    {
+      "id": "6b341ed53de7ec89070b1977",
+      "title": "1000345974 | Gildan 5000 Work Tee",
+      "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-125456-01",
+        "theme:holiday",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/12124/102005/1000345974-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/12124/102006/1000345974-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/12124/102001/1000345974-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/12124/127735/1000345974-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11902/102005/1000345974-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11902/102006/1000345974-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11902/102001/1000345974-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11902/127735/1000345974-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11872/102005/1000345974-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11872/102006/1000345974-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11872/102001/1000345974-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11872/127735/1000345974-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11986/102005/1000345974-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11986/102006/1000345974-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11986/102001/1000345974-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11986/127735/1000345974-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed53de7ec89070b1977/11986/101998/1000345974-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "17953626774856849308"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "96389370881042018019"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "16559448921267864993"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "10045420137067518510"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "23622176116677783354"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "21115653509960033067"
+        },
+        {
+          "id": 11902,
+          "price": 2499,
+          "title": "Dark Heather / L",
+          "sku": "26218776186099390598"
+        },
+        {
+          "id": 11903,
+          "price": 2499,
+          "title": "Dark Heather / M",
+          "sku": "70390014651782804389"
+        },
+        {
+          "id": 11904,
+          "price": 2499,
+          "title": "Dark Heather / S",
+          "sku": "25077141057365809951"
+        },
+        {
+          "id": 11905,
+          "price": 2499,
+          "title": "Dark Heather / XL",
+          "sku": "10560366217374007264"
+        },
+        {
+          "id": 11906,
+          "price": 2899,
+          "title": "Dark Heather / 2XL",
+          "sku": "51639147556571810213"
+        },
+        {
+          "id": 11907,
+          "price": 2899,
+          "title": "Dark Heather / 3XL",
+          "sku": "17138224228723602905"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "15803290653357900562"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "23152593219361391429"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "99953408248613887478"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "25453990603567082333"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "93431509361228941203"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "26690047309516113392"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "27814805658024986263"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "44284552889214387135"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "14289952411039087994"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "32773209200342250506"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "20039315236437062509"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "22795321921076510628"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "57971718913608075647"
+        },
+        {
+          "id": 23965,
+          "price": 2899,
+          "title": "Dark Heather / 4XL",
+          "sku": "25312278531317578815"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "23715710994528950105"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "29174418149941560316"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "10465625906182444114"
+        },
+        {
+          "id": 24099,
+          "price": 2899,
+          "title": "Dark Heather / 5XL",
+          "sku": "33468857434389101413"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "11569001874708772913"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "25903291942508549754"
+        }
+      ]
+    },
+    {
+      "id": "6b341ed41092c48ecf074dc1",
+      "title": "1000345974 | Long-Sleeve Work Tee",
+      "description": "Long-Sleeve Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-125456-02",
+        "theme:holiday",
+        "style:finished",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25459/98502/1000345974-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25459/98503/1000345974-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25459/100648/1000345974-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25459/128101/1000345974-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25443/98502/1000345974-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25443/98503/1000345974-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25443/100648/1000345974-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25443/128101/1000345974-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25450/98502/1000345974-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25450/98503/1000345974-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25450/100648/1000345974-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25450/128101/1000345974-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b341ed41092c48ecf074dc1/25450/110127/1000345974-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25381,
+          "price": 3099,
+          "title": "S / Dark Heather",
+          "sku": "33958281031192569453"
+        },
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "23616540990302525765"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "13712149965835312306"
+        },
+        {
+          "id": 25412,
+          "price": 3099,
+          "title": "M / Dark Heather",
+          "sku": "71339350031233166220"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "19941384577921526228"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "11988888268719406498"
+        },
+        {
+          "id": 25443,
+          "price": 3099,
+          "title": "L / Dark Heather",
+          "sku": "25480577164494591465"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "10888978269344908412"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "34835528170565100995"
+        },
+        {
+          "id": 25474,
+          "price": 3099,
+          "title": "XL / Dark Heather",
+          "sku": "14271449217331170637"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "15420709956277899393"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "32336462617185436548"
+        },
+        {
+          "id": 25505,
+          "price": 3499,
+          "title": "2XL / Dark Heather",
+          "sku": "21530265259074759046"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "33037802036611335283"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "25177663136713588168"
+        },
+        {
+          "id": 25536,
+          "price": 3499,
+          "title": "3XL / Dark Heather",
+          "sku": "10090505863991646857"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "30233491853938872941"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "24013529538198520859"
+        }
+      ]
+    },
+    {
       "id": "6b33b02ea151cf6a5809007f",
       "title": "Diesel Miles No Excuses | Stainless Steel Travel Mug",
       "description": "Stainless Steel Travel Mug \u2014 Linehaul Outfitters.",
@@ -18057,136 +19238,6 @@
       ]
     },
     {
-      "id": "6b1c5b1fd06c27601e061ee0",
-      "title": "CHRISTMAS PASS CHAIN CREW | Kiss-Cut Vinyl Sticker",
-      "description": "Kiss-cut vinyl for smooth, clean surfaces.",
-      "tags": [
-        "public",
-        "stickers",
-        "merch:lh2-2026-12-11-48867660701-stickers-1",
-        "lh-key:b1890920951accb7a6b4a99f",
-        "lh-pixels:60c43dac87dbdd9f92b66333",
-        "lh-style:native/highway-shield/condensed/christmas",
-        "lh-slogan:b1890920951accb7a6b4a99f",
-        "holiday",
-        "winter-run",
-        "approved"
-      ],
-      "category": "stickers",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45750/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45750
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45750/2176/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45750
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45750/20546/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45750
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45752/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45752
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45752/2177/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45752
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45752/20547/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45752
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45754/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45754
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45754/2178/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45754
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45754/20548/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45754
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45748/16655/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=front",
-          "variant_ids": [
-            45748
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45748/2175/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
-          "variant_ids": [
-            45748
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b1fd06c27601e061ee0/45748/20545/christmas-pass-chain-crew-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
-          "variant_ids": [
-            45748
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 45750,
-          "price": 499,
-          "title": "3\" \u00d7 3\" / White",
-          "sku": "13404127346025458833"
-        },
-        {
-          "id": 45752,
-          "price": 499,
-          "title": "4\" \u00d7 4\" / White",
-          "sku": "21903858461955814692"
-        },
-        {
-          "id": 45754,
-          "price": 499,
-          "title": "6\" \u00d7 6\" / White",
-          "sku": "17685955317931831422"
-        },
-        {
-          "id": 45748,
-          "price": 499,
-          "title": "2\" \u00d7 2\" / White",
-          "sku": "20757537151367415898"
-        }
-      ]
-    },
-    {
       "id": "6b1c5b1ca4bd57eb7301b248",
       "title": "LATE RUN | Heavyweight Pocket Tee",
       "description": "Heavyweight pocket tee with room for a pen or delivery slip.",
@@ -27278,62 +28329,6 @@
           "price": 2799,
           "title": "Navy / One size",
           "sku": "14813686898868889131"
-        }
-      ]
-    },
-    {
-      "id": "6b1be9e8a126cc042207b375",
-      "title": "CHRISTMAS MILES AND SMILES | Richardson 112 Trucker Cap",
-      "description": "Structured trucker cap with a mesh back and bold embroidered front emblem.",
-      "tags": [
-        "public",
-        "hats",
-        "merch:lh2-2026-12-11-48780926846-hats-3",
-        "lh-key:4a9034de3841735e8c96a3cb",
-        "lh-pixels:db3a73dc622e0116882af2e4",
-        "lh-style:native/cap-tractor/condensed/christmas",
-        "lh-slogan:4a9034de3841735e8c96a3cb",
-        "holiday",
-        "winter-run",
-        "approved"
-      ],
-      "category": "hats",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/110130/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=front",
-          "variant_ids": [
-            118722
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/109459/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=back",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/110115/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1be9e8a126cc042207b375/118722/110118/christmas-miles-and-smiles-richardson-112-trucker-cap.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            118722
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 118722,
-          "price": 3299,
-          "title": "One size / Black",
-          "sku": "31195522921676796765"
         }
       ]
     },
