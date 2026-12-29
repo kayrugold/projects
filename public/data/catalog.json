@@ -1,6 +1,479 @@
 {
   "public": [
     {
+      "id": "6b33b02ea151cf6a5809007f",
+      "title": "Diesel Miles No Excuses | Stainless Steel Travel Mug",
+      "description": "Stainless Steel Travel Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stainless-steel-travel-mug",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-050301-07",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02ea151cf6a5809007f/33765/72641/diesel-miles-no-excuses-stainless-steel-travel-mug.jpg?camera_label=front",
+          "variant_ids": [
+            33765
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02ea151cf6a5809007f/33765/72771/diesel-miles-no-excuses-stainless-steel-travel-mug.jpg?camera_label=back",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02ea151cf6a5809007f/33765/72772/diesel-miles-no-excuses-stainless-steel-travel-mug.jpg?camera_label=left",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02ea151cf6a5809007f/33765/72773/diesel-miles-no-excuses-stainless-steel-travel-mug.jpg?camera_label=right",
+          "variant_ids": [
+            33765
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 33765,
+          "price": 2999,
+          "title": "15oz",
+          "sku": "14951452750018954420"
+        }
+      ]
+    },
+    {
+      "id": "6b33b02acf528ced0d0f65dc",
+      "title": "Diesel Miles No Excuses | Coffee Mug",
+      "description": "Coffee Mug \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "mugs",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-050301-06",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62327/3387/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62327
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62327/3389/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62327/3391/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62327/6562/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62327
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62328/3388/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=front",
+          "variant_ids": [
+            62328
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62328/3390/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=right",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62328/3392/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=left",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b02acf528ced0d0f65dc/62328/6563/diesel-miles-no-excuses-coffee-mug.jpg?camera_label=context",
+          "variant_ids": [
+            62328
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 62327,
+          "price": 1999,
+          "title": "11oz",
+          "sku": "17696181300645440666"
+        },
+        {
+          "id": 62328,
+          "price": 1999,
+          "title": "15oz",
+          "sku": "21272707352940026322"
+        }
+      ]
+    },
+    {
+      "id": "6b33b0270d60c8f529017816",
+      "title": "Diesel Miles No Excuses | Insulated Travel Tumbler",
+      "description": "Insulated Travel Tumbler \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "tumblers",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-050301-05",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "tumblers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b0270d60c8f529017816/44519/849/diesel-miles-no-excuses-insulated-travel-tumbler.jpg?camera_label=front",
+          "variant_ids": [
+            44519
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b0270d60c8f529017816/44519/111755/diesel-miles-no-excuses-insulated-travel-tumbler.jpg?camera_label=back",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b0270d60c8f529017816/44519/867/diesel-miles-no-excuses-insulated-travel-tumbler.jpg?camera_label=left",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b0270d60c8f529017816/44519/868/diesel-miles-no-excuses-insulated-travel-tumbler.jpg?camera_label=right",
+          "variant_ids": [
+            44519
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 44519,
+          "price": 3499,
+          "title": "20oz",
+          "sku": "16887349124993216950"
+        }
+      ]
+    },
+    {
+      "id": "6b33b023e59d8843d504760b",
+      "title": "Diesel Miles No Excuses | Long-Sleeve Work Tee",
+      "description": "Long-Sleeve Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "long-sleeves",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-050301-02",
+        "theme:casual",
+        "style:hybrid",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "long-sleeves",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25459/98502/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25459/98503/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25459/100648/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25459/128101/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25397,
+            25428,
+            25459,
+            25490,
+            25521,
+            25552
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25443/98502/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25443/98503/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25443/100648/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25443/128101/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25381,
+            25412,
+            25443,
+            25474,
+            25505,
+            25536
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25450/98502/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=front",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25450/98503/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=back",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25450/100648/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25450/128101/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33b023e59d8843d504760b/25450/110127/diesel-miles-no-excuses-long-sleeve-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            25388,
+            25419,
+            25450,
+            25481,
+            25512,
+            25543
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 25381,
+          "price": 3099,
+          "title": "S / Dark Heather",
+          "sku": "41191171336272120055"
+        },
+        {
+          "id": 25388,
+          "price": 3099,
+          "title": "S / Navy",
+          "sku": "26844005982300091444"
+        },
+        {
+          "id": 25397,
+          "price": 3099,
+          "title": "S / Black",
+          "sku": "31782774615095519772"
+        },
+        {
+          "id": 25412,
+          "price": 3099,
+          "title": "M / Dark Heather",
+          "sku": "76637379126588737321"
+        },
+        {
+          "id": 25419,
+          "price": 3099,
+          "title": "M / Navy",
+          "sku": "57771000933977778695"
+        },
+        {
+          "id": 25428,
+          "price": 3099,
+          "title": "M / Black",
+          "sku": "14953833361462958055"
+        },
+        {
+          "id": 25443,
+          "price": 3099,
+          "title": "L / Dark Heather",
+          "sku": "13727367410293774756"
+        },
+        {
+          "id": 25450,
+          "price": 3099,
+          "title": "L / Navy",
+          "sku": "24597543395090122675"
+        },
+        {
+          "id": 25459,
+          "price": 3099,
+          "title": "L / Black",
+          "sku": "85673233870092972802"
+        },
+        {
+          "id": 25474,
+          "price": 3099,
+          "title": "XL / Dark Heather",
+          "sku": "21866516348279374601"
+        },
+        {
+          "id": 25481,
+          "price": 3099,
+          "title": "XL / Navy",
+          "sku": "24704461226312056853"
+        },
+        {
+          "id": 25490,
+          "price": 3099,
+          "title": "XL / Black",
+          "sku": "22991571317753583562"
+        },
+        {
+          "id": 25505,
+          "price": 3499,
+          "title": "2XL / Dark Heather",
+          "sku": "28663304321428809614"
+        },
+        {
+          "id": 25512,
+          "price": 3499,
+          "title": "2XL / Navy",
+          "sku": "31471486082370490762"
+        },
+        {
+          "id": 25521,
+          "price": 3499,
+          "title": "2XL / Black",
+          "sku": "58106967957540209578"
+        },
+        {
+          "id": 25536,
+          "price": 3499,
+          "title": "3XL / Dark Heather",
+          "sku": "10719380051564139462"
+        },
+        {
+          "id": 25543,
+          "price": 3499,
+          "title": "3XL / Navy",
+          "sku": "23739643623010528158"
+        },
+        {
+          "id": 25552,
+          "price": 3499,
+          "title": "3XL / Black",
+          "sku": "14615231209633573871"
+        }
+      ]
+    },
+    {
       "id": "6b33ae8fe59d8843d50474b9",
       "title": "Midnight Trucker | Gildan 18500 Pullover Hoodie",
       "description": "Gildan 18500 Pullover Hoodie \u2014 Linehaul Outfitters.",
@@ -762,6 +1235,581 @@
           "price": 1999,
           "title": "15oz",
           "sku": "10871514275226724255"
+        }
+      ]
+    },
+    {
+      "id": "6b33ae70eca397ccba0d4acb",
+      "title": "Midnight Trucker | Gildan 5000 Work Tee",
+      "description": "Gildan 5000 Work Tee \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "work-tees",
+        "merch:simple-public-2026-12-29-lib-linehaul-20261229-045516-01",
+        "theme:casual",
+        "style:hybrid",
+        "display-color:Black",
+        "approved"
+      ],
+      "category": "work-tees",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/12124/102005/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/12124/102006/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/12124/102001/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/12124/127735/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            12124,
+            12125,
+            12126,
+            12127,
+            12128,
+            12129,
+            24039,
+            24171
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11902/102005/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11902/102006/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11902/102001/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11902/127735/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11902,
+            11903,
+            11904,
+            11905,
+            11906,
+            11907,
+            23965,
+            24099
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11872/102005/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11872/102006/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11872/102001/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11872/127735/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11872,
+            11873,
+            11874,
+            11875,
+            11876,
+            11877,
+            23955,
+            24088
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11986/102005/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=front-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11986/102006/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=back-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11986/102001/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11986/127735/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=folded-2",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b33ae70eca397ccba0d4acb/11986/101998/midnight-trucker-gildan-5000-work-tee.jpg?camera_label=size-chart",
+          "variant_ids": [
+            11986,
+            11987,
+            11988,
+            11989,
+            11990,
+            11991,
+            23993,
+            24126
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 11872,
+          "price": 2499,
+          "title": "Charcoal / L",
+          "sku": "85026644056799034132"
+        },
+        {
+          "id": 11873,
+          "price": 2499,
+          "title": "Charcoal / M",
+          "sku": "45135200747229639308"
+        },
+        {
+          "id": 11874,
+          "price": 2499,
+          "title": "Charcoal / S",
+          "sku": "19981690034728955863"
+        },
+        {
+          "id": 11875,
+          "price": 2499,
+          "title": "Charcoal / XL",
+          "sku": "32067255758131757561"
+        },
+        {
+          "id": 11876,
+          "price": 2899,
+          "title": "Charcoal / 2XL",
+          "sku": "11681621762890202760"
+        },
+        {
+          "id": 11877,
+          "price": 2899,
+          "title": "Charcoal / 3XL",
+          "sku": "15363268541161042419"
+        },
+        {
+          "id": 11902,
+          "price": 2499,
+          "title": "Dark Heather / L",
+          "sku": "16954239664216722222"
+        },
+        {
+          "id": 11903,
+          "price": 2499,
+          "title": "Dark Heather / M",
+          "sku": "52588421938299048696"
+        },
+        {
+          "id": 11904,
+          "price": 2499,
+          "title": "Dark Heather / S",
+          "sku": "32734038266378515882"
+        },
+        {
+          "id": 11905,
+          "price": 2499,
+          "title": "Dark Heather / XL",
+          "sku": "72482879872218542857"
+        },
+        {
+          "id": 11906,
+          "price": 2899,
+          "title": "Dark Heather / 2XL",
+          "sku": "14718333271161317130"
+        },
+        {
+          "id": 11907,
+          "price": 2899,
+          "title": "Dark Heather / 3XL",
+          "sku": "79758911182795477337"
+        },
+        {
+          "id": 11986,
+          "price": 2499,
+          "title": "Navy / L",
+          "sku": "64794656662913943382"
+        },
+        {
+          "id": 11987,
+          "price": 2499,
+          "title": "Navy / M",
+          "sku": "18519389662657482780"
+        },
+        {
+          "id": 11988,
+          "price": 2499,
+          "title": "Navy / S",
+          "sku": "25248157331317136481"
+        },
+        {
+          "id": 11989,
+          "price": 2499,
+          "title": "Navy / XL",
+          "sku": "19523258162743692493"
+        },
+        {
+          "id": 11990,
+          "price": 2899,
+          "title": "Navy / 2XL",
+          "sku": "75056367598004103483"
+        },
+        {
+          "id": 11991,
+          "price": 2899,
+          "title": "Navy / 3XL",
+          "sku": "33278219170268771658"
+        },
+        {
+          "id": 12124,
+          "price": 2499,
+          "title": "Black / L",
+          "sku": "12673765324222429330"
+        },
+        {
+          "id": 12125,
+          "price": 2499,
+          "title": "Black / M",
+          "sku": "19966448597453984733"
+        },
+        {
+          "id": 12126,
+          "price": 2499,
+          "title": "Black / S",
+          "sku": "14550720331543481638"
+        },
+        {
+          "id": 12127,
+          "price": 2499,
+          "title": "Black / XL",
+          "sku": "22018315470998455741"
+        },
+        {
+          "id": 12128,
+          "price": 2899,
+          "title": "Black / 2XL",
+          "sku": "25460900492479679457"
+        },
+        {
+          "id": 12129,
+          "price": 2899,
+          "title": "Black / 3XL",
+          "sku": "11656330692646856806"
+        },
+        {
+          "id": 23955,
+          "price": 2899,
+          "title": "Charcoal / 4XL",
+          "sku": "52507923637027806917"
+        },
+        {
+          "id": 23965,
+          "price": 2899,
+          "title": "Dark Heather / 4XL",
+          "sku": "36208975113272762346"
+        },
+        {
+          "id": 23993,
+          "price": 2899,
+          "title": "Navy / 4XL",
+          "sku": "28205355937397098593"
+        },
+        {
+          "id": 24039,
+          "price": 2899,
+          "title": "Black / 4XL",
+          "sku": "51948732230365904518"
+        },
+        {
+          "id": 24088,
+          "price": 2899,
+          "title": "Charcoal / 5XL",
+          "sku": "19841430402668141614"
+        },
+        {
+          "id": 24099,
+          "price": 2899,
+          "title": "Dark Heather / 5XL",
+          "sku": "51692258532466674979"
+        },
+        {
+          "id": 24126,
+          "price": 2899,
+          "title": "Navy / 5XL",
+          "sku": "26658773584558084566"
+        },
+        {
+          "id": 24171,
+          "price": 2899,
+          "title": "Black / 5XL",
+          "sku": "64165579657502812988"
+        }
+      ]
+    },
+    {
+      "id": "6b3300f4382225d45209f9d5",
+      "title": "Keep Truckin' | Kiss-Cut Vinyl Sticker",
+      "description": "Kiss-Cut Vinyl Sticker \u2014 Linehaul Outfitters.",
+      "tags": [
+        "public",
+        "stickers",
+        "merch:simple-public-2026-12-28-lib-linehaul-20261228-163137-08",
+        "theme:casual",
+        "style:hybrid",
+        "approved"
+      ],
+      "category": "stickers",
+      "images": [
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45750/16655/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45750
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45750/2176/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45750/20546/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45750
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45752/16655/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45752
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45752/2177/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45752/20547/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45752
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45754/16655/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45754
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45754/2178/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45754/20548/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45754
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45748/16655/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=front",
+          "variant_ids": [
+            45748
+          ],
+          "default": true
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45748/2175/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-1",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        },
+        {
+          "src": "https://images-api.printify.com/mockup/6b3300f4382225d45209f9d5/45748/20545/keep-truckin-kiss-cut-vinyl-sticker.jpg?camera_label=context-2",
+          "variant_ids": [
+            45748
+          ],
+          "default": false
+        }
+      ],
+      "variants": [
+        {
+          "id": 45750,
+          "price": 499,
+          "title": "3\" \u00d7 3\" / White",
+          "sku": "28019280618618141194"
+        },
+        {
+          "id": 45752,
+          "price": 499,
+          "title": "4\" \u00d7 4\" / White",
+          "sku": "15273853157598385496"
+        },
+        {
+          "id": 45754,
+          "price": 499,
+          "title": "6\" \u00d7 6\" / White",
+          "sku": "32111828680929117316"
+        },
+        {
+          "id": 45748,
+          "price": 499,
+          "title": "2\" \u00d7 2\" / White",
+          "sku": "11904476071317572730"
         }
       ]
     },
@@ -16694,94 +17742,6 @@
           "price": 3399,
           "title": "Black / 3XL",
           "sku": "27560995515147344505"
-        }
-      ]
-    },
-    {
-      "id": "6b1c5b18a4bd57eb7301b23a",
-      "title": "LOW GEAR HIGH COUNTRY | Cuffed Knit Beanie",
-      "description": "Warm ribbed knit beanie with bold stitched front emblem for cold starts.",
-      "tags": [
-        "public",
-        "beanies",
-        "merch:lh2-2026-12-11-48867660701-beanies-2",
-        "lh-key:a113ce3b89967656d92b53f9",
-        "lh-pixels:3686073ef5a702d2d11f23cc",
-        "lh-style:native/compact-stripes/condensed/heritage",
-        "lh-slogan:a113ce3b89967656d92b53f9",
-        "approved"
-      ],
-      "category": "beanies",
-      "images": [
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
-          "variant_ids": [
-            116425
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
-          "variant_ids": [
-            116425
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            116425
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116425/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            116425
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109382/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=front",
-          "variant_ids": [
-            116417
-          ],
-          "default": true
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109401/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=back",
-          "variant_ids": [
-            116417
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109988/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-front",
-          "variant_ids": [
-            116417
-          ],
-          "default": false
-        },
-        {
-          "src": "https://images-api.printify.com/mockup/6b1c5b18a4bd57eb7301b23a/116417/109990/low-gear-high-country-cuffed-knit-beanie.jpg?camera_label=person-1-back",
-          "variant_ids": [
-            116417
-          ],
-          "default": false
-        }
-      ],
-      "variants": [
-        {
-          "id": 116417,
-          "price": 2799,
-          "title": "Black / One size",
-          "sku": "78494614869014350423"
-        },
-        {
-          "id": 116425,
-          "price": 2799,
-          "title": "Navy / One size",
-          "sku": "50036653175446567442"
         }
       ]
     },
