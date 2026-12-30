@@ -1,0 +1,21 @@
+name: PFG - Daily 25 merchandise drafts
+on:
+  schedule:
+    - cron: "13 4 * * *"
+      timezone: "America/Los_Angeles"
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Read-only preview (no new Printify drafts)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  generate:
+    uses: ./.github/workflows/merch_batch.yml
+    with:
+      audience: pfg
+      preview: ${{ inputs.preview || false }}
+    secrets: inherit

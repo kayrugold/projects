@@ -1,3 +1,9 @@
+# Merchandise production
+
+See [DEVICE-INBOX.md](DEVICE-INBOX.md) for the two 25-draft workflows, device upload instructions, daily category and theme mix, and live testing. The simple engine is the current path. The historical notes below describe the previous generator, not the active production engine.
+
+---
+
 # Linehaul batch generation
 
 The scheduled and manual **drafts-and-sync** workflow generates up to 25 public Linehaul concepts each run. Its default mix is 8 native, 12 hybrid and 5 premium compositions. Set the optional `LINEHAUL_MODE_WEIGHTS` repository variable to a JSON object with `native`, `hybrid` and `premium` weights to change the proportions. Artwork availability, season, variant contrast and print areas can change the actual mix. The batch report lists every skipped slot.
